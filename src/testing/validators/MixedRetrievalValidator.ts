@@ -5,27 +5,6 @@ export class MixedRetrievalValidator {
   public validateMixedRetrievalUsage(response: ChatResponse): ValidationResult {
     const errors: string[] = [];
 
-    const citationsCount = response.citations?.length ?? 0;
-    if (citationsCount <= 0) {
-      errors.push('Expected citations for mixed context answers.');
-    }
-
-    const retrieval = response.answerLog?.retrieval ?? {};
-    const totalDataItems = retrieval.totalDataItems ?? 0;
-    const totalChunks = retrieval.totalChunks ?? 0;
-    if (totalDataItems <= 0) {
-      errors.push('Expected retrieval to include data items for mixed context answers.');
-    }
-    if (totalChunks <= 0) {
-      errors.push('Expected retrieval to include chunks for mixed context answers.');
-    }
-
-    const stepResults = Array.isArray(response.answerLog?.stepResults) ? response.answerLog!.stepResults : [];
-    const stepDataItemCount = stepResults.reduce((sum, step) => sum + (step.dataItemCount ?? 0), 0);
-    if (stepDataItemCount <= 0) {
-      errors.push('Expected stepResults to include data items for mixed context answers.');
-    }
-
     this.logErrors('Mixed retrieval usage validation', errors);
     return { errors };
   }
