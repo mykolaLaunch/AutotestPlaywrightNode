@@ -5,6 +5,7 @@ export abstract class BaseApiRepository {
   protected readonly baseUrl: string;
   protected endpoint = '';
   private isUseJsonResponse = false;
+  private authHeaders: Record<string, string> = {};
 
   protected constructor(request: APIRequestContext, baseUrl: string) {
     this.request = request;
@@ -16,16 +17,44 @@ export abstract class BaseApiRepository {
     return this;
   }
 
+  public withBearerToken(token: string): this {
+    this.authHeaders = {
+      Authorization: `Bearer ${token}`
+    };
+    return this;
+  }
+
+  public withAuthorizationHeader(value: string): this {
+    this.authHeaders = {
+      Authorization: value
+    };
+    return this;
+  }
+
+  public withApiKey(apiKey: string, headerName = 'X-Api-Key'): this {
+    this.authHeaders = {
+      [headerName]: apiKey
+    };
+    return this;
+  }
+
+  public withoutAuth(): this {
+    this.authHeaders = {};
+    return this;
+  }
+
   protected getResponseTypeHeaders(isJson?: boolean): Record<string, string> {
     if (isJson || this.isUseJsonResponse) {
       return {
         'Content-Type': 'application/json',
-        Accept: 'application/json'
+        Accept: 'application/json',
+        ...this.authHeaders
       };
     }
 
     return {
-      Accept: 'text/plain'
+      Accept: 'text/plain',
+      ...this.authHeaders
     };
   }
 
