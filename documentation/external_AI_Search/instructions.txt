@@ -1,0 +1,35 @@
+Sure. The current AI Search flow uses three unauthenticated endpoints:
+
+1. Search results
+GET /navigator/wp-content/mu-plugins/navigator/api/navigator_search_api_v30_2.php
+
+Example:
+https://myworldnavigator.com/navigator/wp-content/mu-plugins/navigator/api/navigator_search_api_v30_2.php?q=los%20angeles&user_role=resident&user_id=123
+
+Main params:
+- q: search query
+- user_role: guest / resident / social-resident / non-resident / staff
+- user_id: optional, used for role/category access logic
+- see_more_collection: optional, used if testing "show more" behavior for one collection
+
+2. AI Overview / answer
+GET /navigator/wp-content/mu-plugins/navigator/api/navigator_ai_answers_api.php
+
+Example:
+https://myworldnavigator.com/navigator/wp-content/mu-plugins/navigator/api/navigator_ai_answers_api.php?q=when%20is%20the%20next%20time%20change&user_role=resident&user_id=123
+
+Main params:
+- q: search query
+- user_role: same as above
+- user_id: optional, same as above
+
+3. Autocomplete / refine suggestions
+GET /navigator/wp-content/mu-plugins/navigator/api/navigator_autocomplete_api.php
+
+Example:
+https://myworldnavigator.com/navigator/wp-content/mu-plugins/navigator/api/navigator_autocomplete_api.php?q=los
+
+Main params:
+- q: partial query
+
+Important note: these routes currently do not require auth, so they can be called directly by anyone who knows the URL, including any bot, not only by the app/Mykola. That also means they are exposed to accidental heavy traffic or abuse, so we should keep that in mind for testing and probably discuss rate limiting/protection separately. (edited)

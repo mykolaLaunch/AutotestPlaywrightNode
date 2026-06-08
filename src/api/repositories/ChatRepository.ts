@@ -18,6 +18,8 @@ export class ChatRepository extends BaseApiRepository {
   }
 
   public async sendChatRaw(payload: ChatRequestPayload): Promise<APIResponse> {
+    const headers = this.getResponseTypeHeaders(true);
+    const url = this.getCompleteUrl();
     return this.request.post(this.getCompleteUrl(), {
       headers: this.getResponseTypeHeaders(true),
       data: payload

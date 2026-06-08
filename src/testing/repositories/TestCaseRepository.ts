@@ -21,6 +21,29 @@ export interface EntityProfileCase {
   expectations?: AnswerExpectations;
 }
 
+export interface ExpectedFact {
+  label: string;
+  variants: string[];
+}
+
+export interface CpsLosAngelesCase {
+  id: string;
+  title: string;
+  question: string;
+  expectedFacts: ExpectedFact[];
+  minimumMatches: number;
+  forbiddenPhrases?: string[];
+  knownFacts?: string[];
+}
+
+export interface ExpectedAnswerCase {
+  caseId: string;
+  title: string;
+  question: string;
+  expectedResult: string;
+  source?: string;
+}
+
 export class TestCaseRepository {
   private readonly baseDir: string;
 
@@ -38,6 +61,14 @@ export class TestCaseRepository {
 
   public getEntityProfileCases(): EntityProfileCase[] {
     return this.readJson<EntityProfileCase[]>('chat-entity-profile.json');
+  }
+
+  public getCpsLosAngelesCases(): CpsLosAngelesCase[] {
+    return this.readJson<CpsLosAngelesCase[]>('cps-los-angeles-chat-cases.json');
+  }
+
+  public getMatangaLosAngelesExpectedAnswerCases(): ExpectedAnswerCase[] {
+    return this.readJson<ExpectedAnswerCase[]>('matanga-los-angeles-expected-answer-cases.json');
   }
 
   private readJson<T>(fileName: string): T {

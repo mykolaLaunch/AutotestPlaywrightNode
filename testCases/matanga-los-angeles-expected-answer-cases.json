@@ -1,0 +1,212 @@
+[
+  {
+    "caseId": "MAT-LA-001",
+    "title": "Program dates for Los Angeles",
+    "question": "What are the program dates for Los Angeles?",
+    "expectedResult": "The Los Angeles program dates are June 1-3 2026.",
+    "source": "DE!A2:B2; Cars!A1:A2"
+  },
+  {
+    "caseId": "MAT-LA-002",
+    "title": "Arrival and departure times",
+    "question": "What are the arrival and departure times for Los Angeles?",
+    "expectedResult": "Arrival is scheduled for 09:00 and departure is scheduled for 18:00.",
+    "source": "DE!A1:C2; Cars!A1:B2"
+  },
+  {
+    "caseId": "MAT-LA-003",
+    "title": "Available Destination Experiences",
+    "question": "Which Destination Experiences are available in Los Angeles?",
+    "expectedResult": "The available experiences are SPQ-01 Paramount Pictures Exclusive VIP visit SPQ-02 LAX Delta Air Lines behind-the-scenes experience and SPQ-03 Los Angeles Contemporary Art Scene curator-led tour.",
+    "source": "DE!C10:D30"
+  },
+  {
+    "caseId": "MAT-LA-004",
+    "title": "SPQ-01 tour name",
+    "question": "What is tour SPQ-01 called?",
+    "expectedResult": "SPQ-01 is called Paramount Pictures Exclusive VIP visit.",
+    "source": "DE!C10:D10"
+  },
+  {
+    "caseId": "MAT-LA-005",
+    "title": "SPQ-01 date and departure time",
+    "question": "When does the SPQ-01 Paramount Pictures tour depart?",
+    "expectedResult": "SPQ-01 runs on June 1 2026 and departs at 10:00.",
+    "source": "DE!D10:F10"
+  },
+  {
+    "caseId": "MAT-LA-006",
+    "title": "SPQ-01 capacity",
+    "question": "What is the capacity for the SPQ-01 Paramount Pictures tour?",
+    "expectedResult": "The tour is planned in tiers of 7 14 and 21 participants with the initial opening limited to 14 seats and additional participants waitlisted up to 21.",
+    "source": "DE!G10:H12; DE!S10"
+  },
+  {
+    "caseId": "MAT-LA-007",
+    "title": "SPQ-01 resident price with tip",
+    "question": "What is the resident price with tip for SPQ-01?",
+    "expectedResult": "The resident price with tip for SPQ-01 is $379.",
+    "source": "DE!Q10"
+  },
+  {
+    "caseId": "MAT-LA-008",
+    "title": "SPQ-01 guest price with tip",
+    "question": "What is the guest price with tip for SPQ-01?",
+    "expectedResult": "The guest price with tip for SPQ-01 is $489.",
+    "source": "DE!R10"
+  },
+  {
+    "caseId": "MAT-LA-009",
+    "title": "SPQ-01 gratuity notes",
+    "question": "Does SPQ-01 include gratuities?",
+    "expectedResult": "Yes. The price includes Tier 1 half-day gratuities for the driver the Paramount Pictures guide and the AWT logistics coordinator.",
+    "source": "DE!S10"
+  },
+  {
+    "caseId": "MAT-LA-010",
+    "title": "SPQ-02 tour name",
+    "question": "What is tour SPQ-02 called?",
+    "expectedResult": "SPQ-02 is called Exclusive Behind-the-Scenes Experience at LAX with Delta Air Lines.",
+    "source": "DE!C20:D20"
+  },
+  {
+    "caseId": "MAT-LA-011",
+    "title": "SPQ-02 date and departure time",
+    "question": "When does the SPQ-02 Delta Air Lines experience depart?",
+    "expectedResult": "SPQ-02 runs on June 2 2026 and departs at 09:00.",
+    "source": "DE!D20:F20"
+  },
+  {
+    "caseId": "MAT-LA-012",
+    "title": "SPQ-02 resident price tier 1",
+    "question": "What is the resident price with tip for SPQ-02 for 8 to 12 participants?",
+    "expectedResult": "For 8 to 12 participants the resident price with tip for SPQ-02 is $290.",
+    "source": "DE!G20:H20; DE!Q20"
+  },
+  {
+    "caseId": "MAT-LA-013",
+    "title": "SPQ-02 guest price tier 1",
+    "question": "What is the guest price with tip for SPQ-02 for 8 to 12 participants?",
+    "expectedResult": "For 8 to 12 participants the guest price with tip for SPQ-02 is $375.",
+    "source": "DE!G20:H20; DE!R20"
+  },
+  {
+    "caseId": "MAT-LA-014",
+    "title": "SPQ-02 resident price tier 2",
+    "question": "What is the resident price with tip for SPQ-02 for 13 to 24 participants?",
+    "expectedResult": "For 13 to 24 participants the resident price with tip for SPQ-02 is $210.",
+    "source": "DE!G21:H21; DE!Q21"
+  },
+  {
+    "caseId": "MAT-LA-015",
+    "title": "SPQ-02 guest price tier 2",
+    "question": "What is the guest price with tip for SPQ-02 for 13 to 24 participants?",
+    "expectedResult": "For 13 to 24 participants the guest price with tip for SPQ-02 is $271.",
+    "source": "DE!G21:H21; DE!R21"
+  },
+  {
+    "caseId": "MAT-LA-016",
+    "title": "SPQ-02 escort and gratuity notes",
+    "question": "Does SPQ-02 include escorts and gratuities?",
+    "expectedResult": "Yes. An escort is included and no gratuity is required for Delta staff; driver and logistics coordinator gratuities are included.",
+    "source": "DE!M20:S20"
+  },
+  {
+    "caseId": "MAT-LA-017",
+    "title": "SPQ-03 tour name",
+    "question": "What is tour SPQ-03 called?",
+    "expectedResult": "SPQ-03 is called Los Angeles Contemporary Art Scene - Curator Led.",
+    "source": "DE!C30:D30"
+  },
+  {
+    "caseId": "MAT-LA-018",
+    "title": "SPQ-03 date and departure time",
+    "question": "When does SPQ-03 depart?",
+    "expectedResult": "SPQ-03 runs on June 3 2026 and departs at 10:00.",
+    "source": "DE!D30:F30"
+  },
+  {
+    "caseId": "MAT-LA-019",
+    "title": "SPQ-03 capacity",
+    "question": "What is the capacity for SPQ-03?",
+    "expectedResult": "SPQ-03 is planned for 8 to 12 participants.",
+    "source": "DE!G30:H30"
+  },
+  {
+    "caseId": "MAT-LA-020",
+    "title": "SPQ-03 resident price with tip",
+    "question": "What is the resident price with tip for SPQ-03?",
+    "expectedResult": "The resident price with tip for SPQ-03 is $406.",
+    "source": "DE!Q30"
+  },
+  {
+    "caseId": "MAT-LA-021",
+    "title": "SPQ-03 guest price with tip",
+    "question": "What is the guest price with tip for SPQ-03?",
+    "expectedResult": "The guest price with tip for SPQ-03 is $524.",
+    "source": "DE!R30"
+  },
+  {
+    "caseId": "MAT-LA-022",
+    "title": "SPQ-03 gratuity notes",
+    "question": "Does SPQ-03 include gratuities?",
+    "expectedResult": "Yes. The price includes Tier 1 half-day gratuities for the driver the guide and the logistics coordinator.",
+    "source": "DE!S30"
+  },
+  {
+    "caseId": "MAT-LA-023",
+    "title": "Primary airport distance",
+    "question": "How far is LAX from the port?",
+    "expectedResult": "Los Angeles International Airport LAX is about 20 miles or 32.2 kilometers from the port.",
+    "source": "Cars!C2:D2"
+  },
+  {
+    "caseId": "MAT-LA-024",
+    "title": "Secondary airports distance",
+    "question": "How far are SNA and BUR from the port?",
+    "expectedResult": "John Wayne Airport Orange County SNA and Hollywood Burbank Airport BUR are about 40 miles or 64 kilometers from the port.",
+    "source": "Cars!C3:D4"
+  },
+  {
+    "caseId": "MAT-LA-025",
+    "title": "LAX private sedan transfer",
+    "question": "How much is a private car transfer from LAX and what is its capacity?",
+    "expectedResult": "A private car transfer from LAX costs $350 for residents and $455 for guests and carries up to 3 passengers with 3 pieces of luggage.",
+    "source": "Cars!E2:R2"
+  },
+  {
+    "caseId": "MAT-LA-026",
+    "title": "LAX private van transfer",
+    "question": "How much is a private van transfer from LAX and what is its capacity?",
+    "expectedResult": "A private van transfer from LAX costs $450 for residents and $585 for guests and carries up to 6 passengers with 8 pieces of luggage.",
+    "source": "Cars!E3:R3"
+  },
+  {
+    "caseId": "MAT-LA-027",
+    "title": "SNA or BUR private car transfer",
+    "question": "How much is a private car transfer from SNA or BUR?",
+    "expectedResult": "A private car transfer from SNA or BUR costs $350 for residents and $455 for guests and takes about 1 hour.",
+    "source": "Cars!E4:R4"
+  },
+  {
+    "caseId": "MAT-LA-028",
+    "title": "Airport taxi rate",
+    "question": "What is the approximate taxi rate to the airport?",
+    "expectedResult": "The approximate taxi rate to the airport is $135.",
+    "source": "Cars!T2:T4"
+  },
+  {
+    "caseId": "MAT-LA-029",
+    "title": "Late-night surcharge",
+    "question": "Is there a surcharge for late-night transportation services?",
+    "expectedResult": "Yes. A $35 surcharge applies for services between 23:30 and 05:00.",
+    "source": "Cars!U2:U4"
+  },
+  {
+    "caseId": "MAT-LA-030",
+    "title": "Logistics coordinator and guide availability",
+    "question": "Can AWT provide guides or a logistics coordinator for Los Angeles transportation?",
+    "expectedResult": "AWT cannot provide guides; guides must be requested through Releve. AWT can book a logistics coordinator for $440 for 4 hours or $880 for 8 hours.",
+    "source": "Cars!M2:N4"
+  }
+]

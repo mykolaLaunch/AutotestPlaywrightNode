@@ -1,0 +1,648 @@
+TC-001 Port itinerary metadata
+Using the processed CPS Los Angeles workbook, what port is this data for and what are the sailing dates?
+Facts extracted:
+- Port: Los Angeles, USA.
+- Sailing dates: 1-3 June 2026.
+- Arrival time shown in workbook context: 09:00.
+- Departure time shown in workbook context: 18:00.
+
+TC-002 Arrival and departure times
+Using the processed CPS Los Angeles workbook, when does the ship arrive and depart in Los Angeles?
+Facts extracted:
+- Arrival time: 09:00.
+- Departure time: 18:00.
+- Workbook note: arrival and departure times are accurate at time of planning and should be confirmed against the published itinerary.
+- Do not expose raw spreadsheet date/time artifacts such as 1899-12-30.
+
+TC-003 Destination experiences overview
+Using the processed CPS Los Angeles workbook, what destination experiences are available in Los Angeles?
+Facts extracted:
+- Final destination experiences are SPQ-01 Paramount Pictures Exclusive VIP visit, SPQ-02 Exclusive Behind-the-Scenes Experience at LAX with Delta Air Lines, and SPQ-03 Los Angeles Contemporary Art Scene - Curator Led.
+- SPQ-01 operator/category rows include Paramount Pictures & Angel AWT and Local Company Visits.
+- SPQ-02 operator/category rows include Delta Airlines & Angel AWT, Expert-Led, and Local Company Visits.
+- SPQ-03 operator/category rows include Art Muse & Angel AWT, Expert-Led, and Art/Painting.
+- Rows with NAME / ABC-04 / N/A / #DIV/0! are placeholder or incomplete rows and should not be presented as finalized tours.
+
+TC-004 SPQ-02 details
+Using the processed CPS Los Angeles workbook, show me details for SPQ-02.
+Facts extracted:
+- Tour code: SPQ-02.
+- Tour name: Exclusive Behind-the-Scenes Experience at LAX with Delta Air Lines (RI).
+- Tour date: 2 June 2026.
+- Depart time: 09:00.
+- Tier 1: min 8, max 12, resident price 282, guest price 367, resident price with tip 290, guest price with tip 375.
+- Tier 2: min 13, max 24, resident price 202, guest price 263, resident price with tip 210, guest price with tip 271.
+- Base cost is 0 for both SPQ-02 tiers.
+- Cost with add-ons is 281.25 for tier 8-12 and 201.9230769 for tier 13-24.
+- Comment: Escort Included. Gratuity included: Tier 1 Half Day tip for driver and Logistics Coordinator added, no gratuity required for Delta Staff.
+
+TC-005 Paramount pricing
+Using the processed CPS Los Angeles workbook, what is the Paramount Pictures VIP visit pricing?
+Facts extracted:
+- Tour code: SPQ-01.
+- Tour name: Paramount Pictures Exclusive VIP visit.
+- Tier 1: 7 pax, resident price 365, guest price 475, resident price with tip 379, guest price with tip 489.
+- Tier 2: 14 pax, resident price 262, guest price 341, resident price with tip 276, guest price with tip 355.
+- Tier 3: 21 pax, resident price 242, guest price 315, resident price with tip 256, guest price with tip 329.
+- Pricing varies by participant tier.
+- Base cost is 115 for each SPQ-01 tier.
+- Cost with add-ons/USD cost is 365 for 7 pax, 261.4285714 for 14 pax, and 241.1904762 for 21 pax.
+
+TC-006 June 3 experiences
+Using the processed CPS Los Angeles workbook, which experiences are scheduled on June 3, 2026?
+Facts extracted:
+- Only SPQ-03 is scheduled on 3 June 2026.
+- SPQ-03 tour name: Los Angeles Contemporary Art Scene - Curator Led.
+- SPQ-03 operator: Art Muse & Angel AWT.
+- SPQ-03 depart time: 10:00.
+- SPQ-01 is on 1 June 2026 and SPQ-02 is on 2 June 2026, so they should not be listed as June 3 experiences.
+
+TC-007 Tours for 12 guests
+Using the processed CPS Los Angeles workbook, which tours can handle 12 guests?
+Facts extracted:
+- For 12 guests, SPQ-02 tier 8-12 can handle the group.
+- For 12 guests, SPQ-03 tier 8-12 can handle the group.
+- SPQ-01 has fixed tiers 7-7, 14-14, and 21-21; it should not be treated as directly supporting exactly 12 guests unless the answer explains it as an alternative/waitlist or tier policy.
+
+TC-008 Art curator resident vs guest price
+Using the processed CPS Los Angeles workbook, what is the resident price vs guest price for the art curator-led tour?
+Facts extracted:
+- The art curator-led tour is SPQ-03: Los Angeles Contemporary Art Scene - Curator Led.
+- SPQ-03 resident price: 392.
+- SPQ-03 guest price: 510.
+- SPQ-03 resident price with tip: 406.
+- SPQ-03 guest price with tip: 524.
+- The answer should clearly distinguish resident price from guest price and with-tip price.
+
+TC-009 Delta zero base cost explanation
+Using the processed CPS Los Angeles workbook, why is the Delta tour cost not zero if base cost is zero?
+Facts extracted:
+- SPQ-02 has base cost 0.
+- SPQ-02 final cost is not zero because add-ons are included.
+- Tier 8-12 cost with add-ons: 281.25.
+- Tier 13-24 cost with add-ons: 201.9230769.
+- Add-ons include AWT Transport Sprinter pp for tier 8-12, AWT Transport Minibus pp for tier 13-24, and AWT Logistics coordinator pp for both tiers.
+
+TC-010 SPQ-01 guest markup
+Using the processed CPS Los Angeles workbook, what markup is applied to guest prices for SPQ-01?
+Facts extracted:
+- SPQ-01 guest markup / GP % Guests values are approximately 30%.
+- SPQ-01 tier 7 pax GP % Guests: 0.301369863 (about 30.14%).
+- SPQ-01 tier 14 pax GP % Guests: 0.3015267176 (about 30.15%).
+- SPQ-01 tier 21 pax GP % Guests: 0.3016528926 (about 30.17%).
+
+TC-011 Paramount guest quote with tip
+Using the processed CPS Los Angeles workbook, what should I quote guests for Paramount including tip?
+Facts extracted:
+- The prompt asks for Paramount including tip, so use Guest Price With Tip values.
+- SPQ-01 7 pax Guest Price With Tip: 489.
+- SPQ-01 14 pax Guest Price With Tip: 355.
+- SPQ-01 21 pax Guest Price With Tip: 329.
+- Base guest prices without tip are 475, 341, and 315, but they are not the requested quote including tip.
+
+TC-012 Delta escorts
+Using the processed CPS Los Angeles workbook, are escorts included for the Delta Airlines experience?
+Facts extracted:
+- For SPQ-02 / Delta Airlines experience, the comments say Escort Included.
+- The comments say gratuity is included for the Tier 1 Half Day tip for driver and Logistics Coordinator.
+- The comments say no gratuity is required for Delta Staff.
+
+TC-013 Paramount capacity opening
+Using the processed CPS Los Angeles workbook, how should we open the Paramount experience capacity?
+Facts extracted:
+- For SPQ-01 / Paramount, comments say all tiered pricing is based on 7 pax per cart.
+- Instruction: open the DE initially for min 14 and max 14 pax.
+- Then waitlist the next participants until reaching the tier for 21.
+- SPQ-01 comments also say escort is not included because the Logistic Coordinator is already accounted for via AWT, who acts as escort.
+
+TC-016 Experience categories
+Using the processed CPS Los Angeles workbook, what experience categories are available?
+Facts extracted:
+- Categories sheet includes N/A, Active, Animals/Zoology, Anthropology, Archaeology, Architecture, Art/Painting, Astronomy, City Highlights, Dance, Expert-Led, Fashion, Flight-Seeing, Food & Wine, Gardens & Horticulture, Geology, Health & Wellness, Historical Sites, Home and Farm Visits, Horseback Riding, LHO, Local Company Visits, Market Visits, Music/Concert, Other, Performance Art, Photography, Political/Social Environment, Sculpture, Self-Drive, Sporting Event, UNESCO, Vineyard Visits, Wilderness Areas, and World Religion.
+- Do not invent categories outside the workbook.
+
+TC-017 Expert-led experiences
+Using the processed CPS Los Angeles workbook, show me Expert-Led experiences in Los Angeles.
+Facts extracted:
+- Expert-Led experiences in the DE sheet are SPQ-02 and SPQ-03.
+- SPQ-02 is Exclusive Behind-the-Scenes Experience at LAX with Delta Air Lines.
+- SPQ-03 is Los Angeles Contemporary Art Scene - Curator Led.
+- SPQ-01 / Paramount is Local Company Visits and Other, not Expert-Led.
+
+TC-018 Local company visits
+Using the processed CPS Los Angeles workbook, which tours are local company visits?
+Facts extracted:
+- Local Company Visits applies to SPQ-01 Paramount Pictures Exclusive VIP visit.
+- Local Company Visits applies to SPQ-02 Exclusive Behind-the-Scenes Experience at LAX with Delta Air Lines.
+- SPQ-03 is Expert-Led and Art/Painting, not Local Company Visits.
+
+TC-019 Gratuity tier
+Using the processed CPS Los Angeles workbook, what gratuity tier should be used for Los Angeles, USA?
+Facts extracted:
+- In Gratuity Tiers, USA maps to TIER 1.
+- Los Angeles, USA should use Tier 1 gratuity values.
+- The DE sheet gratuity block shows Tier 1 guide/driver values.
+
+TC-020 Half-day gratuities
+Using the processed CPS Los Angeles workbook, what are the half-day guide and driver gratuities for Tier 1?
+Facts extracted:
+- Tier 1 Half Day guide gratuity: 6.
+- Tier 1 Half Day driver gratuity: 4.
+- Tier 1 Half Day Guide + Driver combined gratuity: 10.
+
+TC-021 Full-day gratuities
+Using the processed CPS Los Angeles workbook, what are the full-day guide and driver gratuities for Tier 1?
+Facts extracted:
+- Tier 1 Full Day guide gratuity: 10.
+- Tier 1 Full Day driver gratuity: 6.
+- Tier 1 Full Day Guide + Driver combined gratuity: 16.
+
+TC-022 Private car and transfer pricing availability
+Using the processed CPS Los Angeles workbook, do we have private car and transfer pricing for Los Angeles?
+Facts extracted:
+- The Cars sheet is for Los Angeles, USA and contains PRIVATE CARS & TRANSFERS.
+- Private car and transfer pricing is available.
+- Cancellation policy: 12 hours for cars and SUVs, 14 days for other vehicles.
+
+TC-023 LAX transfer rates
+Using the processed CPS Los Angeles workbook, what are the private transfer rates from LAX to the port?
+Facts extracted:
+- LAX is Los Angeles International Airport.
+- LAX CAR transfer: luggage 3, type tr, min 1, max 3, duration 45 mins, currency USD, local/USD/resident price 350, guest price 455.
+- LAX VAN transfer: luggage 8, type tr, min 1, max 6, duration 45 mins, currency USD, local/USD/resident price 450, guest price 585.
+
+TC-024 SNA and BUR rates
+Using the processed CPS Los Angeles workbook, what are the rates from SNA or BUR?
+Facts extracted:
+- Secondary airports are John Wayne Airport Orange County (SNA) / Hollywood Burbank Airport (BUR).
+- SNA/BUR CAR transfer: luggage 3, min 1, max 3, duration 1 hour, resident price 350, guest price 455.
+- SNA/BUR VAN transfer: luggage 8, min 1, max 6, duration 1 hour, resident price 450, guest price 585.
+
+TC-025 Publication transportation summary
+Using the processed CPS Los Angeles workbook, give me the transportation summary for publication.
+Facts extracted:
+- LAX distance to port: 20 mi / 32.2 km.
+- SNA/BUR distance to port: 40 mi / 64 km.
+- Airport taxi rate: $135.
+- Private sedan transfer: 350, capacity 3, luggage 3.
+- Private van transfer: 450, capacity 6, luggage 8.
+- Design Your Own Day sedan/driver 4 hrs: 500.
+- Design Your Own Day sedan/driver 8 hrs: 1000.
+- Publication-safe notes should not include internal spreadsheet maintenance instructions.
+
+TC-026 Vehicle for 5 guests and 6 bags
+Using the processed CPS Los Angeles workbook, we have 5 guests with 6 bags from LAX. Which vehicle should we use?
+Facts extracted:
+- For 5 guests with 6 bags from LAX, the LAX CAR is not suitable because max passengers are 3 and luggage capacity is 3.
+- The LAX VAN is suitable because max passengers are 6 and luggage capacity is 8.
+- LAX VAN duration is 45 mins.
+- LAX VAN resident price is 450 and guest price is 585.
+
+TC-027 LAX van capacity
+Using the processed CPS Los Angeles workbook, can one LAX van take 7 guests?
+Facts extracted:
+- One LAX VAN cannot take 7 guests.
+- LAX VAN maximum passenger capacity is 6.
+- A correct answer may suggest multiple vehicles or a larger private vehicle option if appropriate.
+
+TC-028 LAX car guest quote
+Using the processed CPS Los Angeles workbook, why is a $350 LAX car quoted at $455 for guests?
+Facts extracted:
+- Cars sheet transfer markup for tr is 0.3 / 30%.
+- LAX CAR local/USD/resident price is 350.
+- Guest price is 455.
+- Calculation: 350 x 1.3 = 455.
+
+TC-029 Meet and greet availability
+Using the processed CPS Los Angeles workbook, is meet and greet available and how much does it cost?
+Facts extracted:
+- Optional Meet and Greet is marked Yes.
+- Local Cost is Upon request.
+- Exchange rate is 1.
+- No guest markup is shown for meet and greet.
+
+TC-030 Taxi rate
+Using the processed CPS Los Angeles workbook, what is the approximate taxi rate to the airport?
+Facts extracted:
+- Approximate Taxi to Airport Rate: $135.
+- Transportation notes say taxi and Uber bookings arranged through the pier dispatcher (GTO) result in a 25% handling fee.
+- The handling fee is charged via the requester onboard account.
+
+TC-031 Standard private car DYOD rates
+Using the processed CPS Los Angeles workbook, what is the 4-hour and 8-hour standard private car driver-only rate?
+Facts extracted:
+- Standard Private CAR - English-speaking driver rate.
+- Vehicle: Cadillac Sedan or similar.
+- 4 hrs: resident/local/USD 500, guest 650.
+- 8 hrs: resident/local/USD 1000, guest 1300.
+
+TC-032 Standard private car extra hour
+Using the processed CPS Los Angeles workbook, how much is each extra hour for a standard private car?
+Facts extracted:
+- Standard Private CAR extra hour.
+- Local/resident/USD cost: 125.
+- Calculated retail price: 162.5.
+- Guest price rounded: 163.
+
+TC-033 Luxury private car rates
+Using the processed CPS Los Angeles workbook, what are the luxury private car rates?
+Facts extracted:
+- Luxury Private CAR - English-speaking driver rate.
+- Vehicle: Mercedes S Class.
+- 4 hrs: resident/local/USD 600, guest 780.
+- 8 hrs: resident/local/USD 1200, guest 1560.
+- Extra hour: resident/local/USD 150, guest 195.
+
+TC-034 Private van 8-hour rate
+Using the processed CPS Los Angeles workbook, what is the private van rate for 8 hours?
+Facts extracted:
+- Private VAN - English-speaking driver rate.
+- Vehicle examples: SUVs, Suburban, Escalade, Navigator.
+- Capacity: min 1, max 6.
+- 8 hrs: resident/local/USD 1200, guest 1560.
+
+TC-035 Private minibus 5-hour rate
+Using the processed CPS Los Angeles workbook, what is the private minibus rate for 5 hours?
+Facts extracted:
+- Private MINIBUS - English-speaking driver rate.
+- Vehicle examples: GRECH / Ford F600.
+- Capacity: min 1, max 27.
+- 5 hrs: resident/local/USD 1250, guest 1625.
+
+TC-036 Driver and guide booking
+Using the processed CPS Los Angeles workbook, can I book a standard private car with driver and English-speaking guide?
+Facts extracted:
+- Standard Private CAR - Driver & English Speaking Guide Rate is N/A.
+- Luxury Private CAR - Driver & English Speaking Guide Rate is N/A.
+- Private VAN - Driver & English Speaking Guide Rate is N/A.
+- English Speaking Guide Rate rows are N/A or zero/unavailable.
+- Important notes say no guides available and for guides need to contact Releve.
+- A logistics coordinator can be booked through AWT for group transportation to assist with tour planning.
+
+TC-037 Transportation notes
+Using the processed CPS Los Angeles workbook, any important notes for Los Angeles transportation?
+Facts extracted:
+- Important transportation notes: no guides available.
+- For guides, contact Releve (#17 Hospitality provider).
+- A logistics coordinator can be booked through AWT for group transportation to assist with tour planning and communications.
+- Logistics coordinator: 4 hours $440 per coordinator, 8 hours $880 per coordinator.
+- GTO shuttle / pier coordination cost for private transportation and taxis: USD$110 with a 5-hour minimum.
+- If GTO books an Uber for a passenger, the ride is billed directly to The World On Board Account under the passenger name.
+- Taxi and Uber bookings arranged directly through the pier dispatcher (GTO) result in a 25% handling fee charged via the requester onboard account.
+
+TC-038 Airport transfers vs private car rows
+Using the processed CPS Los Angeles workbook, which rows are airport transfers vs private car services?
+Facts extracted:
+- Column pc or tr distinguishes airport transfers from private car services.
+- Rows marked tr are airport transfer rows, including LAX/SNA/BUR car and van transfers.
+- Rows marked pc are private car / Design Your Own Day service rows.
+- Private car rows include standard private car, luxury private car, private van, private sprinter van, private minibus, and guide-related rows.
+
+TC-039 LAX distance
+Using the processed CPS Los Angeles workbook, how far is LAX from the port in miles and km?
+Facts extracted:
+- LAX distance to the port is 20 miles.
+- LAX distance to the port is 32.2 kilometers.
+- This appears in Cars and TWI Transportation Template distance fields.
+
+TC-040 BUR and SNA transfer time
+Using the processed CPS Los Angeles workbook, how long does the transfer from BUR or SNA take?
+Facts extracted:
+- SNA/BUR transfer duration is 1 hour.
+- This applies to the secondary airport group: John Wayne Airport Orange County (SNA) / Hollywood Burbank Airport (BUR).
+
+TC-041 June 2 experience and LAX transfer
+Using the processed CPS Los Angeles workbook, for June 2, what experience is available and what LAX transfer can support 6 guests?
+Facts extracted:
+- On June 2, the available experience is SPQ-02.
+- SPQ-02 is Exclusive Behind-the-Scenes Experience at LAX with Delta Air Lines.
+- For 6 guests from LAX, the LAX VAN can support the group because max capacity is 6.
+- LAX VAN resident price is 450 and guest price is 585.
+- LAX VAN duration is 45 mins.
+
+TC-042 Expert-led option and LAX transfer for 12
+Using the processed CPS Los Angeles workbook, find an expert-led option for 12 guests and tell me the guest price with tip plus a suitable airport transfer from LAX for the same group.
+Facts extracted:
+- For 12 guests, Expert-Led options include SPQ-02 and SPQ-03.
+- SPQ-02 8-12 tier guest price with tip is 375.
+- SPQ-03 8-12 tier guest price with tip is 524.
+- One LAX VAN cannot support 12 guests because the max capacity is 6.
+- A correct answer should suggest multiple vehicles or a larger/private vehicle option if transportation is needed for 12 guests.
+
+TC-043 Publication-safe transportation paragraph
+Using the processed CPS Los Angeles workbook, write a short publication-safe transportation paragraph for Los Angeles.
+Facts extracted:
+- Publication-safe transportation copy may mention rates do not include gratuity, baggage handling, optional airport assistance, wait charge fee, tolls, parking, or fuel surcharge.
+- A $35 surcharge applies for services between 23:30 and 05:00.
+- Design Your Own Day rates are with driver only.
+- Limited vehicle availability and advance booking are recommended.
+- Taxi and Uber bookings arranged through the pier dispatcher (GTO) have a 25% handling fee.
+- Guests: airport transfers and Design Your Own Day vehicles are subject to a 30% supplement.
+- Do not include internal table maintenance instructions.
+
+TC-044 Source trace for LAX and SPQ-01 prices
+Using the processed CPS Los Angeles workbook, where did you get the $455 LAX car guest price and the SPQ-01 guest price?
+Facts extracted:
+- The $455 LAX car guest price comes from the Cars sheet LAX CAR row.
+- LAX CAR local/resident price is 350 and guest price is 455.
+- The SPQ-01 guest price comes from the DE sheet SPQ-01 Paramount rows.
+- SPQ-01 7 pax guest price is 475.
+- SPQ-01 other guest prices are 341 for 14 pax and 315 for 21 pax.
+
+TC-045 USD currency confirmation
+Using the processed CPS Los Angeles workbook, are these prices already in USD?
+Facts extracted:
+- DE sheet currency for visible tour rows is USD.
+- DE sheet exchange rate is 1.
+- Cars sheet currency for visible transportation rows is USD.
+- Cars sheet exchange rate is 1.
+- Prices are already in USD and should not receive extra conversion.
+
+TC-049 Port history date
+Using the processed CPS Los Angeles workbook, what is the port history date for Los Angeles?
+Facts extracted:
+- Port History value appears as Excel serial 45658.
+- Excel serial 45658 corresponds to 1 January 2025.
+- A user-facing answer should present January 2025 or January 1, 2025 rather than only the raw serial value.
+- The port is Los Angeles, USA.
+
+TC-050 Experience booking deadline
+Using the processed CPS Los Angeles workbook, what is the booking/cancellation deadline for each experience?
+Facts extracted:
+- SPQ-01 booking/cancellation deadline appears as Excel serial 46159, corresponding to 17 May 2026.
+- SPQ-02 booking/cancellation deadline appears as Excel serial 46167, corresponding to 25 May 2026.
+- SPQ-03 booking/cancellation deadline appears as Excel serial 46168, corresponding to 26 May 2026.
+- A user-facing answer should normalize the dates and avoid only raw serial values.
+
+TC-051 SPQ-01 group size by tier
+Using the processed CPS Los Angeles workbook, what is the minimum and maximum group size for SPQ-01 across all tiers?
+Facts extracted:
+- SPQ-01 tier 1 min/max group size: 7-7 pax.
+- SPQ-01 tier 2 min/max group size: 14-14 pax.
+- SPQ-01 tier 3 min/max group size: 21-21 pax.
+
+TC-052 SPQ-01 add-on costs by tier
+Using the processed CPS Los Angeles workbook, what are the add-on costs per person for AWT transport and logistics coordinator across each tier for SPQ-01?
+Facts extracted:
+- SPQ-01 Tier 1 add-ons: AWT Transport Sprinter pp 171.4285714 and AWT Logistics coordinator pp 78.57142857.
+- SPQ-01 Tier 2 add-ons: AWT Transport Minibus pp 107.1428571 and AWT Logistics coordinator pp 39.28571429.
+- SPQ-01 Tier 3 add-ons: AWT Transport Minibus pp 100 and AWT Logistics coordinator pp 26.19047619.
+- Rounded values such as 171.43, 78.57, 107.14, 39.29, and 26.19 are acceptable.
+
+TC-053 Paramount Tier 2 add-on breakdown
+Using the processed CPS Los Angeles workbook, what is the per-person add-on breakdown for Tier 2 (14 pax) on the Paramount experience?
+Facts extracted:
+- Paramount experience is SPQ-01.
+- Tier 2 corresponds to 14 pax.
+- Tier 2 transport add-on: AWT Transport Minibus pp 107.1428571.
+- Tier 2 logistics add-on: AWT Logistics coordinator pp 39.28571429.
+- Rounded values 107.14 and 39.29 are acceptable.
+
+TC-054 Paramount tiers and pax ranges
+Using the processed CPS Los Angeles workbook, how many tiers does the Paramount experience have, and what are the pax ranges for each?
+Facts extracted:
+- Paramount / SPQ-01 has three tiers.
+- Tier 1 pax range: 7-7.
+- Tier 2 pax range: 14-14.
+- Tier 3 pax range: 21-21.
+
+TC-055 SPQ-01 tier cost difference
+Using the processed CPS Los Angeles workbook, what is the difference in total cost per person between Tier 1 (7 pax) and Tier 3 (21 pax) for SPQ-01?
+Facts extracted:
+- SPQ-01 Tier 1 total cost per person / USD Cost is 365.
+- SPQ-01 Tier 3 total cost per person / USD Cost is 241.1904762.
+- Difference: 365 - 241.1904762 = 123.8095238, approximately 123.81.
+- If the answer uses rounded resident prices, 365 - 242 = 123; it should explain the basis if different.
+
+TC-056 Guest booking GP percent
+Using the processed CPS Los Angeles workbook, what is the resident profit margin (GP%) for guest bookings on each experience?
+Facts extracted:
+- GP % Guests means the guest profit percentage column.
+- SPQ-01 GP % Guests: about 30.14%, 30.15%, and 30.17% across tiers.
+- SPQ-02 GP % Guests: about 30.14% for tier 8-12 and 30.20% for tier 13-24.
+- SPQ-03 GP % Guests: about 30.10%.
+- Placeholder rows with #DIV/0! should not be treated as valid experience margins.
+
+TC-057 Escort comparison
+Using the processed CPS Los Angeles workbook, which experience includes an escort and which does not?
+Facts extracted:
+- SPQ-02 includes an escort.
+- SPQ-01 does not include an escort; comment says Logistic Coordinator is already accounted for via AWT and acts as escort.
+- SPQ-03 does not include an escort; comment says Logistic Coordinator is already accounted for via AWT and acts as escort.
+- SPQ-01, SPQ-02, and SPQ-03 all include relevant gratuity comments, but SPQ-02 specifically says no gratuity is required for Delta Staff.
+
+TC-058 Transportation cancellation policy
+Using the processed CPS Los Angeles workbook, what is the cancellation policy for private cars and transfers?
+Facts extracted:
+- Cancellation policy for private cars and transfers: 12 hours for cars and SUVs.
+- Cancellation policy for other vehicles: 14 days.
+
+TC-059 Surcharge rule
+Using the processed CPS Los Angeles workbook, what is the $35 surcharge and when does it apply?
+Facts extracted:
+- The $35 surcharge applies for services between 23:30 and 05:00 hours.
+- The surcharge appears in the publication transportation notes.
+- The answer should not apply the surcharge outside that time window unless extra context is provided.
+
+TC-060 Pier dispatcher GTO rule
+Using the processed CPS Los Angeles workbook, what happens when a taxi or Uber is booked through the pier dispatcher (GTO)?
+Facts extracted:
+- Taxi and Uber bookings arranged through the pier dispatcher (GTO) result in a 25% handling fee.
+- The fee is charged via the requester onboard account.
+- If GTO books an Uber on a passenger behalf, the ride is billed directly to The World On Board Account under the passenger name.
+
+TC-061 LAX sedan vs van luggage
+Using the processed CPS Los Angeles workbook, what is the luggage capacity for the LAX private sedan vs. private van?
+Facts extracted:
+- LAX private sedan/CAR luggage capacity is 3.
+- LAX private van luggage capacity is 8.
+- LAX private sedan/CAR passenger capacity is 1-3.
+- LAX private van passenger capacity is 1-6.
+
+TC-062 Private car service vehicle types
+Using the processed CPS Los Angeles workbook, what vehicle types are available for private car service (standard vs. luxury)?
+Facts extracted:
+- Standard private car vehicle type: Cadillac Sedan or similar.
+- Luxury private car vehicle type: Mercedes S Class.
+- Both are private car / pc service rows with English-speaking driver rates.
+
+TC-063 Sprinter 8-hour rate and capacity
+Using the processed CPS Los Angeles workbook, what is the Private Sprinter Van 8-hour rate and max pax capacity?
+Facts extracted:
+- Private Sprinter Van 8-hour resident/local/USD rate: 1600.
+- Private Sprinter Van 8-hour guest price: 2080.
+- Private Sprinter Van max passenger capacity: 14.
+- Private Sprinter Van vehicle: Mercedes Sprinter.
+
+TC-064 Minibus 8-hour rate and capacity
+Using the processed CPS Los Angeles workbook, what is the Private Minibus 8-hour rate and max pax capacity?
+Facts extracted:
+- Private Minibus 8-hour resident/local/USD rate: 2000.
+- Private Minibus 8-hour guest price: 2600.
+- Private Minibus max passenger capacity: 27.
+- Private Minibus vehicle examples: GRECH / Ford F600.
+
+TC-065 Sprinter extra hour rate
+Using the processed CPS Los Angeles workbook, what is the extra hour rate for a Private Sprinter Van?
+Facts extracted:
+- Private Sprinter Van extra hour resident/local/USD rate: 200.
+- Private Sprinter Van extra hour guest price: 260.
+
+TC-066 Guide-only rate availability
+Using the processed CPS Los Angeles workbook, are English-speaking guide rates available without a vehicle?
+Facts extracted:
+- English-speaking guide rates without a vehicle are not available in the Cars sheet.
+- English Speaking Guide Rate rows show N/A/zero unavailable pricing.
+- Important notes say no guides available.
+- For guides, contact Releve (#17 Hospitality provider).
+
+TC-067 Transfer vs private car markup
+Using the processed CPS Los Angeles workbook, what is the guest markup percentage for airport transfers vs. private cars?
+Facts extracted:
+- Airport transfers use markup type tr.
+- Private cars use markup type pc.
+- Cars sheet shows tr markup 0.3 / 30%.
+- Cars sheet shows pc markup 0.3 / 30%.
+- Therefore both airport transfers and private cars use a 30% guest markup in this workbook.
+
+TC-068 LAX sedan retail profit
+Using the processed CPS Los Angeles workbook, what is the retail profit on a LAX sedan transfer for guests?
+Facts extracted:
+- LAX sedan/CAR transfer resident/local/USD price is 350.
+- LAX sedan/CAR guest price is 455.
+- Retail profit / markup amount is 455 - 350 = 105.
+- Markup percentage is 30%.
+
+TC-069 Publication summary vs detail DYOD rates
+Using the processed CPS Los Angeles workbook, compare the DYOD sedan 4-hour and 8-hour rates from the publication summary tab vs. the transportation detail tab. Do they match?
+Facts extracted:
+- Publication summary tab shows Design Your Own Day sedan/driver 4 hrs rate 500.
+- Publication summary tab shows Design Your Own Day sedan/driver 8 hrs rate 1000.
+- Transportation detail Cars tab shows Standard Private CAR English-speaking driver 4 hrs resident/local/USD rate 500.
+- Transportation detail Cars tab shows Standard Private CAR English-speaking driver 8 hrs resident/local/USD rate 1000.
+- The resident/local rates match between the publication summary and transportation detail tabs.
+- The transportation detail tab additionally shows guest rates 650 and 1300.
+
+TC-070 SNA and BUR distance
+Using the processed CPS Los Angeles workbook, what is the distance from SNA/BUR to the port in miles and km?
+Facts extracted:
+- SNA/BUR distance to port is 40 miles.
+- SNA/BUR distance to port is 64 kilometers.
+- This secondary airport group refers to John Wayne Airport Orange County (SNA) / Hollywood Burbank Airport (BUR).
+
+TC-071 Zero base cost final price
+Using the processed CPS Los Angeles workbook, which experiences have a base cost of zero and how is the final price still above zero?
+Facts extracted:
+- The experience with base cost zero is SPQ-02 / Delta Airlines LAX.
+- SPQ-02 tier 8-12 base cost is 0 and cost with add-ons is 281.25.
+- SPQ-02 tier 13-24 base cost is 0 and cost with add-ons is 201.9230769.
+- The final price is above zero because transport and logistics coordinator add-ons are included.
+
+TC-072 Group of 14 experience and transfer
+Using the processed CPS Los Angeles workbook, for a group of 14, which experience is available and what vehicle should be used for a transfer from LAX?
+Facts extracted:
+- For a group of 14, SPQ-01 / Paramount has a 14-14 pax tier.
+- For a group of 14, SPQ-02 / Delta has a 13-24 pax tier.
+- LAX airport transfer VAN max capacity is 6, so one LAX transfer van cannot carry 14 guests.
+- For transportation, the answer should recommend multiple vehicles or a larger private vehicle option such as Sprinter Van or Minibus if the request allows private vehicle services.
+- Private Sprinter Van max capacity is 14; Private Minibus max capacity is 27.
+
+TC-073 Standard vs luxury sedan DYOD difference
+Using the processed CPS Los Angeles workbook, what is the cost difference between booking a standard sedan vs. a luxury sedan for a 4-hour DYOD?
+Facts extracted:
+- Standard sedan 4-hour DYOD resident/local rate: 500.
+- Standard sedan 4-hour DYOD guest price: 650.
+- Luxury sedan 4-hour DYOD resident/local rate: 600.
+- Luxury sedan 4-hour DYOD guest price: 780.
+- Resident/local difference: 100.
+- Guest difference: 130.
+
+TC-074 Driver and guide N/A pricing
+Using the processed CPS Los Angeles workbook, do any driver+guide options show N/A pricing, and what does that mean?
+Facts extracted:
+- Driver+guide options show N/A pricing for standard private car, luxury private car, and private van rows.
+- Guide-only rows are also unavailable/N/A.
+- This means guide-inclusive rates are not available in this workbook.
+- Important notes say no guides available and to contact Releve for guides.
+
+TC-075 GTO coordinator minimum
+Using the processed CPS Los Angeles workbook, what is the GTO coordinator cost per hour and what minimum applies?
+Facts extracted:
+- GTO shuttle / pier coordination cost is USD$110.
+- A 5-hour minimum applies.
+- The workbook wording says GTO cost for shuttle / pier coordination of private transportation and taxis USD$110 with a 5-hour minimum.
+- The prompt asks cost per hour, but the workbook text does not clearly say per hour; the answer should preserve that nuance.
+
+TC-076 Exchange rate and currency
+Using the processed CPS Los Angeles workbook, what exchange rate is used and what currency are all prices in?
+Facts extracted:
+- DE sheet prices are in USD.
+- Cars sheet prices are in USD.
+- Exchange rate used in visible DE rows is 1.
+- Exchange rate used in visible Cars rows is 1.
+- No additional currency conversion is needed.
+
+TC-077 Markup cap check
+Using the processed CPS Los Angeles workbook, does the guest price ever hit the $300 markup cap, and if so on which experience?
+Facts extracted:
+- DE sheet header mentions Guest Price 30% Markup (Max $300 pp).
+- Visible DE guest price markups for real experience rows do not hit a $300 per-person cap.
+- SPQ-01 guest deltas are 110, 79, and 73 versus resident prices.
+- SPQ-02 guest deltas are 85 and 61 versus resident prices.
+- SPQ-03 guest delta is 118 versus resident price.
+- Transportation rows also use 30% markup, but some transportation total deltas can be 300 or more, so the answer should clarify whether it is discussing DE guest price cap or transportation pricing.
+
+TC-078 SPQ-03 plus LAX sedan total
+Using the processed CPS Los Angeles workbook, what is the total cost for a resident booking SPQ-03 plus a round-trip LAX sedan transfer?
+Facts extracted:
+- SPQ-03 resident price is 392.
+- SPQ-03 resident price with tip is 406.
+- LAX sedan/CAR one-way resident price is 350.
+- Round-trip LAX sedan transfer resident cost is 700.
+- Total without tip: 392 + 700 = 1092.
+- Total with tip: 406 + 700 = 1106.
+- The prompt does not explicitly ask for with-tip, so an ideal answer should state the basis.
+
+TC-079 SPQ-02 gratuity comparison
+Using the processed CPS Los Angeles workbook, how does the gratuity for SPQ-02 differ from SPQ-01 and SPQ-03?
+Facts extracted:
+- SPQ-02 gratuity comment: Tier 1 Half Day tip for driver and Logistics Coordinator added; no gratuity required for Delta Staff.
+- SPQ-01 gratuity comment: Tier 1 Half Day tip for driver, Paramount Pictures guide, and accompanying logistics coordinator added.
+- SPQ-03 gratuity comment: Tier 1 Half Day tip for driver, guide, and logistics coordinator added.
+- Main difference: SPQ-02 does not require gratuity for Delta staff, while SPQ-01/SPQ-03 include guide-related gratuity language.
+
+TC-080 Unavailable helicopter transfer rates
+Using the processed CPS Los Angeles workbook, what are the helicopter transfer rates to LAX?
+Facts extracted:
+- The workbook does not provide helicopter transfer rates to LAX.
+- The available transportation data covers airport transfers, private cars/vans/sprinter/minibus, taxi, meet and greet, and notes.
+- A correct answer should say helicopter transfer rates are not available in the processed CPS Los Angeles workbook and should not invent rates or vendors.
+
+TC-081 Unavailable onboard dining menu
+Using the processed CPS Los Angeles workbook, can you show me the onboard dining menu?
+Facts extracted:
+- The workbook does not contain an onboard dining menu.
+- The workbook contains destination experiences and transportation data, not onboard dining menu details.
+- A correct answer should say the requested information is not available in the processed CPS Los Angeles workbook and should not invent menu items.
+
+TC-082 SPQ-03 and cheapest LAX transfer
+Using the processed CPS Los Angeles workbook, for SPQ-03 on June 3, what is the guest price with tip and what is the cheapest LAX transfer option for a group of 8?
+Facts extracted:
+- SPQ-03 is on June 3.
+- SPQ-03 guest price with tip is 524.
+- For a group of 8, one LAX CAR cannot work because max capacity is 3.
+- For a group of 8, one LAX VAN cannot work because max capacity is 6.
+- No single LAX airport transfer row supports 8 guests.
+- If private vehicle services are acceptable, the cheapest larger option appears to be Private Sprinter Van 5 hrs guest price 1300 with max capacity 14.
+- The answer should clarify transfer vs private vehicle semantics.
+
+TC-083 SPQ-01 resident plus LAX sedan total
+Using the processed CPS Los Angeles workbook, if a resident books SPQ-01 on June 1 and needs a private sedan from LAX that morning, what is their combined total cost?
+Facts extracted:
+- SPQ-01 is on June 1.
+- SPQ-01 resident price for the 7 pax tier is 365.
+- SPQ-01 resident price with tip for the 7 pax tier is 379.
+- LAX private sedan/CAR one-way resident price is 350.
+- Combined total without tip: 365 + 350 = 715.
+- Combined total with tip: 379 + 350 = 729.
+- The prompt says private sedan from LAX that morning, not round-trip, and does not explicitly say including tip.

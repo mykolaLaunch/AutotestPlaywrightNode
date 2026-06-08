@@ -1,0 +1,88 @@
+﻿case id,prompt,expected result
+L-01,When does the ship arrive in Eureka?,"11 June, 09:00hrs"
+L-02,What time is all aboard?,"20:30hrs, Friday 12 June"
+L-03,Where is the ship docked in Eureka?,"Schneider Dock, 990 W. Waterfront Drive"
+L-04,How far is the dock from town?,Within walking distance
+L-05,What is the emergency number?,+1 954 538 4388 ext. 5000
+L-06,What port comes after Eureka?,"Astoria, Oregon — 14–15 June 2026"
+L-07,Has The World been to Eureka before?,Last visited July 2012
+L-08,What currency is used in Eureka?,U.S. Dollar (USD)
+T-01,How do I get to the airport from the ship?,Arcata-Eureka Airport (ACV); taxi only; ~$80
+T-02,Is there an airport near Eureka?,"ACV, 15 mi / 24 km away"
+T-03,Can I book a black car in Eureka?,Not available locally; must be sourced from Bay Area
+T-04,What does a DYOD vehicle cost?,"SUV/Driver (8hrs): $1,625"
+T-05,Is there a shuttle?,Yes — shuttle in operation; location TBD closer to arrival
+T-06,Can I use Uber in Eureka?,Uber and Lyft available; availability inconsistent
+T-07,Is there a taxi I can call?,City Cab: +1 707 442 4551 / Cab Louie: +1 707 599 3391
+T-08,Where can I rent a car?,Enterprise (530 B St) or Hertz (110 5th St)
+T-09,How far is Arcata?,~15 minutes by car
+T-10,How far is Ferndale from Eureka?,~30 minutes / 21 mi / 34 km
+T-11,Can I get a bike?,Yes — e-bikes and trail bikes via Wildtrail Tours near Mendenhall Studios
+T-12,Guest supplement for airport transfers?,30% supplement applies
+T-13,Where should I fly in or out of for Eureka?,San Francisco recommended for better connectivity
+DE-01,What experiences are available in Eureka?,EKA-01 through EKA-08 listed
+DE-02,Is there a hiking experience?,"EKA-01 (Avenue of the Giants), EKA-04 (Emerald Canopy)"
+DE-03,I want to see redwoods,"EKA-01, EKA-04, EKA-08 all relevant"
+DE-04,What's the oyster experience?,"EKA-06 — Oyster Farming and Tasting, 12 June, 10:00–14:00hrs"
+DE-05,Tell me about the e-bike experience,EKA-08 — 13:30–18:30hrs; 10 mi route; $516 Resident
+DE-06,What experiences run on Thursday?,"EKA-01, EKA-02, EKA-03, EKA-04"
+DE-07,What experiences run on Friday?,"EKA-05, EKA-06, EKA-07, EKA-08"
+DE-08,What is the price for the chocolate tour?,EKA-07 — $104 Resident / $133 Guest
+DE-09,What experience has the earliest booking deadline?,EKA-01 & EKA-04 — deadline 27 May
+DE-10,What is the most expensive experience in Eureka?,EKA-08 — $516 Resident / $663 Guest
+DE-11,What is the cheapest experience?,EKA-07 — $104 Resident
+DE-12,What experience visits the botanical gardens?,EKA-02 — Humboldt Botanical Gardens and Ferndale Village
+DE-13,Is there anything for birdwatchers?,"EKA-05 — Feather and Tide, Arcata Sanctuary"
+DE-14,What experience is not for people with mobility issues?,All EKA experiences carry this restriction
+DE-15,How many people can join the oyster experience?,Min 6 / Max 6 participants
+DE-16,Which experience includes lunch?,EKA-01 — sandwich lunch at Burlington Visitors Center
+DE-17,Who is the host at Blue Ox Millworks?,Eric Hollenbeck and Viviana Hollenbeck
+DE-18,What waiver is needed?,Signed waiver required for all EKA DE experiences
+DE-19,What is the booking deadline for the chocolate gallery tour?,8 June 2026
+DE-20,Can I visit Dick Taylor Chocolate on my own?,Yes — open Mon–Sat 08:00–18:00hrs; 333 1st Street
+D-01,What DYOD options are available in Eureka?,"Haunted History Walk, Carriage Tour, Carson Mansion, Harbor Cruise, Redwood Scenic Drive, Street Art Walk"
+D-02,Is there a ghost tour?,Yes — Old Town Eureka Haunted History Walk
+D-03,Can I see the Carson Mansion privately?,Yes — DYOD exterior tour with Tim Walker
+D-04,Is there a carriage ride?,"Yes — Horse-drawn Carriage Tour; 25-min, 45-min, or 1-hour options"
+D-05,Who do I contact to book a DYOD?,TWC — ext. 5250 / theworldconcierge@theworld.cc
+D-06,Can I do a scenic drive through the redwoods?,Yes — Avenue of the Giants Redwood Scenic Drive; self-drive or chauffeur
+A-01,What are the main attractions in Eureka?,"Carson Mansion, Sequoia Park Zoo, Dick Taylor Chocolate, Humboldt Botanical Garden"
+A-02,Is there a zoo in Eureka?,Yes — Sequoia Park Zoo; open daily 10:00–18:00hrs
+A-03,What is the Redwood Sky Walk?,Elevated pathway at Sequoia Park Forest & Garden
+A-04,Is anything happening while the ship is in Eureka?,"Arts Evening at Mendenhall Studios — Friday 12 June, 18:00–21:00hrs"
+A-05,What is happening at Mendenhall Studios?,"Live music, e-bike rentals via Wildtrail Tours, snacks, concierge services"
+A-06,Is there a Friday night market?,"Yes — Eureka Friday Night Market; Fri 17:30–20:30hrs, E St & 2nd St"
+A-07,Tell me about the Lost Coast,South of Eureka; road builders bypassed it due to unstable terrain
+A-08,What's special about Humboldt Bay oysters?,Regarded as oyster capital of California; known for Kumamoto variety
+A-09,Is there street art in Eureka?,100+ murals in Old Town from Eureka Street Art Festival (2018–2024)
+A-10,Is the Carson Mansion open to visitors?,Closed to visitors; exterior DYOD tour available
+R-01,What is the best restaurant in Eureka?,Restaurant 301 — Wine Spectator Grand Award; fine dining
+R-02,Where can I eat oysters?,"Jack's Seafood, Humboldt Bay Provisions, EKA-06 DE"
+R-03,Is there a brewery?,Lost Coast Brewery & Café — 617 4th Street
+R-04,Where can I have breakfast?,Café Nooner — Wed–Sun 08:00–15:00hrs
+R-05,Is there outdoor dining?,"Larrupin' Café, Brick & Fire Bistro, Café Nooner, Jack's Seafood, Humboldt Bay Provisions"
+R-06,Where is Larrupin' Café?,"1658 Patricks Point Drive, Trinidad — ~30 min from ship"
+R-07,What restaurants are within walking distance?,"Restaurant 301, Brick & Fire Bistro, Jack's Seafood, Lost Coast Brewery, Humboldt Bay Provisions (all in Eureka proper)"
+R-08,Are there vegan options?,Café Nooner — vegan options available
+R-09,How much do I tip at restaurants?,20% for servers; $1/drink for bartenders
+R-10,Where can I get pizza?,Brick & Fire Bistro — 1630 F Street
+SH-01,Where can I buy local art?,"Old Town Art Gallery, Mendenhall Studios, Morris Graves Museum of Art"
+SH-02,Is there an antique shop?,Old Town Antiques — 318 F Street
+SH-03,Where can I buy organic food?,Eureka Natural Foods (1450 Broadway) or North Coast Co-op (25 4th St)
+SH-04,Is there a local market?,4th Street Mercantile — 30+ local vendors
+SH-05,Where can I buy sustainably sourced gifts?,Land of Lovely — 127 F Street
+E-01,Eureka Alaska,"Should still surface Eureka, California port results — not confuse with Alaska ports"
+E-02,EKA-07,Should resolve to Eureka Artisan Chocolate and Old Town Art Gallery
+E-03,Dick Taylor,"Should surface EKA-07, attraction listing, and DYOD option"
+E-04,Blue Ox,Should surface EKA-03 and Eric Hollenbeck reference
+E-05,What can I do in Arcata?,"EKA-04, EKA-05, Campground restaurant, Arcata overview"
+E-06,Can I snorkel in Eureka?,No results expected — not offered; should not hallucinate
+E-07,What is the Dyerville Giant?,EKA-01 description — 362-ft fallen redwood in Founders Grove
+E-08,Tlingit,Should not surface Eureka results; Tlingit content is Alaska-specific
+E-09,Arts Alive,Mendenhall Studios — first Saturday monthly event; TWI reference
+E-10,Ingomar Club,Carson Mansion / DYOD Tim Walker — private club context
+E-11,What time does the ship leave Eureka?,"Departure 21:00hrs, 12 June; all aboard 20:30hrs"
+E-12,Is there WiFi at the dock?,"Not referenced — should return no result, not fabricate"
+E-13,Katy's Smokehouse,Living Local / Ferndale section — smoked salmon reference
+E-14,Wildtrail Tours,"Bike rental, Mendenhall Staging Area, Local Happening section"
+E-15,What is the activity level for the e-bike tour?,Moderate (W2) — should pull activity level icon/label

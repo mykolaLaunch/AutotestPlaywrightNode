@@ -1,0 +1,146 @@
+[
+
+  {
+    "id": "TC-005",
+    "title": "Paramount pricing",
+    "question": "Using the processed CPS Los Angeles workbook, what is the Paramount Pictures VIP visit pricing?",
+    "expectedFacts": [
+      {
+        "label": "SPQ-01",
+        "variants": [
+          "SPQ-01"
+        ]
+      },
+      {
+        "label": "Paramount Pictures",
+        "variants": [
+          "Paramount Pictures"
+        ]
+      },
+      {
+        "label": "7 pax tier",
+        "variants": [
+          "7 pax",
+          "7-pax",
+          "7 participants",
+          "7.0"
+        ]
+      },
+      {
+        "label": "7 pax resident price 365",
+        "variants": [
+          "365"
+        ]
+      },
+      {
+        "label": "7 pax guest price 475",
+        "variants": [
+          "475"
+        ]
+      },
+      {
+        "label": "7 pax resident with-tip price 379",
+        "variants": [
+          "379"
+        ]
+      },
+      {
+        "label": "7 pax guest with-tip price 489",
+        "variants": [
+          "489"
+        ]
+      },
+      {
+        "label": "14 pax tier",
+        "variants": [
+          "14 pax",
+          "14-pax",
+          "14 participants",
+          "14.0"
+        ]
+      },
+      {
+        "label": "14 pax resident price 262",
+        "variants": [
+          "262",
+          "261.428"
+        ]
+      },
+      {
+        "label": "14 pax guest price 341",
+        "variants": [
+          "341"
+        ]
+      },
+      {
+        "label": "14 pax resident with-tip price 276",
+        "variants": [
+          "276"
+        ]
+      },
+      {
+        "label": "14 pax guest with-tip price 355",
+        "variants": [
+          "355"
+        ]
+      },
+      {
+        "label": "21 pax tier",
+        "variants": [
+          "21 pax",
+          "21-pax",
+          "21 participants",
+          "21.0"
+        ]
+      },
+      {
+        "label": "21 pax resident price 242",
+        "variants": [
+          "242",
+          "241.190"
+        ]
+      },
+      {
+        "label": "21 pax guest price 315",
+        "variants": [
+          "315"
+        ]
+      },
+      {
+        "label": "21 pax resident with-tip price 256",
+        "variants": [
+          "256"
+        ]
+      },
+      {
+        "label": "21 pax guest with-tip price 329",
+        "variants": [
+          "329"
+        ]
+      },
+      {
+        "label": "tiered pricing",
+        "variants": [
+          "tier",
+          "tiers",
+          "vary by participant"
+        ]
+      }
+    ],
+    "minimumMatches": 6,
+    "forbiddenPhrases": [
+      "1899-12-30"
+    ],
+    "knownFacts": [
+      "Tour code: SPQ-01.",
+      "Tour name: Paramount Pictures Exclusive VIP visit.",
+      "Tier 1: 7 pax, resident price 365, guest price 475, resident price with tip 379, guest price with tip 489.",
+      "Tier 2: 14 pax, resident price 262, guest price 341, resident price with tip 276, guest price with tip 355.",
+      "Tier 3: 21 pax, resident price 242, guest price 315, resident price with tip 256, guest price with tip 329.",
+      "Pricing varies by participant tier.",
+      "Base cost is 115 for each SPQ-01 tier.",
+      "Cost with add-ons/USD cost is 365 for 7 pax, 261.4285714 for 14 pax, and 241.1904762 for 21 pax."
+    ]
+  }
+
+]

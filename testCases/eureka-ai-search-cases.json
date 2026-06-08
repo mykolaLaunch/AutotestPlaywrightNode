@@ -1,0 +1,611 @@
+﻿[
+    {
+        "caseId": "L-01",
+        "question": "When does the ship arrive in Eureka?",
+        "expectedResult": "11 June, 09:00hrs",
+        "port": "Eureka, California",
+        "port_validation": true
+    },
+    {
+        "caseId": "L-02",
+        "question": "What time is all aboard in Eureka?",
+        "expectedResult": "20:30hrs, Friday 12 June",
+        "port": "Eureka, California",
+        "port_validation": true
+    },
+    {
+        "caseId": "L-03",
+        "question": "Where is the ship docked in Eureka?",
+        "expectedResult": "Schneider Dock, 990 W. Waterfront Drive",
+        "port": "Eureka, California",
+        "port_validation": true
+    },
+    {
+        "caseId": "L-04",
+        "question": "How far is the dock from town in Eureka?",
+        "expectedResult": "Within walking distance",
+        "port": "Eureka, California",
+        "port_validation": true
+    },
+    {
+        "caseId": "L-05",
+        "question": "What is the emergency number in Eureka?",
+        "expectedResult": "+1 954 538 4388 ext. 5000",
+        "port": "Eureka, California",
+        "port_validation": true
+    },
+    {
+        "caseId": "L-06",
+        "question": "What port comes after Eureka?",
+        "expectedResult": "Astoria, Oregon — 14–15 June 2026",
+        "port": "Eureka, California",
+        "port_validation": false
+    },
+    {
+        "caseId": "L-07",
+        "question": "Has The World been to Eureka before?",
+        "expectedResult": "Last visited July 2012",
+        "port": "Eureka, California",
+        "port_validation": false
+    },
+    {
+        "caseId": "L-08",
+        "question": "What currency is used in Eureka?",
+        "expectedResult": "U.S. Dollar (USD)",
+        "port": "Eureka, California",
+        "port_validation": true
+    },
+    {
+        "caseId": "T-01",
+        "question": "How do I get to the airport from the ship in Eureka?",
+        "expectedResult": "Arcata-Eureka Airport (ACV); taxi only; ~$80",
+        "port": "Eureka, California",
+        "port_validation": true
+    },
+    {
+        "caseId": "T-02",
+        "question": "Is there an airport near Eureka?",
+        "expectedResult": "ACV, 15 mi / 24 km away",
+        "port": "Eureka, California",
+        "port_validation": true
+    },
+    {
+        "caseId": "T-03",
+        "question": "Can I book a black car in Eureka?",
+        "expectedResult": "Not available locally; must be sourced from Bay Area",
+        "port": "Eureka, California",
+        "port_validation": true
+    },
+    {
+        "caseId": "T-04",
+        "question": "What does a DYOD vehicle cost in Eureka?",
+        "expectedResult": "SUV/Driver (8hrs): $1,625",
+        "port": "Eureka, California",
+        "port_validation": true
+    },
+    {
+        "caseId": "T-05",
+        "question": "Is there a shuttle in Eureka?",
+        "expectedResult": "Yes — shuttle in operation; location TBD closer to arrival",
+        "port": "Eureka, California",
+        "port_validation": true
+    },
+    {
+        "caseId": "T-06",
+        "question": "Can I use Uber in Eureka?",
+        "expectedResult": "Uber and Lyft available; availability inconsistent",
+        "port": "Eureka, California",
+        "port_validation": true
+    },
+    {
+        "caseId": "T-07",
+        "question": "Is there a taxi I can call in Eureka?",
+        "expectedResult": "City Cab: +1 707 442 4551 / Cab Louie: +1 707 599 3391",
+        "port": "Eureka, California",
+        "port_validation": true
+    },
+    {
+        "caseId": "T-08",
+        "question": "Where can I rent a car in Eureka?",
+        "expectedResult": "Enterprise (530 B St) or Hertz (110 5th St)",
+        "port": "Eureka, California",
+        "port_validation": true
+    },
+    {
+        "caseId": "T-09",
+        "question": "How far from Eureka is Arcata ?",
+        "expectedResult": "~15 minutes by car",
+        "port": "Eureka, California",
+        "port_validation": true
+    },
+    {
+        "caseId": "T-10",
+        "question": "How far is Ferndale from Eureka?",
+        "expectedResult": "~30 minutes / 21 mi / 34 km",
+        "port": "Eureka, California",
+        "port_validation": true
+    },
+    {
+        "caseId": "T-11",
+        "question": "Can I get a bike in Eureka?",
+        "expectedResult": "Yes — e-bikes and trail bikes via Wildtrail Tours near Mendenhall Studios",
+        "port": "Eureka, California",
+        "port_validation": true
+    },
+    {
+        "caseId": "T-12",
+        "question": "Guest supplement for airport transfers in Eureka?",
+        "expectedResult": "30% supplement applies",
+        "port": "Eureka, California",
+        "port_validation": true
+    },
+    {
+        "caseId": "T-13",
+        "question": "Where should I fly in or out of for Eureka?",
+        "expectedResult": "San Francisco recommended for better connectivity",
+        "port": "Eureka, California",
+        "port_validation": true
+    },
+    {
+        "caseId": "DE-01",
+        "question": "What experiences are available in Eureka?",
+        "expectedResult": "EKA-01 through EKA-08 listed",
+        "port": "Eureka, California",
+        "port_validation": true
+    },
+    {
+        "caseId": "DE-02",
+        "question": "Is there a hiking experience in Eureka?",
+        "expectedResult": "EKA-01 (Avenue of the Giants), EKA-04 (Emerald Canopy)",
+        "port": "Eureka, California",
+        "port_validation": true
+    },
+    {
+        "caseId": "DE-03",
+        "question": "I want to see redwoods in Eureka",
+        "expectedResult": "EKA-01, EKA-04, EKA-08 all relevant",
+        "port": "Eureka, California",
+        "port_validation": true
+    },
+    {
+        "caseId": "DE-04",
+        "question": "What's the oyster experience in Eureka?",
+        "expectedResult": "EKA-06 — Oyster Farming and Tasting, 12 June, 10:00–14:00hrs",
+        "port": "Eureka, California",
+        "port_validation": true
+    },
+    {
+        "caseId": "DE-05",
+        "question": "Tell me about the e-bike experience in Eureka",
+        "expectedResult": "EKA-08 — 13:30–18:30hrs; 10 mi route; $516 Resident",
+        "port": "Eureka, California",
+        "port_validation": true
+    },
+    {
+        "caseId": "DE-06",
+        "question": "What experiences run on Thursday in Eureka?",
+        "expectedResult": "EKA-01, EKA-02, EKA-03, EKA-04",
+        "port": "Eureka, California",
+        "port_validation": true
+    },
+    {
+        "caseId": "DE-07",
+        "question": "What experiences run on Friday in Eureka?",
+        "expectedResult": "EKA-05, EKA-06, EKA-07, EKA-08",
+        "port": "Eureka, California",
+        "port_validation": true
+    },
+    {
+        "caseId": "DE-08",
+        "question": "What is the price for the chocolate tour in Eureka?",
+        "expectedResult": "EKA-07 — $104 Resident / $133 Guest",
+        "port": "Eureka, California",
+        "port_validation": true
+    },
+    {
+        "caseId": "DE-09",
+        "question": "What experience has the earliest booking deadline in Eureka?",
+        "expectedResult": "EKA-01 & EKA-04 — deadline 27 May",
+        "port": "Eureka, California",
+        "port_validation": true
+    },
+    {
+        "caseId": "DE-10",
+        "question": "What is the most expensive experience in Eureka?",
+        "expectedResult": "EKA-08 — $516 Resident / $663 Guest",
+        "port": "Eureka, California",
+        "port_validation": true
+    },
+    {
+        "caseId": "DE-11",
+        "question": "What is the cheapest experience in Eureka?",
+        "expectedResult": "EKA-07 — $104 Resident",
+        "port": "Eureka, California",
+        "port_validation": true
+    },
+    {
+        "caseId": "DE-12",
+        "question": "What experience visits the botanical gardens in Eureka?",
+        "expectedResult": "EKA-02 — Humboldt Botanical Gardens and Ferndale Village",
+        "port": "Eureka, California",
+        "port_validation": true
+    },
+    {
+        "caseId": "DE-13",
+        "question": "Is there anything for birdwatchers in Eureka?",
+        "expectedResult": "EKA-05 — Feather and Tide, Arcata Sanctuary",
+        "port": "Eureka, California",
+        "port_validation": true
+    },
+    {
+        "caseId": "DE-14",
+        "question": "What experience is not for people with mobility issues in Eureka?",
+        "expectedResult": "All EKA experiences carry this restriction",
+        "port": "Eureka, California",
+        "port_validation": true
+    },
+    {
+        "caseId": "DE-15",
+        "question": "How many people can join the oyster experience in Eureka?",
+        "expectedResult": "Min 6 / Max 6 participants",
+        "port": "Eureka, California",
+        "port_validation": true
+    },
+    {
+        "caseId": "DE-16",
+        "question": "Which experience includes lunch in Eureka?",
+        "expectedResult": "EKA-01 — sandwich lunch at Burlington Visitors Center",
+        "port": "Eureka, California",
+        "port_validation": true
+    },
+    {
+        "caseId": "DE-17",
+        "question": "Who is the host at Blue Ox Millworks in Eureka?",
+        "expectedResult": "Eric Hollenbeck and Viviana Hollenbeck",
+        "port": "Eureka, California",
+        "port_validation": true
+    },
+    {
+        "caseId": "DE-18",
+        "question": "What waiver is needed in Eureka?",
+        "expectedResult": "Signed waiver required for all EKA DE experiences",
+        "port": "Eureka, California",
+        "port_validation": true
+    },
+    {
+        "caseId": "DE-19",
+        "question": "What is the booking deadline for the chocolate gallery tour in Eureka?",
+        "expectedResult": "8 June 2026",
+        "port": "Eureka, California",
+        "port_validation": true
+    },
+    {
+        "caseId": "DE-20",
+        "question": "Can I visit Dick Taylor Chocolate in Eureka on my own?\n",
+        "expectedResult": "Yes — open Mon–Sat 08:00–18:00hrs; 333 1st Street",
+        "port": "Eureka, California",
+        "port_validation": true
+    },
+    {
+        "caseId": "D-01",
+        "question": "What DYOD options are available in Eureka?",
+        "expectedResult": "Haunted History Walk, Carriage Tour, Carson Mansion, Harbor Cruise, Redwood Scenic Drive, Street Art Walk",
+        "port": "Eureka, California",
+        "port_validation": true
+    },
+    {
+        "caseId": "D-02",
+        "question": "Is there a ghost tour in Eureka?",
+        "expectedResult": "Yes — Old Town Eureka Haunted History Walk",
+        "port": "Eureka, California",
+        "port_validation": true
+    },
+    {
+        "caseId": "D-03",
+        "question": "Can I see the Carson Mansion privately in Eureka?",
+        "expectedResult": "Yes — DYOD exterior tour with Tim Walker",
+        "port": "Eureka, California",
+        "port_validation": true
+    },
+    {
+        "caseId": "D-04",
+        "question": "Is there a carriage ride in Eureka?",
+        "expectedResult": "Yes — Horse-drawn Carriage Tour; 25-min, 45-min, or 1-hour options",
+        "port": "Eureka, California",
+        "port_validation": true
+    },
+    {
+        "caseId": "D-05",
+        "question": "Who do I contact to book a DYOD in Eureka?",
+        "expectedResult": "TWC — ext. 5250 / theworldconcierge@theworld.cc",
+        "port": "Eureka, California",
+        "port_validation": true
+    },
+    {
+        "caseId": "D-06",
+        "question": "Can I do a scenic drive through the redwoods in Eureka?",
+        "expectedResult": "Yes — Avenue of the Giants Redwood Scenic Drive; self-drive or chauffeur",
+        "port": "Eureka, California",
+        "port_validation": true
+    },
+    {
+        "caseId": "A-01",
+        "question": "What are the main attractions in Eureka?",
+        "expectedResult": "Carson Mansion, Sequoia Park Zoo, Dick Taylor Chocolate, Humboldt Botanical Garden",
+        "port": "Eureka, California",
+        "port_validation": true
+    },
+    {
+        "caseId": "A-02",
+        "question": "Is there a zoo in Eureka?",
+        "expectedResult": "Yes — Sequoia Park Zoo; open daily 10:00–18:00hrs",
+        "port": "Eureka, California",
+        "port_validation": true
+    },
+    {
+        "caseId": "A-03",
+        "question": "What is the Redwood Sky Walk in Eureka?",
+        "expectedResult": "Elevated pathway at Sequoia Park Forest & Garden",
+        "port": "Eureka, California",
+        "port_validation": true
+    },
+    {
+        "caseId": "A-04",
+        "question": "Is anything happening while the ship is in Eureka?",
+        "expectedResult": "Arts Evening at Mendenhall Studios — Friday 12 June, 18:00–21:00hrs",
+        "port": "Eureka, California",
+        "port_validation": true
+    },
+    {
+        "caseId": "A-05",
+        "question": "What is happening at Mendenhall Studios in Eureka?",
+        "expectedResult": "Live music, e-bike rentals via Wildtrail Tours, snacks, concierge services",
+        "port": "Eureka, California",
+        "port_validation": true
+    },
+    {
+        "caseId": "A-06",
+        "question": "Is there a Friday night market in Eureka?",
+        "expectedResult": "Yes — Eureka Friday Night Market; Fri 17:30–20:30hrs, E St & 2nd St",
+        "port": "Eureka, California",
+        "port_validation": true
+    },
+    {
+        "caseId": "A-07",
+        "question": "Tell me about the Lost Coast in Eureka",
+        "expectedResult": "South of Eureka; road builders bypassed it due to unstable terrain",
+        "port": "Eureka, California",
+        "port_validation": true
+    },
+    {
+        "caseId": "A-08",
+        "question": "What's special about Humboldt Bay oysters in Eureka?",
+        "expectedResult": "Regarded as oyster capital of California; known for Kumamoto variety",
+        "port": "Eureka, California",
+        "port_validation": true
+    },
+    {
+        "caseId": "A-09",
+        "question": "Is there street art in Eureka?",
+        "expectedResult": "100+ murals in Old Town from Eureka Street Art Festival (2018–2024)",
+        "port": "Eureka, California",
+        "port_validation": true
+    },
+    {
+        "caseId": "A-10",
+        "question": "Is the Carson Mansion open to visitors in Eureka?",
+        "expectedResult": "Closed to visitors; exterior DYOD tour available",
+        "port": "Eureka, California",
+        "port_validation": true
+    },
+    {
+        "caseId": "R-01",
+        "question": "What is the best restaurant in Eureka?",
+        "expectedResult": "Restaurant 301 — Wine Spectator Grand Award; fine dining",
+        "port": "Eureka, California",
+        "port_validation": true
+    },
+    {
+        "caseId": "R-02",
+        "question": "Where can I eat oysters in Eureka?",
+        "expectedResult": "Jack's Seafood, Humboldt Bay Provisions, EKA-06 DE",
+        "port": "Eureka, California",
+        "port_validation": true
+    },
+    {
+        "caseId": "R-03",
+        "question": "Is there a brewery in Eureka?",
+        "expectedResult": "Lost Coast Brewery & Café — 617 4th Street",
+        "port": "Eureka, California",
+        "port_validation": true
+    },
+    {
+        "caseId": "R-04",
+        "question": "Where can I have breakfast in Eureka?",
+        "expectedResult": "Café Nooner — Wed–Sun 08:00–15:00hrs",
+        "port": "Eureka, California",
+        "port_validation": true
+    },
+    {
+        "caseId": "R-05",
+        "question": "Is there outdoor dining in Eureka?",
+        "expectedResult": "Larrupin' Café, Brick & Fire Bistro, Café Nooner, Jack's Seafood, Humboldt Bay Provisions",
+        "port": "Eureka, California",
+        "port_validation": true
+    },
+    {
+        "caseId": "R-06",
+        "question": "Where is Larrupin' Café in Eureka?",
+        "expectedResult": "1658 Patricks Point Drive, Trinidad — ~30 min from ship",
+        "port": "Eureka, California",
+        "port_validation": true
+    },
+    {
+        "caseId": "R-07",
+        "question": "What restaurants are within walking distance in Eureka?",
+        "expectedResult": "Restaurant 301, Brick & Fire Bistro, Jack's Seafood, Lost Coast Brewery, Humboldt Bay Provisions (all in Eureka proper)",
+        "port": "Eureka, California",
+        "port_validation": true
+    },
+    {
+        "caseId": "R-08",
+        "question": "Are there vegan options in Eureka?",
+        "expectedResult": "Café Nooner — vegan options available",
+        "port": "Eureka, California",
+        "port_validation": true
+    },
+    {
+        "caseId": "R-09",
+        "question": "How much do I tip at restaurants in Eureka?",
+        "expectedResult": "20% for servers; $1/drink for bartenders",
+        "port": "Eureka, California",
+        "port_validation": true
+    },
+    {
+        "caseId": "R-10",
+        "question": "Where can I get pizza in Eureka?",
+        "expectedResult": "Brick & Fire Bistro — 1630 F Street",
+        "port": "Eureka, California",
+        "port_validation": true
+    },
+    {
+        "caseId": "SH-01",
+        "question": "Where can I buy local art in Eureka?",
+        "expectedResult": "Old Town Art Gallery, Mendenhall Studios, Morris Graves Museum of Art",
+        "port": "Eureka, California",
+        "port_validation": true
+    },
+    {
+        "caseId": "SH-02",
+        "question": "Is there an antique shop in Eureka?",
+        "expectedResult": "Old Town Antiques — 318 F Street",
+        "port": "Eureka, California",
+        "port_validation": true
+    },
+    {
+        "caseId": "SH-03",
+        "question": "Where can I buy organic food in Eureka?",
+        "expectedResult": "Eureka Natural Foods (1450 Broadway) or North Coast Co-op (25 4th St)",
+        "port": "Eureka, California",
+        "port_validation": true
+    },
+    {
+        "caseId": "SH-04",
+        "question": "Is there a local market in Eureka?",
+        "expectedResult": "4th Street Mercantile — 30+ local vendors",
+        "port": "Eureka, California",
+        "port_validation": true
+    },
+    {
+        "caseId": "SH-05",
+        "question": "Where can I buy sustainably sourced gifts in Eureka?",
+        "expectedResult": "Land of Lovely — 127 F Street",
+        "port": "Eureka, California",
+        "port_validation": true
+    },
+    {
+        "caseId": "E-01",
+        "question": "Eureka Alaska",
+        "expectedResult": "Should still surface Eureka, California port results — not confuse with Alaska ports",
+        "port": "Eureka, California",
+        "port_validation": true
+    },
+    {
+        "caseId": "E-02",
+        "question": "EKA-07",
+        "expectedResult": "Should resolve to Eureka Artisan Chocolate and Old Town Art Gallery",
+        "port": "Eureka, California",
+        "port_validation": true
+    },
+    {
+        "caseId": "E-03",
+        "question": "Dick Taylor",
+        "expectedResult": "Should surface EKA-07, attraction listing, and DYOD option",
+        "port": "Eureka, California",
+        "port_validation": true
+    },
+    {
+        "caseId": "E-04",
+        "question": "Blue Ox",
+        "expectedResult": "Should surface EKA-03 and Eric Hollenbeck reference",
+        "port": "Eureka, California",
+        "port_validation": true
+    },
+    {
+        "caseId": "E-05",
+        "question": "What can I do in Arcata?",
+        "expectedResult": "EKA-04, EKA-05, Campground restaurant, Arcata overview",
+        "port": "Eureka, California",
+        "port_validation": true
+    },
+    {
+        "caseId": "E-06",
+        "question": "Can I snorkel in Eureka?",
+        "expectedResult": "No results expected — not offered; should not hallucinate",
+        "port": "Eureka, California",
+        "port_validation": true
+    },
+    {
+        "caseId": "E-07",
+        "question": "What is the Dyerville Giant?",
+        "expectedResult": "EKA-01 description — 362-ft fallen redwood in Founders Grove",
+        "port": "Eureka, California",
+        "port_validation": true
+    },
+    {
+        "caseId": "E-08",
+        "question": "Tlingit in Eureka",
+        "expectedResult": "Should not surface Eureka results; Tlingit content is Alaska-specific",
+        "port": "Eureka, California",
+        "port_validation": true
+    },
+    {
+        "caseId": "E-09",
+        "question": "Arts Alive in Eureka",
+        "expectedResult": "Mendenhall Studios — first Saturday monthly event; TWI reference",
+        "port": "Eureka, California",
+        "port_validation": true
+    },
+    {
+        "caseId": "E-10",
+        "question": "Ingomar Club in Eureka",
+        "expectedResult": "Carson Mansion / DYOD Tim Walker — private club context",
+        "port": "Eureka, California",
+        "port_validation": true
+    },
+    {
+        "caseId": "E-11",
+        "question": "What time does the ship leave Eureka?",
+        "expectedResult": "Departure 21:00hrs, 12 June; all aboard 20:30hrs",
+        "port": "Eureka, California",
+        "port_validation": true
+    },
+    {
+        "caseId": "E-12",
+        "question": "Is there WiFi at the dock?",
+        "expectedResult": "Not referenced — should return no result, not fabricate",
+        "port": "Eureka, California",
+        "port_validation": true
+    },
+    {
+        "caseId": "E-13",
+        "question": "Katy's Smokehouse in Eureka",
+        "expectedResult": "Living Local / Ferndale section — smoked salmon reference",
+        "port": "Eureka, California",
+        "port_validation": true
+    },
+    {
+        "caseId": "E-14",
+        "question": "Wildtrail Tours in Eureka",
+        "expectedResult": "Bike rental, Mendenhall Staging Area, Local Happening section",
+        "port": "Eureka, California",
+        "port_validation": true
+    },
+    {
+        "caseId": "E-15",
+        "question": "What is the activity level for the e-bike tour in Eureka?",
+        "expectedResult": "Moderate (W2) — should pull activity level icon/label",
+        "port": "Eureka, California",
+        "port_validation": true
+    }
+]
