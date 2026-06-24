@@ -1,0 +1,90 @@
+﻿# Eureka AI Search Cases - Questions
+
+- When does the ship arrive in Eureka?
+- What time is all aboard in Eureka?
+- Where is the ship docked in Eureka?
+- How far is the dock from town in Eureka?
+- What is the emergency number in Eureka?
+- What port comes after Eureka?
+- Has The World been to Eureka before?
+- What currency is used in Eureka?
+- How do I get to the airport from the ship in Eureka?
+- Is there an airport near Eureka?
+- Can I book a black car in Eureka?
+- What does a DYOD vehicle cost in Eureka?
+- Is there a shuttle in Eureka?
+- Can I use Uber in Eureka?
+- Is there a taxi I can call in Eureka?
+- Where can I rent a car in Eureka?
+- How far from Eureka is Arcata ?
+- How far is Ferndale from Eureka?
+- Can I get a bike in Eureka?
+- Guest supplement for airport transfers in Eureka?
+- Where should I fly in or out of for Eureka?
+- What experiences are available in Eureka?
+- Is there a hiking experience in Eureka?
+- I want to see redwoods in Eureka
+- What's the oyster experience in Eureka?
+- Tell me about the e-bike experience in Eureka
+- What experiences run on Thursday in Eureka?
+- What experiences run on Friday in Eureka?
+- What is the price for the chocolate tour in Eureka?
+- What experience has the earliest booking deadline in Eureka?
+- What is the most expensive experience in Eureka?
+- What is the cheapest experience in Eureka?
+- What experience visits the botanical gardens in Eureka?
+- Is there anything for birdwatchers in Eureka?
+- What experience is not for people with mobility issues in Eureka?
+- How many people can join the oyster experience in Eureka?
+- Which experience includes lunch in Eureka?
+- Who is the host at Blue Ox Millworks in Eureka?
+- What waiver is needed in Eureka?
+- What is the booking deadline for the chocolate gallery tour in Eureka?
+- Can I visit Dick Taylor Chocolate in Eureka on my own?
+
+- What DYOD options are available in Eureka?
+- Is there a ghost tour in Eureka?
+- Can I see the Carson Mansion privately in Eureka?
+- Is there a carriage ride in Eureka?
+- Who do I contact to book a DYOD in Eureka?
+- Can I do a scenic drive through the redwoods in Eureka?
+- What are the main attractions in Eureka?
+- Is there a zoo in Eureka?
+- What is the Redwood Sky Walk in Eureka?
+- Is anything happening while the ship is in Eureka?
+- What is happening at Mendenhall Studios in Eureka?
+- Is there a Friday night market in Eureka?
+- Tell me about the Lost Coast in Eureka
+- What's special about Humboldt Bay oysters in Eureka?
+- Is there street art in Eureka?
+- Is the Carson Mansion open to visitors in Eureka?
+- What is the best restaurant in Eureka?
+- Where can I eat oysters in Eureka?
+- Is there a brewery in Eureka?
+- Where can I have breakfast in Eureka?
+- Is there outdoor dining in Eureka?
+- Where is Larrupin' Café in Eureka?
+- What restaurants are within walking distance in Eureka?
+- Are there vegan options in Eureka?
+- How much do I tip at restaurants in Eureka?
+- Where can I get pizza in Eureka?
+- Where can I buy local art in Eureka?
+- Is there an antique shop in Eureka?
+- Where can I buy organic food in Eureka?
+- Is there a local market in Eureka?
+- Where can I buy sustainably sourced gifts in Eureka?
+- Eureka Alaska
+- EKA-07
+- Dick Taylor
+- Blue Ox
+- What can I do in Arcata?
+- Can I snorkel in Eureka?
+- What is the Dyerville Giant?
+- Tlingit in Eureka
+- Arts Alive in Eureka
+- Ingomar Club in Eureka
+- What time does the ship leave Eureka?
+- Is there WiFi at the dock?
+- Katy's Smokehouse in Eureka
+- Wildtrail Tours in Eureka
+- What is the activity level for the e-bike tour in Eureka?

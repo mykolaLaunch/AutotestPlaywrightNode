@@ -44,6 +44,14 @@ export interface ExpectedAnswerCase {
   source?: string;
 }
 
+export interface EurekaAiSearchCase {
+  caseId: string;
+  question: string;
+  expectedResult: string;
+  port?: string;
+  port_validation?: boolean;
+}
+
 export class TestCaseRepository {
   private readonly baseDir: string;
 
@@ -71,9 +79,29 @@ export class TestCaseRepository {
     return this.readJson<ExpectedAnswerCase[]>('matanga-los-angeles-expected-answer-cases.json');
   }
 
+  public getEurekaAiSearchCases(caseFilePath?: string): EurekaAiSearchCase[] {
+    return this.readJson<EurekaAiSearchCase[]>(caseFilePath ?? 'eureka-ai-search-cases.json');
+  }
+
   private readJson<T>(fileName: string): T {
-    const filePath = path.join(this.baseDir, fileName);
-    const raw = fs.readFileSync(filePath, 'utf8');
+    const filePath = this.resolveCaseFilePath(fileName);
+    const raw = fs.readFileSync(filePath, 'utf8').replace(/^\uFEFF/, '');
     return JSON.parse(raw) as T;
+  }
+
+  private resolveCaseFilePath(fileNameOrPath: string): string {
+    if (path.isAbsolute(fileNameOrPath)) {
+      return fileNameOrPath;
+    }
+
+    if (
+      fileNameOrPath.startsWith('.') ||
+      fileNameOrPath.includes('/') ||
+      fileNameOrPath.includes('\\')
+    ) {
+      return path.resolve(process.cwd(), fileNameOrPath);
+    }
+
+    return path.join(this.baseDir, fileNameOrPath);
   }
 }

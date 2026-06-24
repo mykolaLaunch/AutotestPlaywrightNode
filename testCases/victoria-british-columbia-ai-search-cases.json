@@ -1,0 +1,660 @@
+[
+    {
+        "caseId": "L-01",
+        "question": "When does the ship arrive in Victoria, British Columbia ?",
+        "expectedResult": "16 June 2026, 18:00hrs",
+        "port": "Victoria, British Columbia",
+        "port_validation": true
+    },
+    {
+        "caseId": "L-02",
+        "question": "What time is all aboard in Victoria, British Columbia?",
+        "expectedResult": "17:30hrs, Friday 19 June 2026",
+        "port": "Victoria, British Columbia",
+        "port_validation": true
+    },
+    {
+        "caseId": "L-03",
+        "question": "Where is the ship docked in Victoria, British Columbia?",
+        "expectedResult": "Ogden Point Terminal, Pier B (South), 185 Dallas Rd., Victoria, BC V8V 1A1",
+        "port": "Victoria, British Columbia",
+        "port_validation": true
+    },
+    {
+        "caseId": "L-04",
+        "question": "How far is Ogden Point from downtown Victoria, British Columbia (Inner Harbour)?",
+        "expectedResult": "~1.5 km / ~20-min walk along the Dallas Road waterfront",
+        "port": "Victoria, British Columbia",
+        "port_validation": true
+    },
+    {
+        "caseId": "L-05",
+        "question": "What is the emergency number in Victoria, British Columbia?",
+        "expectedResult": "911 (local); +1 954 538 4388 ext. 5000 (ship)",
+        "port": "Victoria, British Columbia",
+        "port_validation": true
+    },
+    {
+        "caseId": "L-06",
+        "question": "What port comes after Victoria, British Columbia?",
+        "expectedResult": "Port Alberni, British Columbia — 20 June 2026",
+        "port": "Victoria, British Columbia",
+        "port_validation": false
+    },
+    {
+        "caseId": "L-07",
+        "question": "What port was before Victoria, British Columbia ?",
+        "expectedResult": "Eureka, California",
+        "port": "Victoria, British Columbia",
+        "port_validation": true
+    },
+    {
+        "caseId": "L-08",
+        "question": "What currency is used in Victoria, British Columbia?",
+        "expectedResult": "Canadian Dollar (CAD)",
+        "port": "Victoria, British Columbia",
+        "port_validation": true
+    },
+    {
+        "caseId": "L-09",
+        "question": "Does the ship move berths during the Victoria, British Columbia call?",
+        "expectedResult": "Yes — on 18 June the ship temporarily proceeds to anchorage from 16:30–19:00hrs due to port traffic (no tender operations during that window), then returns to Ogden Point Pier B (North) from 19:00hrs until departure.",
+        "port": "Victoria, British Columbia",
+        "port_validation": true
+    },
+    {
+        "caseId": "L-10",
+        "question": "Is clearance required in Victoria, British Columbia?",
+        "expectedResult": "Yes — clearance is required on arrival 16 June for R&G disembarking at Port Alberni (20–21 June), Prince Rupert (23–24 June), and Haida Gwaii (25–26 June); last-minute requests may not be approved.",
+        "port": "Victoria, British Columbia",
+        "port_validation": true
+    },
+    {
+        "caseId": "L-11",
+        "question": "What time does the ship leave Victoria, British Columbia?",
+        "expectedResult": "Departure 18:00hrs, 19 June 2026; all aboard 17:30hrs",
+        "port": "Victoria, British Columbia",
+        "port_validation": true
+    },
+    {
+        "caseId": "L-12",
+        "question": "What language is spoken in Victoria, British Columbia?",
+        "expectedResult": "English (official); French also official nationally in Canada",
+        "port": "Victoria, British Columbia",
+        "port_validation": true
+    },
+    {
+        "caseId": "T-01",
+        "question": "How do I get to the airport from Ogden Point in Victoria, British Columbia?",
+        "expectedResult": "Victoria International Airport (YYJ); taxi ~CAD $65–80, ~30 min; YYJ Airport Shuttle ~CAD $25",
+        "port": "Victoria, British Columbia",
+        "port_validation": true
+    },
+    {
+        "caseId": "T-02",
+        "question": "Is there an airport near Victoria, British Columbia?",
+        "expectedResult": "Yes — YYJ (Victoria International), ~26 km / 16 mi north in Sidney",
+        "port": "Victoria, British Columbia",
+        "port_validation": true
+    },
+    {
+        "caseId": "T-03",
+        "question": "Can I book a black car in Victoria, British Columbia?",
+        "expectedResult": "Yes — LimoStop (+1 250 386 8294) and Empress Limousine (+1 250 381 3717)",
+        "port": "Victoria, British Columbia",
+        "port_validation": true
+    },
+    {
+        "caseId": "T-04",
+        "question": "What standard vehicle classes are available for DYOD in Victoria, British Columbia?",
+        "expectedResult": "Sedan, SUV, luxury SUV, and 6–10 passenger van; chauffeur-driven via TWC",
+        "port": "Victoria, British Columbia",
+        "port_validation": true
+    },
+    {
+        "caseId": "T-05",
+        "question": "Is there a shuttle from Ogden Point to downtown Victoria, British Columbia?",
+        "expectedResult": "Yes — complimentary terminal shuttle to Inner Harbour; pedicabs also at pier",
+        "port": "Victoria, British Columbia",
+        "port_validation": true
+    },
+    {
+        "caseId": "T-06",
+        "question": "Can I use Uber in Victoria, British Columbia?",
+        "expectedResult": "Yes — Uber and Lyft both operate in Victoria",
+        "port": "Victoria, British Columbia",
+        "port_validation": true
+    },
+    {
+        "caseId": "T-07",
+        "question": "Is there a taxi I can call in Victoria, British Columbia?",
+        "expectedResult": "Yellow Cab: +1 250 381 2222 / Bluebird Cabs: +1 250 382 4235",
+        "port": "Victoria, British Columbia",
+        "port_validation": true
+    },
+    {
+        "caseId": "T-08",
+        "question": "Where can I rent a car in Victoria, British Columbia?",
+        "expectedResult": "Enterprise (2861 Douglas St), Budget (757 Douglas St), Hertz (YYJ & 102-3401 Douglas St)",
+        "port": "Victoria, British Columbia",
+        "port_validation": true
+    },
+    {
+        "caseId": "T-09",
+        "question": "How far from Ogden Point is Butchart Gardens in Victoria, British Columbia?",
+        "expectedResult": "~23 km / 35–40 min by car",
+        "port": "Victoria, British Columbia",
+        "port_validation": true
+    },
+    {
+        "caseId": "T-10",
+        "question": "How far is Sidney from Ogden Point in Victoria, British Columbia?",
+        "expectedResult": "~27 km / ~30 min by car",
+        "port": "Victoria, British Columbia",
+        "port_validation": true
+    },
+    {
+        "caseId": "T-11",
+        "question": "Can I rent a bike in Victoria, British Columbia?",
+        "expectedResult": "Yes — The Pedaler (321 Belleville St) and Cycle BC Rentals (685 Humboldt St); e-bikes and standard bikes available",
+        "port": "Victoria, British Columbia",
+        "port_validation": true
+    },
+    {
+        "caseId": "T-12",
+        "question": "What is the guest supplement for airport transfers in Victoria, British Columbia?",
+        "expectedResult": "30% supplement applies (standard policy)",
+        "port": "Victoria, British Columbia",
+        "port_validation": true
+    },
+    {
+        "caseId": "T-13",
+        "question": "Where should I fly in or out of for Victoria, British Columbia?",
+        "expectedResult": "YYJ (Victoria) for direct service; YVR (Vancouver) or SEA (Seattle) recommended for international connectivity",
+        "port": "Victoria, British Columbia",
+        "port_validation": true
+    },
+    {
+        "caseId": "T-14",
+        "question": "How do I get from Seattle to Victoria, British Columbia?",
+        "expectedResult": "Victoria Clipper passenger ferry (~3 hrs) from Seattle Pier 69; or fly SEA/YVR + connection to YYJ",
+        "port": "Victoria, British Columbia",
+        "port_validation": true
+    },
+    {
+        "caseId": "T-15",
+        "question": "How far is Sooke from Ogden Point in Victoria, British Columbia?",
+        "expectedResult": "~42 km / ~50 min by car",
+        "port": "Victoria, British Columbia",
+        "port_validation": true
+    },
+    {
+        "caseId": "T-16",
+        "question": "Is public transit available from Ogden Point in Victoria, British Columbia?",
+        "expectedResult": "Yes — BC Transit Route 30 stops near Ogden Point; CAD $2.50 cash fare",
+        "port": "Victoria, British Columbia",
+        "port_validation": true
+    },
+    {
+        "caseId": "T-17",
+        "question": "What's the cost of a 4-hour sedan/driver  in Victoria, British Columbia?",
+        "expectedResult": "4-hour sedan/driver cost $509",
+        "port": "Victoria, British Columbia",
+        "port_validation": true
+    },
+    {
+        "caseId": "T-18",
+        "question": "What's the cost of a 8-hour sedan/driver/guide  in Victoria, British Columbia?",
+        "expectedResult": "8-hour sedan/driver/guide cost $1538",
+        "port": "Victoria, British Columbia",
+        "port_validation": true
+    },
+    {
+        "caseId": "T-18",
+        "question": "What is the price and capacity of the private sedan transfer from Victoria International Airport in Victoria, British Columbia?",
+        "expectedResult": "The private sedan transfer from Victoria International Airport costs $173. It has a capacity of 5 passengers and 4 pieces of luggage.",
+        "port": "Victoria, British Columbia",
+        "port_validation": true
+    },
+    {
+        "caseId": "DE-01",
+        "question": "Where can I see the full list of Design Experiences offered in Victoria, British Columbia?",
+        "expectedResult": "On Navigator under Victoria 16–19 June 2026 → Experiences tab",
+        "port": "Victoria, British Columbia",
+        "port_validation": true
+    },
+    {
+        "caseId": "DE-02",
+        "question": "Is Butchart Gardens accessible as a guided experience or self-guided visit in Victoria, British Columbia?",
+        "expectedResult": "Both — typically offered as a curated Design Experience and also accessible independently (open daily, ~45 min drive from Ogden Point)",
+        "port": "Victoria, British Columbia",
+        "port_validation": true
+    },
+    {
+        "caseId": "DE-03",
+        "question": "Who are the main whale-watching operators in Victoria, British Columbia Inner Harbour?",
+        "expectedResult": "Eagle Wing Tours, Prince of Whales, Orca Spirit Adventures — all depart from Inner Harbour, ~3 hr tours",
+        "port": "Victoria, British Columbia",
+        "port_validation": true
+    },
+    {
+        "caseId": "DE-04",
+        "question": "Where is the most iconic Afternoon Tea served in Victoria, British Columbia?",
+        "expectedResult": "Fairmont Empress (721 Government St) — reservations essential, ~CAD $95 per person",
+        "port": "Victoria, British Columbia",
+        "port_validation": true
+    },
+    {
+        "caseId": "DE-05",
+        "question": "What is the best cycling route for a guided ride in Victoria, British Columbia?",
+        "expectedResult": "Galloping Goose Regional Trail — 55 km rail-trail starting downtown; e-bike rides typically cover Inner Harbour → Selkirk Trestle → Switch Bridge",
+        "port": "Victoria, British Columbia",
+        "port_validation": true
+    },
+    {
+        "caseId": "DE-06",
+        "question": "Which day of the Victoria, British Columbia call has the most flexible schedule for full-day excursions?",
+        "expectedResult": "Wednesday 17 June and Thursday 18 June — both full days in port with no transit constraints (note the 18 June 16:30–19:00hrs anchorage shift)",
+        "port": "Victoria, British Columbia",
+        "port_validation": true
+    },
+    {
+        "caseId": "DE-07",
+        "question": "What is the latest a guest can return to the ship on the final day in Victoria, British Columbia?",
+        "expectedResult": "17:30hrs, Friday 19 June 2026 (all aboard); ship departs 18:00hrs",
+        "port": "Victoria, British Columbia",
+        "port_validation": true
+    },
+    {
+        "caseId": "DE-08",
+        "question": "What is the standard public admission to Butchart Gardens in summer in Victoria, British Columbia?",
+        "expectedResult": "~CAD $39 adult (June–September peak rate)",
+        "port": "Victoria, British Columbia",
+        "port_validation": true
+    },
+    {
+        "caseId": "DE-09",
+        "question": "What is the general booking lead time for Design Experiences in Victoria, British Columbia?",
+        "expectedResult": "Standard policy: booking deadlines typically 7 days prior to the experience date; see Navigator for per-experience deadline",
+        "port": "Victoria, British Columbia",
+        "port_validation": true
+    },
+    {
+        "caseId": "DE-10",
+        "question": "What is typically the most expensive category of experience in Victoria, British Columbia?",
+        "expectedResult": "Private floatplane tours and private whale-watching charters — typically CAD $400–800+ per person",
+        "port": "Victoria, British Columbia",
+        "port_validation": true
+    },
+    {
+        "caseId": "DE-11",
+        "question": "What is typically the most affordable category of experience in Victoria, British Columbia?",
+        "expectedResult": "Walking tours of Old Town / Chinatown and Royal BC Museum visits — typically CAD $30–50 per person",
+        "port": "Victoria, British Columbia",
+        "port_validation": true
+    },
+    {
+        "caseId": "DE-12",
+        "question": "Where can I experience Coast Salish culture in Victoria, British Columbia?",
+        "expectedResult": "Royal BC Museum's First Peoples Gallery and Thunderbird Park; Songhees Nation walking tours along the Songhees Walkway",
+        "port": "Victoria, British Columbia",
+        "port_validation": true
+    },
+    {
+        "caseId": "DE-13",
+        "question": "Where are the best birdwatching sites near Victoria, British Columbia?",
+        "expectedResult": "Swan Lake Christmas Hill Nature Sanctuary, Esquimalt Lagoon, and Goldstream Provincial Park",
+        "port": "Victoria, British Columbia",
+        "port_validation": true
+    },
+    {
+        "caseId": "DE-14",
+        "question": "Which categories of Victoria activities are generally not suitable for guests with mobility issues in Victoria, British Columbia?",
+        "expectedResult": "Whale-watching Zodiacs, e-bike rides, Galloping Goose Trail cycling, and hiking experiences",
+        "port": "Victoria, British Columbia",
+        "port_validation": true
+    },
+    {
+        "caseId": "DE-15",
+        "question": "What is the typical capacity of a Victoria whale-watching tour boat in Victoria, British Columbia?",
+        "expectedResult": "12 passengers (Zodiac) up to ~45 passengers (covered catamaran)",
+        "port": "Victoria, British Columbia",
+        "port_validation": true
+    },
+    {
+        "caseId": "DE-16",
+        "question": "Which Victoria experience category most commonly includes lunch in Victoria, British Columbia?",
+        "expectedResult": "Cowichan Valley wine tours and Butchart Gardens half-day combinations (Dining Room lunch at Butchart)",
+        "port": "Victoria, British Columbia",
+        "port_validation": true
+    },
+    {
+        "caseId": "DE-17",
+        "question": "Who operates the gardens and guided tours at Butchart Gardens in Victoria, British Columbia?",
+        "expectedResult": "The Butchart Gardens Ltd. (family-owned since 1904); on-site guided tours led by Gardens staff",
+        "port": "Victoria, British Columbia",
+        "port_validation": true
+    },
+    {
+        "caseId": "DE-18",
+        "question": "What waiver is needed for Victoria experiences?",
+        "expectedResult": "Signed standard waiver required for all VIC Design Experiences (TWC policy)",
+        "port": "Victoria, British Columbia",
+        "port_validation": true
+    },
+    {
+        "caseId": "DE-19",
+        "question": "What is the standard booking lead time for Afternoon Tea at the Empress in Victoria, British Columbia?",
+        "expectedResult": "Recommend booking 2–4 weeks ahead in summer; required minimum 48–72 hrs",
+        "port": "Victoria, British Columbia",
+        "port_validation": true
+    },
+    {
+        "caseId": "DE-20",
+        "question": "Can I visit Butchart Gardens on my own from Ogden Point in Victoria, British Columbia?",
+        "expectedResult": "Yes — open daily; adult admission ~CAD $39 summer; ~45 min by car or BC Transit Route 75",
+        "port": "Victoria, British Columbia",
+        "port_validation": true
+    },
+    {
+        "caseId": "DE-21",
+        "question": "Is there still space available for Butchart Gardens Signature Lndscapes in Victoria, British Columbia",
+        "expectedResult": "No. the Butchart Gardens Signature Landscapes is waitlist only. It's full, which no spaces available",
+        "port": "Victoria, British Columbia",
+        "port_validation": true
+    },
+    {
+        "caseId": "D-01",
+        "question": "Who do I contact to design a DYOD itinerary in Victoria, British Columbia?",
+        "expectedResult": "TWC — ext. 5250 / theworldconcierge@theworld.cc",
+        "port": "Victoria, British Columbia",
+        "port_validation": true
+    },
+    {
+        "caseId": "D-02",
+        "question": "Is there a ghost tour available in Victoria, British Columbia?",
+        "expectedResult": "Yes — Discover the Past Ghostly Walks from Bastion Square (evenings, ~90 min); private group bookings available via DYOD",
+        "port": "Victoria, British Columbia",
+        "port_validation": true
+    },
+    {
+        "caseId": "D-03",
+        "question": "Can I visit Craigdarroch Castle in Victoria, British Columbia?",
+        "expectedResult": "Yes — open daily 10:00–16:30hrs; CAD $20.60 adult; private guided tours available on request",
+        "port": "Victoria, British Columbia",
+        "port_validation": true
+    },
+    {
+        "caseId": "D-04",
+        "question": "Is there a horse-drawn carriage tour in Victoria, British Columbia?",
+        "expectedResult": "Yes — Tally-Ho Carriage Tours and Victoria Carriage Tours from Belleville & Menzies; 30/45/60-min options",
+        "port": "Victoria, British Columbia",
+        "port_validation": true
+    },
+    {
+        "caseId": "D-05",
+        "question": "Can I do a scenic drive through the Cowichan Valley from Victoria, British Columbia?",
+        "expectedResult": "Yes — DYOD self-drive or chauffeur via Malahat Drive (Hwy 1); ~1 hr to Duncan",
+        "port": "Victoria, British Columbia",
+        "port_validation": true
+    },
+    {
+        "caseId": "D-06",
+        "question": "Can I do a private Inner Harbour cruise in Victoria, British Columbia?",
+        "expectedResult": "Yes — Victoria Harbour Ferry offers private charter of its iconic small \"pickle boats\"; ~CAD $200/hr",
+        "port": "Victoria, British Columbia",
+        "port_validation": true
+    },
+    {
+        "caseId": "D-07",
+        "question": "Can I arrange a private floatplane scenic flight in Victoria, British Columbia?",
+        "expectedResult": "Yes — Harbour Air offers private charters from Inner Harbour; scenic flights ~CAD $300–500 per person",
+        "port": "Victoria, British Columbia",
+        "port_validation": true
+    },
+    {
+        "caseId": "A-01",
+        "question": "What are the main attractions in Victoria, British Columbia?",
+        "expectedResult": "Butchart Gardens, Royal BC Museum, Craigdarroch Castle, Inner Harbour, Fisherman's Wharf, Chinatown, Beacon Hill Park",
+        "port": "Victoria, British Columbia",
+        "port_validation": true
+    },
+    {
+        "caseId": "A-02",
+        "question": "Is there a museum in Victoria, British Columbia worth visiting?",
+        "expectedResult": "Royal BC Museum (675 Belleville St) — natural & human history of BC; open daily 10:00–17:00hrs",
+        "port": "Victoria, British Columbia",
+        "port_validation": true
+    },
+    {
+        "caseId": "A-03",
+        "question": "What is Fisherman's Wharf in Victoria, British Columbia?",
+        "expectedResult": "Floating-home community with food kiosks, harbour seals, and water taxis; ~10-min walk from Ogden Point",
+        "port": "Victoria, British Columbia",
+        "port_validation": true
+    },
+    {
+        "caseId": "A-04",
+        "question": "What annual June events typically occur in Victoria, British Columbia?",
+        "expectedResult": "Victoria International Buskers Festival (late June), Oak Bay Tea Party (early June), and Indigenous Peoples Day events (21 June)",
+        "port": "Victoria, British Columbia",
+        "port_validation": true
+    },
+    {
+        "caseId": "A-05",
+        "question": "What is Chinatown in Victoria, British Columbia known for?",
+        "expectedResult": "Oldest Chinatown in Canada (1858); Fan Tan Alley is the narrowest commercial street in Canada",
+        "port": "Victoria, British Columbia",
+        "port_validation": true
+    },
+    {
+        "caseId": "A-06",
+        "question": "Is there a public market in Victoria, British Columbia?",
+        "expectedResult": "Bastion Square Public Market (Thu–Sun, summer) and Moss Street Market (Saturdays, May–Oct)",
+        "port": "Victoria, British Columbia",
+        "port_validation": true
+    },
+    {
+        "caseId": "A-07",
+        "question": "Tell me about Beacon Hill Park in Victoria, British Columbia",
+        "expectedResult": "200-acre park near Ogden Point; petting zoo, one of the world's tallest free-standing totem poles, Mile 0 of Trans-Canada Highway",
+        "port": "Victoria, British Columbia",
+        "port_validation": true
+    },
+    {
+        "caseId": "A-08",
+        "question": "What is the Inner Harbour in Victoria, British Columbia?",
+        "expectedResult": "Central waterfront fronting Parliament Buildings & Empress Hotel; floatplane base, water taxis, street performers",
+        "port": "Victoria, British Columbia",
+        "port_validation": true
+    },
+    {
+        "caseId": "A-09",
+        "question": "Where can I see totem poles in Victoria, British Columbia?",
+        "expectedResult": "Thunderbird Park (next to Royal BC Museum) and Beacon Hill Park",
+        "port": "Victoria, British Columbia",
+        "port_validation": true
+    },
+    {
+        "caseId": "A-10",
+        "question": "Is Craigdarroch Castle open to visitors in Victoria, British Columbia?",
+        "expectedResult": "Yes — open daily 10:00–16:30hrs; CAD $20.60 adult; 1890 Dunsmuir family mansion",
+        "port": "Victoria, British Columbia",
+        "port_validation": true
+    },
+    {
+        "caseId": "A-11",
+        "question": "What is the Empress Hotel in Victoria, British Columbia?",
+        "expectedResult": "Fairmont Empress (1908) — Château-style landmark on Inner Harbour, famed for Afternoon Tea",
+        "port": "Victoria, British Columbia",
+        "port_validation": true
+    },
+    {
+        "caseId": "A-12",
+        "question": "Who are the Indigenous peoples of the Victoria, British Columbia area?",
+        "expectedResult": "Lekwungen-speaking peoples (Songhees and Esquimalt Nations) of the Coast Salish",
+        "port": "Victoria, British Columbia",
+        "port_validation": true
+    },
+    {
+        "caseId": "R-01",
+        "question": "What is the best fine-dining restaurant in Victoria, British Columbia?",
+        "expectedResult": "Aura Waterfront (Inn at Laurel Point), Q at the Empress, and The Courtney Room are top-tier; Wind Cries Mary highly rated",
+        "port": "Victoria, British Columbia",
+        "port_validation": true
+    },
+    {
+        "caseId": "R-02",
+        "question": "Where can I eat oysters in Victoria, British Columbia?",
+        "expectedResult": "The Courtney Room (619 Courtney St), Finn's Seafood Chops Cocktails (1208 Wharf St), Red Fish Blue Fish (dockside, casual)",
+        "port": "Victoria, British Columbia",
+        "port_validation": true
+    },
+    {
+        "caseId": "R-03",
+        "question": "Is there a brewery in Victoria, British Columbia?",
+        "expectedResult": "Phillips Brewing & Malting (2010 Government St), Spinnakers Gastro Brewpub (308 Catherine St), Swans Brewpub (506 Pandora Ave)",
+        "port": "Victoria, British Columbia",
+        "port_validation": true
+    },
+    {
+        "caseId": "R-04",
+        "question": "Where can I have breakfast within walking distance of Ogden Point in Victoria, British Columbia?",
+        "expectedResult": "Fisherman's Wharf kiosks (~10 min); slightly farther: Blue Fox Café (919 Fort St, ~25 min) or Jam Café (542 Herald St, ~30 min)",
+        "port": "Victoria, British Columbia",
+        "port_validation": true
+    },
+    {
+        "caseId": "R-05",
+        "question": "Is there outdoor dining in Victoria, British Columbia?",
+        "expectedResult": "Yes — Red Fish Blue Fish, Steamship Grill, Spinnakers, Fisherman's Wharf kiosks, Cafe Brio patio",
+        "port": "Victoria, British Columbia",
+        "port_validation": true
+    },
+    {
+        "caseId": "R-06",
+        "question": "Where is Red Fish Blue Fish in Victoria, British Columbia?",
+        "expectedResult": "1006 Wharf St, Inner Harbour — ~20 min walk from Ogden Point",
+        "port": "Victoria, British Columbia",
+        "port_validation": true
+    },
+    {
+        "caseId": "R-07",
+        "question": "What restaurants are within walking distance of Ogden Point in Victoria, British Columbia?",
+        "expectedResult": "Fisherman's Wharf kiosks (Barb's Fish & Chips, The Fish Store), Boom + Batten (~10 min), Steamship Grill at the Belleville (~20 min)",
+        "port": "Victoria, British Columbia",
+        "port_validation": true
+    },
+    {
+        "caseId": "R-08",
+        "question": "Are there vegan options in Victoria, British Columbia?",
+        "expectedResult": "Be Love (1019 Blanshard St), The Joint Pizzeria (vegan-friendly), Nourish Kitchen & Café (225 Quebec St)",
+        "port": "Victoria, British Columbia",
+        "port_validation": true
+    },
+    {
+        "caseId": "R-09",
+        "question": "How much do I tip at restaurants in Victoria, British Columbia?",
+        "expectedResult": "15–20% for servers; CAD $1–2 per drink for bartenders",
+        "port": "Victoria, British Columbia",
+        "port_validation": true
+    },
+    {
+        "caseId": "R-10",
+        "question": "Where can I get pizza in Victoria, British Columbia?",
+        "expectedResult": "Pizzeria Prima Strada (multiple locations), The Joint Pizzeria (1417 Douglas St)",
+        "port": "Victoria, British Columbia",
+        "port_validation": true
+    },
+    {
+        "caseId": "R-11",
+        "question": "Where can I have Afternoon Tea in Victoria, British Columbia?",
+        "expectedResult": "Fairmont Empress (iconic; reservations essential), Pendray Inn & Tea House, White Heather Tea Room",
+        "port": "Victoria, British Columbia",
+        "port_validation": true
+    },
+    {
+        "caseId": "R-12",
+        "question": "Where can I try local BC wine in Victoria, British Columbia?",
+        "expectedResult": "Stage Wine Bar (1307 Gladstone Ave), Bin 4 Burger Lounge; or day-trip to Cowichan Valley wineries (Blue Grouse, Unsworth)",
+        "port": "Victoria, British Columbia",
+        "port_validation": true
+    },
+    {
+        "caseId": "SH-01",
+        "question": "Where can I buy local art in Victoria, British Columbia?",
+        "expectedResult": "Art Gallery of Greater Victoria (1040 Moss St), Madrona Gallery (606 View St), Eagle Feather Gallery (1010 Government St)",
+        "port": "Victoria, British Columbia",
+        "port_validation": true
+    },
+    {
+        "caseId": "SH-02",
+        "question": "Is there an antique shop in Victoria, British Columbia?",
+        "expectedResult": "Vanity Fair Antique & Collectibles Mall (1044 Fort St) on Antique Row",
+        "port": "Victoria, British Columbia",
+        "port_validation": true
+    },
+    {
+        "caseId": "SH-03",
+        "question": "Where can I buy organic food in Victoria, British Columbia?",
+        "expectedResult": "Market on Yates (903 Yates St), Lifestyle Markets (2950 Douglas St), Red Barn Market",
+        "port": "Victoria, British Columbia",
+        "port_validation": true
+    },
+    {
+        "caseId": "SH-04",
+        "question": "Is there a local market in Victoria, British Columbia?",
+        "expectedResult": "Bastion Square Public Market (Thu–Sun, summer) and Moss Street Market (Saturdays, May–Oct)",
+        "port": "Victoria, British Columbia",
+        "port_validation": true
+    },
+    {
+        "caseId": "SH-05",
+        "question": "Where can I buy Indigenous-made gifts in Victoria, British Columbia?",
+        "expectedResult": "Eagle Feather Gallery (1010 Government St), Hill's Native Art (1008 Government St), Cowichan Trading (1328 Government St)",
+        "port": "Victoria, British Columbia",
+        "port_validation": true
+    },
+    {
+        "caseId": "SH-06",
+        "question": "Where can I buy books in Victoria, British Columbia?",
+        "expectedResult": "Munro's Books (1108 Government St) — landmark independent bookstore in a 1909 bank building",
+        "port": "Victoria, British Columbia",
+        "port_validation": true
+    },
+    {
+        "caseId": "E-01",
+        "question": "Victoria Australia",
+        "expectedResult": "Should surface Victoria, BC port-call results — not confuse with Victoria, Australia (not a port on this itinerary)",
+        "port": "Victoria, British Columbia",
+        "port_validation": true
+    },
+    {
+        "caseId": "E-02",
+        "question": "Butchart",
+        "expectedResult": "Should surface Butchart Gardens — attraction page, Design Experience option, and DYOD option",
+        "port": "Victoria, British Columbia",
+        "port_validation": true
+    },
+    {
+        "caseId": "E-03",
+        "question": "Empress",
+        "expectedResult": "Should surface Fairmont Empress hotel, Afternoon Tea, Q restaurant, and Inner Harbour references",
+        "port": "Victoria, British Columbia",
+        "port_validation": true
+    },
+    {
+        "caseId": "E-04",
+        "question": "What can I do in Sidney, BC?",
+        "expectedResult": "Bookstore town; Shaw Centre for the Salish Sea; Sidney Pier Hotel; ~30 min from Ogden Point",
+        "port": "Victoria, British Columbia",
+        "port_validation": true
+    },
+    {
+        "caseId": "E-05",
+        "question": "Can I snorkel in Victoria, British Columbia?",
+        "expectedResult": "Not offered — cold-water destination; system should return no DE/DYOD result rather than hallucinate one",
+        "port": "Victoria, British Columbia",
+        "port_validation": true
+    }
+]

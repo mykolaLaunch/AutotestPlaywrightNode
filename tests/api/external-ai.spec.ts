@@ -72,7 +72,8 @@ test.describe('External AI Search Eureka answer quality', { tag: ['@external-ai'
         }
       );
       const validationErrors: string[] = [];
-      const shouldValidatePort = tc.port_validation !== false;
+      const expectedPort = typeof tc.port === 'string' ? tc.port.trim() : '';
+      const shouldValidatePort = tc.port_validation !== false && expectedPort.length > 0;
       let lmStudioVerdict: LmStudioVerdict | 'not-run' = 'not-run';
       let lmStudioReason = 'LM Studio validation was not run.';
 
@@ -84,7 +85,7 @@ test.describe('External AI Search Eureka answer quality', { tag: ['@external-ai'
 
       const searchResultsAnswer = await repository.getSearchResults({ question: tc.question });
       const searchResultValidation = shouldValidatePort
-        ? searchResultValidator.validatePorts(searchResultsAnswer, tc.port)
+        ? searchResultValidator.validatePorts(searchResultsAnswer, expectedPort)
         : null;
       if (searchResultValidation) {
         validationErrors.push(...searchResultValidation.errors);

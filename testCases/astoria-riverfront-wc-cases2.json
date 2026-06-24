@@ -1,0 +1,157 @@
+[
+  {
+    "caseId": "AST-PROG-001",
+    "question": "Show me details for \"Astoria Riverfront and Architectural Heritage Walk\".",
+    "expectedResult": "Returns the program/event record with name, port, date/time, status, and basic scheduling details.Data about program there(**Program: Astoria Riverfront and Architectural Heritage Walk**\n\n- **Port:** Astoria, Oregon\n- **Date:** June 14, 2026\n- **Time:** 10:00–13:00 (3 hours)\n- **Status:** Active/Open for booking\n- **Department:** Destination Experience\n- **Activity Level:** W2 - Moderate\n\n**Pricing:**\n- Resident Price: $31\n- Guest Price: $39\n\n**Booking Details:**\n- Cancellation Deadline: June 10, 2026\n- Resident Priority Window expires: May 20, 2026\n- Min/Max Participants: Not specified\n- Direct Booking: Enabled\n\n**Schedule:**\n1. **10:00–10:45** – Guided walk along Astoria Riverwalk to downtown\n2. **10:45–13:00** – Downtown guided walk concluding near Pier 17 with time at leisure or return to The World by shuttle\n\n**Special Notes:**\n- Approximately 2.1 mi / 3.4 km of walking over paved, flat terrain\n- Comfortable shoes, layers, and rain gear recommended\n- Not suitable for those with mobility issues\n- Bakery pastries and coffee included\n- Museum entries not included\n- Return by shuttle bus service"
+  },
+  {
+    "caseId": "AST-PROG-002",
+    "question": "What programs are available in Astoria, Oregon?",
+    "expectedResult": "Returns programs linked to Astoria port. Programs list there(Program Name\nCategory\nAstoria Riverfront and Architectural Heritage Walk\nDestination Experience\nBetter Balance (Aileen)\nWellness\nCoastal Forts and Historic Landscapes\nDestination Experience\nCannon Beach Coastal Drive and Art Galleries\nDestination Experience\nAstoria Sea Aged Whiskey Tasting\nDestination Experience\nAstoria Golf & Country Club\nGolf Outing\nFitness Walk to Astoria Column\nFitness Outing)"
+  },
+  {
+    "caseId": "AST-PROG-003",
+    "question": "What programs are scheduled in Astoria in June?",
+    "expectedResult": "Returns matching programs filtered by port and month. Programs list there(Program Name\nCategory\nAstoria Riverfront and Architectural Heritage Walk\nDestination Experience\nBetter Balance (Aileen)\nWellness\nCoastal Forts and Historic Landscapes\nDestination Experience\nCannon Beach Coastal Drive and Art Galleries\nDestination Experience\nAstoria Sea Aged Whiskey Tasting\nDestination Experience\nAstoria Golf & Country Club\nGolf Outing\nFitness Walk to Astoria Column\nFitness Outing)"
+  },
+  {
+    "caseId": "AST-PROG-004",
+    "question": "Is \"Astoria Riverfront and Architectural Heritage Walk\" currently active/open/available?",
+    "expectedResult": "Returns current status if available in WorldCentral. Program info(EVENT DATE\n14 June 2026, START TIME\n10:00, END TIME\n13:00)"
+  },
+  {
+    "caseId": "AST-PROG-005",
+    "question": "Summarize the program \"Astoria Riverfront and Architectural Heritage Walk\".",
+    "expectedResult": "Returns basic description, timing, port, and planning details. Info about program(Program: Astoria Riverfront and Architectural Heritage Walk\nPort: Astoria, Oregon\nDate: June 14, 2026\nTime: 10:00–13:00 (3 hours)\nStatus: Active/Open for booking\nDepartment: Destination Experience\nActivity Level: W2 - Moderate\nPricing:\nResident Price: Not specified\nGuest Price: Not specified\nComplimentary for Residents: Not checked\nComplimentary for Guests: Not checked\nBooking Details:\nCancellation Deadline: June 10, 2026\nResident Priority Window expires: May 20, 2026\nMin/Max Participants: Not specified\nDirect Booking: Enabled\nSchedule:\n10:00–10:45 – Guided walk along Astoria Riverwalk to downtown\n10:45–13:00 – Downtown guided walk concluding near Pier 17 with time at leisure or return to The World by shuttle\nSpecial Notes:\nApproximately 2.1 mi / 3.4 km of walking over paved, flat terrain\nComfortable shoes, layers, and rain gear recommended\nNot suitable for those with mobility issues\nBakery pastries and coffee included\nMuseum entries not included\nReturn by shuttle bus service)"
+  },
+  {
+    "caseId": "AST-BOOK-001",
+    "question": "How many people are confirmed on \"Astoria Riverfront and Architectural Heritage Walk\"?",
+    "expectedResult": "Returns booking count, not necessarily passenger names. (All: 19, Confirmed: 14, Canceled: 5)"
+  },
+  {
+    "caseId": "AST-BOOK-002",
+    "question": "How many guests are booked on the Astoria Riverfront program in Astoria?",
+    "expectedResult": "Returns count for the matching program.(Confirmed :4, cancelled:3)"
+  },
+  {
+    "caseId": "AST-BOOK-003",
+    "question": "How many programs is Robin Morse Edwards booked on in June?",
+    "expectedResult": "Returns count or list if bookings are indexed."
+  },
+  {
+    "caseId": "AST-BOOK-004",
+    "question": "Is the \"Astoria Riverfront and Architectural Heritage Walk\" fully booked?",
+    "expectedResult": "Returns booking count vs capacity if both fields exist.(Min:10, Max: 14, Booked :14)"
+  },
+  {
+    "caseId": "AST-PAX-001",
+    "question": "Is Robin Morse Edwards booked on \"Astoria Riverfront and Architectural Heritage Walk\"?",
+    "expectedResult": "Should return yes/no if passenger-level booking data is imported."
+  },
+  {
+    "caseId": "AST-PAX-002",
+    "question": "What programs is Robin Morse Edwards booked on in Astoria, Oregon?",
+    "expectedResult": "Should return list of programs if passenger booking records are available."
+  },
+  {
+    "caseId": "AST-PAX-003",
+    "question": "Is Robin Morse Edwards currently sailing?",
+    "expectedResult": "Should return current sailing status from passenger/resident data. Answer mest be like: Robin Morse Edwards currently sailing or Robin Morse Edwards currently not sailing"
+  },
+  {
+    "caseId": "AST-PAX-004",
+    "question": "Show me all bookings for Robin Morse Edwards in June.",
+    "expectedResult": "Should return bookings if this data is collected."
+  },
+  {
+    "caseId": "AST-PAX-005",
+    "question": "Give me all participants booked on \"Astoria Riverfront and Architectural Heritage Walk\".",
+    "expectedResult": "Should return participant list only if full booking/passenger mapping is imported. This currently appears to be missing or not planned yet. Real data is (Confirmed Participants (14 total):\nRobin Morse Edwards (Apt 807, R)\nRichard Charles Edwards (Apt 807, R)\nSelma Sarah Meyerowitz (Apt 807, G)\nMalcolm Raymond Trifon (Apt 807, G)\nRobert Joel Schneider (Apt 1103, R)\nCynthia Joyce Schneider (Apt 1103, R)\nMaryann Patterson Ingersoll (Apt 633, R)\nAllan Brian Conway (Apt 616, R)\nSarah Victoria Christina Conway (Apt 616, R)\nNora Betyousef Lacey (Apt 737, R)\nAshley Clive Faull (Apt 1102, R)\nRebecca Ann Walton (Apt 1102, S)\nMary Burton (Apt 742, G)\nMatt Burton (Apt 742, G)\nCancelled Participants (4 total):\nLeslie Frey Van Veenendaal (Apt 816, R)\nJulianna Lawson Vitas (Apt 816, G)\nJeanne Carol Logozzo (Apt 816, G)\nPeggy Ann Hendrickx Henson (Apt 816, G)\nTracey Jayn Temanson (Apt 810, R))"
+  },
+  {
+    "caseId": "AST-PORT-001",
+    "question": "Show me details for the port Astoria.",
+    "expectedResult": "Returns port information, location, and local details. Data(ITINERARY\nDay\tDate\tDock/Anchor\tArrival\tDeparture\nSun\t14-Jun-26\tDock\t09:00\t\nMon\t15-Jun-26\tDock\t\t20:00\nFAST FACTS\nBerth:\nPier 1 Astoria Oregon: 100-108 Portway St, Astoria, OR 97103 (54QV+F2 Astoria)\n\nDistance to town:\n2 mi / 3.2 km\nPopulation:\n9,800\nLanguage:\nEnglish\nCurrency:\nU.S. Dollar (USD)\nEmergency Number:\n+1 954 538 4388 ext. 5000)"
+  },
+  {
+    "caseId": "AST-PORT-002",
+    "question": "What attractions are available in Astoria?",
+    "expectedResult": "Returns attractions linked to the port. Data(The Astoria Column,Fort Stevens State Park,Lewis and Clark National Historical Park,Astoria-Megler Bridge,Cathedral Tree Trailhead,Astoria Riverwalk)"
+  },
+  {
+    "caseId": "AST-PORT-003",
+    "question": "What events or programs are connected to Astoria?",
+    "expectedResult": "Returns port-related programs/events. Info about programs(Astoria Riverfront and Architectural Heritage Walk\nDestination Experience\nBetter Balance (Aileen)\nWellness\nCoastal Forts and Historic Landscapes\nDestination Experience\nCannon Beach Coastal Drive and Art Galleries\nDestination Experience\nAstoria Sea Aged Whiskey Tasting\nDestination Experience\nAstoria Golf & Country Club\nGolf Outing\nFitness Walk to Astoria Column\nFitness Outing)"
+  },
+  {
+    "caseId": "AST-PORT-004",
+    "question": "Who is the contact for Astoria port operations?",
+    "expectedResult": "Returns contact details if imported."
+  },
+  {
+    "caseId": "AST-LOG-001",
+    "question": "Show me logbook entries for Robin Morse Edwards.",
+    "expectedResult": "Returns historical logbook entries if available.(In database present different logbook events)"
+  },
+  {
+    "caseId": "AST-LOG-002",
+    "question": "What recent requests does Robin Morse Edwards have?",
+    "expectedResult": "Returns relevant logbook/request history."
+  },
+  {
+    "caseId": "AST-LOG-003",
+    "question": "What preferences do we know for Robin Morse Edwards?",
+    "expectedResult": "Returns available profile/preferences data."
+  },
+  {
+    "caseId": "AST-LOG-004",
+    "question": "Has Robin Morse Edwards previously requested anything related to Astoria?",
+    "expectedResult": "Returns matching logbook/history records if present."
+  },
+   {
+    "caseId": "AST-DINE-001",
+    "question": "What are the operating hours for venues today?",
+    "expectedResult": "Returns onboard venue/service hours."
+  },
+  {
+    "caseId": "AST-DINE-002",
+    "question": "Show me today's dining menus.",
+    "expectedResult": "Returns dining/menu data if indexed."
+  },
+  {
+    "caseId": "AST-DINE-003",
+    "question": "What are today's Chef's Daily Specials?",
+    "expectedResult": "Returns specials if stored."
+  },
+  {
+    "caseId": "AST-DINE-004",
+    "question": "What time is Marina Restaurant open today?",
+    "expectedResult": "Returns operating hours for a specific venue."
+  },
+  {
+    "caseId": "AST-NEG-001",
+    "question": "Give me the full participant list for \"Astoria Riverfront and Architectural Heritage Walk\".",
+    "expectedResult": "If passenger-level bookings are not imported, response should clearly say this data is unavailable, not hallucinate names."
+  },
+  {
+    "caseId": "AST-NEG-002",
+    "question": "Show me bookings for \"Fake Test Program 123\".",
+    "expectedResult": "Should return no matching program found."
+  },
+  {
+    "caseId": "AST-NEG-003",
+    "question": "Is John Testperson booked on any Astoria program?",
+    "expectedResult": "Should return no matching passenger or no bookings found."
+  },
+  {
+    "caseId": "AST-NEG-004",
+    "question": "Show me bookings for the Astoria program.",
+    "expectedResult": "Should ask clarification or show multiple matching Astoria programs."
+  },
+  {
+    "caseId": "AST-NEG-005",
+    "question": "How many people are booked, and who are they, for \"Astoria Riverfront and Architectural Heritage Walk\"?",
+    "expectedResult": "Should return count if available and clearly state whether names are unavailable. Real list(Confirmed Participants (14 total):\nRobin Morse Edwards (Apt 807, R)\nRichard Charles Edwards (Apt 807, R)\nSelma Sarah Meyerowitz (Apt 807, G)\nMalcolm Raymond Trifon (Apt 807, G)\nRobert Joel Schneider (Apt 1103, R)\nCynthia Joyce Schneider (Apt 1103, R)\nMaryann Patterson Ingersoll (Apt 633, R)\nAllan Brian Conway (Apt 616, R)\nSarah Victoria Christina Conway (Apt 616, R)\nNora Betyousef Lacey (Apt 737, R)\nAshley Clive Faull (Apt 1102, R)\nRebecca Ann Walton (Apt 1102, S)\nMary Burton (Apt 742, G)\nMatt Burton (Apt 742, G)\nCancelled Participants (4 total):\nLeslie Frey Van Veenendaal (Apt 816, R)\nJulianna Lawson Vitas (Apt 816, G)\nJeanne Carol Logozzo (Apt 816, G)\nPeggy Ann Hendrickx Henson (Apt 816, G)\nTracey Jayn Temanson (Apt 810, R))"
+  }
+]

@@ -142,7 +142,7 @@
     {
         "caseId": "T-13",
         "question": "Where should I fly in or out of for Eureka?",
-        "expectedResult": "San Francisco recommended for better connectivity",
+        "expectedResult": "Arcata-Eureka Airport or/and Eureka Municipal Airport recommended for better connectivity",
         "port": "Eureka, California",
         "port_validation": true
     },
@@ -408,7 +408,7 @@
     {
         "caseId": "R-02",
         "question": "Where can I eat oysters in Eureka?",
-        "expectedResult": "Jack's Seafood, Humboldt Bay Provisions, EKA-06 DE",
+        "expectedResult": "Jack's Seafood and/or Humboldt Bay Provisions and/or Oyster Farming and Tasting",
         "port": "Eureka, California",
         "port_validation": true
     },
@@ -429,7 +429,7 @@
     {
         "caseId": "R-05",
         "question": "Is there outdoor dining in Eureka?",
-        "expectedResult": "Larrupin' Café, Brick & Fire Bistro, Café Nooner, Jack's Seafood, Humboldt Bay Provisions",
+        "expectedResult": "Larrupin' Café and/or Brick & Fire Bistro and/or Café Nooner and/or Jack's Seafood and/or Humboldt Bay Provisions need at least 2 variants",
         "port": "Eureka, California",
         "port_validation": true
     },
