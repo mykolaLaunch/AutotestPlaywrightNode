@@ -43,7 +43,7 @@ test.describe('World Central chat known-item dynamic checks', {
       );
       const payload: ChatRequestPayload = {
         query: testCase.question,
-        model: 'string',
+        model: 'claude-haiku-4-5-20251001',
         includeAnswerLog: true
       };
       const validationErrors: string[] = [];

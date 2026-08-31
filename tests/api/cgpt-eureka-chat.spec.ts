@@ -28,7 +28,7 @@ test.describe('CGPT Eureka chat answer quality with external user auth', {
       );
       const payload: ChatRequestPayload = {
         query: tc.question,
-        model: 'string',
+        model: 'claude-haiku-4-5-20251001',
         includeAnswerLog: true
       };
 

@@ -210,7 +210,7 @@
         "port_validation": true
     },
     {
-        "caseId": "T-18",
+        "caseId": "T-19",
         "question": "What is the price and capacity of the private sedan transfer from Victoria International Airport in Victoria, British Columbia?",
         "expectedResult": "The private sedan transfer from Victoria International Airport costs $173. It has a capacity of 5 passengers and 4 pieces of luggage.",
         "port": "Victoria, British Columbia",

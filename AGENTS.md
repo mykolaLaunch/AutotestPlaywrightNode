@@ -353,6 +353,116 @@ Git discipline:
 
 ---
 
+## Database MCP tools
+
+This repository provides project-scoped PostgreSQL and Neo4j MCP servers in
+`.codex/config.toml`. The configuration applies only when the repository is
+trusted. Restart Codex or open a new Codex session after changing the MCP
+configuration or its environment variables.
+
+### Prerequisites and credentials
+
+- Docker Desktop must be installed and running. The pinned MCP images are
+  downloaded automatically on their first start.
+- Credentials must be supplied through host environment variables before
+  starting Codex. Never put credentials in `.codex/config.toml`, `AGENTS.md`,
+  test cases, reports, prompts, or committed files.
+- Use a dedicated least-privilege database account. Use a sanitized,
+  non-production database whenever possible.
+- Both servers are configured as read-only and every database tool call uses
+  approval mode `prompt`.
+
+### Required startup sequence
+
+1. Start Docker Desktop and wait until the Docker Engine is running.
+2. Open PowerShell in the repository root.
+3. Set all required database environment variables in that PowerShell process.
+4. Start Codex from the same PowerShell window. Process-scoped variables are
+   not available to Codex when it is launched separately or from an already
+   running desktop session.
+5. Trust the repository if prompted, then use `/mcp` to verify that `postgres`
+   and `neo4j` are active.
+
+PowerShell example:
+
+```powershell
+Set-Location E:\Launch\playwright_node
+
+$env:DATABASE_URI = "postgresql://qa_reader:<password>@<host>:5432/<database>"
+$env:NEO4J_URI = "neo4j://<host>:7687"
+$env:NEO4J_USERNAME = "qa_reader"
+$env:NEO4J_PASSWORD = "<password>"
+$env:NEO4J_DATABASE = "neo4j"
+
+codex
+```
+
+If Codex was already running when the variables were set or changed, fully
+restart it from that PowerShell window. An `enabled` status in `codex mcp list`
+only confirms that the server is configured; it does not prove that the MCP
+process started successfully.
+
+When a database runs directly on the Windows host, an MCP server running in
+Docker usually reaches it through `host.docker.internal`, for example
+`postgresql://qa_reader:<password>@host.docker.internal:5432/app` or
+`neo4j://host.docker.internal:7687`.
+
+### PostgreSQL MCP
+
+Server name: `postgres`.
+
+The server runs `crystaldba/postgres-mcp:0.3.0` with
+`--access-mode=restricted`. Useful tools include:
+
+- `list_schemas` — list schemas.
+- `list_objects` — list tables, views, sequences, and extensions.
+- `get_object_details` — inspect columns, constraints, and indexes.
+- `execute_sql` — execute SQL; restricted mode permits read-only transactions.
+- `explain_query` — inspect a query plan.
+- `get_top_queries`, `analyze_query_indexes`, `analyze_workload_indexes`, and
+  `analyze_db_health` — performance and health analysis. Some require
+  `pg_stat_statements` or `hypopg`.
+
+Start by inspecting schemas and object details. Use explicit column lists and
+bounded queries (`LIMIT`) when sampling data. Do not switch to
+`--access-mode=unrestricted` unless the user explicitly authorizes database
+writes for the current task.
+
+### Neo4j MCP
+
+Server name: `neo4j`.
+
+The server runs the official `neo4j/mcp:v1.5.3` image with read-only mode and
+telemetry settings fixed in `.codex/config.toml` as `NEO4J_READ_ONLY=true` and
+`NEO4J_TELEMETRY=false`. Its tools are:
+
+- `get-schema` — inspect labels, relationship types, and properties.
+- `read-cypher` — execute read-only Cypher.
+- `list-gds-procedures` — list available Graph Data Science procedures.
+- `write-cypher` — disabled while `NEO4J_READ_ONLY=true`.
+
+Call `get-schema` before writing Cypher unless an approved repository artifact
+already documents the relevant graph schema. Bound exploratory queries with
+`LIMIT`. Do not set `NEO4J_READ_ONLY=false` unless the user explicitly
+authorizes graph writes for the current task.
+
+### Operating rules
+
+1. Use `/mcp` in Codex to verify that `postgres` and `neo4j` are active.
+2. Explain the intended query and its scope before approving access to
+   sensitive or production-like data.
+3. Prefer metadata and aggregate queries over retrieving raw records. Never
+   expose secrets, tokens, personal data, or full production datasets in chat
+   or QA artifacts.
+4. Treat MCP output as evidence, not as a requirement source. Record the query,
+   database/environment name, relevant result summary, and uncertainty in the
+   QA report without copying sensitive rows.
+5. If a server is unavailable, verify Docker status, required environment
+   variables, database reachability, and the pinned image tag. Do not silently
+   fall back to credentials found in repository files.
+
+---
+
 ## Change discipline
 
 For any non-trivial task, first present a short plan before making broad edits.

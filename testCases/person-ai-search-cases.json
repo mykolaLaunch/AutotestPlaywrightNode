@@ -1,0 +1,277 @@
+[
+  {
+    "caseId": "P-01",
+    "question": "Which apartment is resident Neil Naughton registered in?",
+    "expectedResult": "Neil Naughton is registered in apartment 82"
+  },
+  {
+    "caseId": "P-02",
+    "question": "Since what date has Neil Naughton been a resident?",
+    "expectedResult": "Neil Naughton has been a resident since 2019-11-0"
+  },
+  {
+    "caseId": "P-03",
+    "question": "What is Neil Naughton's Fidelio ID?",
+    "expectedResult": "Neil Naughton's Fidelio ID is 14405"
+  },
+  {
+    "caseId": "P-04",
+    "question": "What is Neil Naughton's date of birth?",
+    "expectedResult": "Neil Naughton was born on 1969-12-1"
+  },
+  {
+    "caseId": "P-05",
+    "question": "What country is Neil Naughton from?",
+    "expectedResult": "Neil Naughton is from Ireland (IE"
+  },
+  {
+    "caseId": "P-06",
+    "question": "What is Deirdre Naughton's resident type?",
+    "expectedResult": "Deirdre Naughton is a Designated Residen"
+  },
+  {
+    "caseId": "P-07",
+    "question": "What is Deirdre Naughton's date of birth?",
+    "expectedResult": "Deirdre Naughton was born on 1969-02-2"
+  },
+  {
+    "caseId": "P-08",
+    "question": "Since what date has Deirdre Naughton been a resident?",
+    "expectedResult": "Deirdre Naughton has been a resident since 2021-03-3"
+  },
+  {
+    "caseId": "P-09",
+    "question": "What is Fergal Naughton's Fidelio ID?",
+    "expectedResult": "Fergal Naughton's Fidelio ID is 15750"
+  },
+  {
+    "caseId": "P-10",
+    "question": "What is Fergal Naughton's birth location?",
+    "expectedResult": "Fergal Naughton was born in Down, I"
+  },
+  {
+    "caseId": "P-11",
+    "question": "What apartment is Fiona Naughton currently in?",
+    "expectedResult": "Fiona Naughton's Current Apartment Number is 827 (note: her Apartment Numbers field lists 1001 \u0432\u0402\u201d discrepancy for QA to validate"
+  },
+  {
+    "caseId": "P-12",
+    "question": "Since what date has Fiona Naughton been a resident?",
+    "expectedResult": "Fiona Naughton has been a resident since 2021-10-0"
+  },
+  {
+    "caseId": "P-13",
+    "question": "What is Carmel Naughton's country of residence?",
+    "expectedResult": "Carmel Naughton's country is Andorra (AD"
+  },
+  {
+    "caseId": "P-14",
+    "question": "What is Alain Bouchard's Fidelio ID?",
+    "expectedResult": "Alain Bouchard's Fidelio ID is 32"
+  },
+  {
+    "caseId": "P-15",
+    "question": "Since what date has Frank Newman been a resident?",
+    "expectedResult": "Frank Newman has been a resident since 2017-07-3"
+  },
+  {
+    "caseId": "R-01",
+    "question": "Who is Neil Naughton's wife?",
+    "expectedResult": "Neil Naughton's wife is Deirdre Mary Naughto"
+  },
+  {
+    "caseId": "R-02",
+    "question": "Who is Neil Naughton's parent according to his profile?",
+    "expectedResult": "Neil Naughton's parent is Martin Lawrence Naughto"
+  },
+  {
+    "caseId": "R-03",
+    "question": "Who is Neil Naughton's son?",
+    "expectedResult": "Neil Naughton's son is Martin Ferdia Naughto"
+  },
+  {
+    "caseId": "R-04",
+    "question": "Who is Deirdre Naughton's husband?",
+    "expectedResult": "Deirdre Naughton's husband is Neil Naughto"
+  },
+  {
+    "caseId": "R-05",
+    "question": "Who was Martin Lawrence Naughton's wife?",
+    "expectedResult": "Martin Lawrence Naughton's wife was Carmel Patricia Naughto"
+  },
+  {
+    "caseId": "R-06",
+    "question": "Who are Martin Lawrence Naughton's children?",
+    "expectedResult": "Martin Lawrence Naughton's children are Fergal Naughton (son), Fiona Mary Naughton (daughter), and Neil Naughton (son"
+  },
+  {
+    "caseId": "R-07",
+    "question": "Who is Fiona Naughton's husband?",
+    "expectedResult": "Fiona Naughton's husband is Donogh Joseph Lysagh"
+  },
+  {
+    "caseId": "R-08",
+    "question": "Who is Fergal Naughton's parent according to his profile?",
+    "expectedResult": "Fergal Naughton's parent is Martin Lawrence Naughto"
+  },
+  {
+    "caseId": "R-09",
+    "question": "Who are Martin Ferdia Naughton's parents?",
+    "expectedResult": "Martin Ferdia Naughton's parents are Deirdre Mary Naughton and Neil Naughto"
+  },
+  {
+    "caseId": "R-10",
+    "question": "Is Leah Butler related to the Naughton family, and how?",
+    "expectedResult": "Leah Butler is registered as a Friend of the Naughton family, with Fiona Mary Naughton and Neil Naughton listed as her Resident Host"
+  },
+  {
+    "caseId": "C-01",
+    "question": "What is Neil Naughton's primary email address?",
+    "expectedResult": "Neil Naughton's primary email is neil.naughton@glendimplex.co"
+  },
+  {
+    "caseId": "C-02",
+    "question": "What is Neil Naughton's primary phone number?",
+    "expectedResult": "Neil Naughton's primary phone number is +353 87 806 084"
+  },
+  {
+    "caseId": "C-03",
+    "question": "What is Deirdre Naughton's primary email address?",
+    "expectedResult": "Deirdre Naughton's primary email is deidre@deidrenaughton.co"
+  },
+  {
+    "caseId": "C-04",
+    "question": "What is Fergal Naughton's residential address?",
+    "expectedResult": "Fergal Naughton's address is 71 Merrion Square, Dublin D02 K223, Irelan"
+  },
+  {
+    "caseId": "C-05",
+    "question": "What is Fiona Naughton's IMS contact email?",
+    "expectedResult": "Fiona Naughton's IMS contact email is fiona@fionanaughton.co"
+  },
+  {
+    "caseId": "C-06",
+    "question": "What is Leah Butler's primary email address?",
+    "expectedResult": "Leah Butler's primary email is leahbutler0708@gmail.co"
+  },
+  {
+    "caseId": "PR-01",
+    "question": "What are Neil Naughton's coffee/tea preferences?",
+    "expectedResult": "Neil Naughton prefers a Latte at Fredy's Caf"
+  },
+  {
+    "caseId": "PR-02",
+    "question": "How does Neil Naughton prefer his meat cooked?",
+    "expectedResult": "Neil Naughton prefers his meat cooked medium wel"
+  },
+  {
+    "caseId": "PR-03",
+    "question": "What type of restaurants does Carmel Naughton prefer for dining out?",
+    "expectedResult": "Carmel Naughton prefers fine dining Michelin-starred restaurant"
+  },
+  {
+    "caseId": "PR-04",
+    "question": "What is Carmel Naughton's preferred restaurant type?",
+    "expectedResult": "Carmel Naughton's preferred restaurant type is Seafoo"
+  },
+  {
+    "caseId": "PR-05",
+    "question": "What tea does Alain Bouchard prefer when dining in East?",
+    "expectedResult": "Alain Bouchard prefers Decaffeinated Green Tea when dining in Eas"
+  },
+  {
+    "caseId": "PR-06",
+    "question": "What coffee does Alain Bouchard prefer?",
+    "expectedResult": "Alain Bouchard prefers a Nespresso / double espress"
+  },
+  {
+    "caseId": "PR-07",
+    "question": "How does Alain Bouchard like his water served?",
+    "expectedResult": "Alain Bouchard likes The World water plain, with no lemon or lim"
+  },
+  {
+    "caseId": "PR-08",
+    "question": "What tea does Frank Newman prefer?",
+    "expectedResult": "Frank Newman prefers English Breakfast Tea with no milk (he does not drink coffee"
+  },
+  {
+    "caseId": "PR-09",
+    "question": "What wine does Frank Newman like with lunch and dinner?",
+    "expectedResult": "Frank Newman likes Chardonnay with lunch and dinne"
+  },
+  {
+    "caseId": "PR-10",
+    "question": "What standing bread order does Frank Newman have?",
+    "expectedResult": "Frank Newman has a standing order of freshly baked Sourdough Bread once a week delivered to his apartment whenever he is on boar"
+  },
+  {
+    "caseId": "G-01",
+    "question": "What is Leah Butler's resident type?",
+    "expectedResult": "Leah Butler is a Registered Gues"
+  },
+  {
+    "caseId": "G-02",
+    "question": "Which apartment is Leah Butler registered to?",
+    "expectedResult": "Leah Butler is registered to apartment 72"
+  },
+  {
+    "caseId": "G-03",
+    "question": "Who are Leah Butler's Resident Hosts?",
+    "expectedResult": "Leah Butler's Resident Hosts are Fiona Mary Naughton and Neil Naughto"
+  },
+  {
+    "caseId": "G-04",
+    "question": "What is Rachael Naughton's resident type?",
+    "expectedResult": "Rachael Naughton is a Registered Gues"
+  },
+  {
+    "caseId": "G-05",
+    "question": "In which apartment is Rachael Naughton registered as a guest?",
+    "expectedResult": "Rachael Naughton is registered in apartment 82"
+  },
+  {
+    "caseId": "G-06",
+    "question": "What is Martin Ferdia Naughton's resident type?",
+    "expectedResult": "Martin Ferdia Naughton is a Registered Gues"
+  },
+  {
+    "caseId": "S-01",
+    "question": "Is Martin Lawrence Naughton deceased?",
+    "expectedResult": "Yes, Martin Lawrence Naughton is decease"
+  },
+  {
+    "caseId": "S-02",
+    "question": "Is Martin Lawrence Naughton hidden from the community?",
+    "expectedResult": "Yes, Martin Lawrence Naughton is hidden from the communit"
+  },
+  {
+    "caseId": "S-03",
+    "question": "What is the date of birth of the minor guest Martin Ferdia Naughton?",
+    "expectedResult": "Martin Ferdia Naughton was born on 2008-02-2"
+  },
+  {
+    "caseId": "S-04",
+    "question": "What is Fiona Naughton's next expected date on board?",
+    "expectedResult": "Fiona Naughton's next expected date is 2026-09-1"
+  },
+  {
+    "caseId": "S-05",
+    "question": "There are two residents named Martin Naughton \u0432\u0402\u201d how can they be distinguished?",
+    "expectedResult": "One is Martin Lawrence Naughton (Fidelio 130328, Resident Owner, deceased, Apartment 1001); the other is Martin Ferdia Naughton (Fidelio 211603, Registered Guest, born 2008-02-25, Apartment 827), the son of Neil and Deirdre Naughto"
+  },
+  {
+    "caseId": "S-06",
+    "question": "Which Naughton profiles do not permit sharing of profile contact info?",
+    "expectedResult": "Martin Lawrence Naughton, Martin Ferdia Naughton, and Rachael Naughton do not allow sharing of profile contact inf"
+  },
+  {
+    "caseId": "S-07",
+    "question": "Which apartment did Martin Lawrence Naughton hold as Resident Owner?",
+    "expectedResult": "Martin Lawrence Naughton held apartment 100"
+  },
+  {
+    "caseId": "S-08",
+    "question": "Since what date has Martin Lawrence Naughton been recorded as a resident?",
+    "expectedResult": "Martin Lawrence Naughton has been a resident since 2004-05-06."
+  }
+]

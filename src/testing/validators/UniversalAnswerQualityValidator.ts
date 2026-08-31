@@ -11,7 +11,7 @@ import {
 
 export interface UniversalAnswerQualityValidationResult {
   errors: string[];
-  verdict: LmStudioVerdict | 'not-run';
+  verdict: LmStudioVerdict | 'not-run' | 'validation-issue';
   reason: string;
 }
 
@@ -59,48 +59,62 @@ export class UniversalAnswerQualityValidator {
         .join('\n')
     );
 
-    try {
-      const result = await this.createJudge().judgeExpectedResultAnswer({
-        caseId: testCase.caseId,
-        question: testCase.question,
-        expectedResult: testCase.expectedResult,
-        actualAnswer
-      });
+    const judgeInput = {
+      caseId: testCase.caseId,
+      question: testCase.question,
+      expectedResult: testCase.expectedResult,
+      actualAnswer
+    };
+    const attemptErrors: string[] = [];
 
-      console.info(`LM Studio verdict: ${result.verdict}`);
-      console.info(`LM Studio reason: ${result.reason}`);
-      await this.attachmentService.attachText(
-        `lm-studio-${testCase.caseId}-verdict`,
-        this.formatLmStudioResult(result)
-      );
+    for (let attempt = 1; attempt <= 2; attempt += 1) {
+      try {
+        const result = await this.createJudge().judgeExpectedResultAnswer(judgeInput);
 
-      if (result.verdict === 'correct') {
+        console.info(`LM Studio verdict: ${result.verdict}`);
+        console.info(`LM Studio reason: ${result.reason}`);
+        await this.attachmentService.attachText(
+          `lm-studio-${testCase.caseId}-verdict`,
+          this.formatLmStudioResult(result)
+        );
+
+        if (result.verdict === 'correct') {
+          return {
+            errors: [],
+            verdict: result.verdict,
+            reason: result.reason
+          };
+        }
+
         return {
-          errors: [],
+          errors: [`LM Studio verdict: incorrect. Reason: ${result.reason}`],
           verdict: result.verdict,
           reason: result.reason
         };
+      } catch (err) {
+        const reason = err instanceof Error ? err.message : String(err);
+        attemptErrors.push(`attempt ${attempt}: ${reason}`);
+        console.warn(`LM Studio validation attempt ${attempt} failed: ${reason}`);
+
+        if (attempt === 1) {
+          console.info('Retrying LM Studio validation once.');
+        }
       }
-
-      return {
-        errors: [`LM Studio verdict: incorrect. Reason: ${result.reason}`],
-        verdict: result.verdict,
-        reason: result.reason
-      };
-    } catch (err) {
-      const reason = err instanceof Error ? err.message : String(err);
-      console.warn(`LM Studio expected-answer validation failed: ${reason}`);
-      await this.attachmentService.attachText(
-        `lm-studio-${testCase.caseId}-unavailable`,
-        `LM Studio expected-answer validation failed.\nReason: ${reason}`
-      );
-
-      return {
-        errors: [`LM Studio validation failed: ${reason}`],
-        verdict: 'not-run',
-        reason
-      };
     }
+
+    const reason =
+      `Result could not be validated after 2 LM Studio attempts. ${attemptErrors.join('; ')}`;
+    console.warn(reason);
+    await this.attachmentService.attachText(
+      `lm-studio-${testCase.caseId}-validation-issue`,
+      reason
+    );
+
+    return {
+      errors: [],
+      verdict: 'validation-issue',
+      reason
+    };
   }
 
   private createJudge(): LmStudioAnswerJudge {

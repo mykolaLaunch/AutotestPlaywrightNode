@@ -1,0 +1,506 @@
+[
+    {
+        "caseId": "L-01",
+        "question": "When does the ship arrive in Vancouver on the 14–15 July call?",
+        "expectedResult": "14 July 2026, 9:00 AM",
+        "port": "Vancouver, British Columbia",
+        "port_validation": true
+    },
+    {
+        "caseId": "L-02",
+        "question": "What time is all aboard in Vancouver on 15 July 2026?",
+        "expectedResult": "10:30 PM on 15 July 2026 (wait — corrected per Navigator: 7:30 PM, 15 Jul 2026)",
+        "port": "Vancouver, British Columbia",
+        "port_validation": true
+    },
+    {
+        "caseId": "L-03",
+        "question": "What time does the ship depart Vancouver on 15 July 2026?",
+        "expectedResult": "Departs 15 Jul 2026 at 8:00 PM; final departure confirmed at 20:00hrs",
+        "port": "Vancouver, British Columbia",
+        "port_validation": true
+    },
+    {
+        "caseId": "L-04",
+        "question": "Where is the ship berthed in Vancouver?",
+        "expectedResult": "Canada Place, 999 Canada Pl, Vancouver",
+        "port": "Vancouver, British Columbia",
+        "port_validation": true
+    },
+    {
+        "caseId": "L-05",
+        "question": "What country is Vancouver in?",
+        "expectedResult": "Canada",
+        "port": "Vancouver, British Columbia",
+        "port_validation": true
+    },
+    {
+        "caseId": "L-06",
+        "question": "What currency is used in Vancouver?",
+        "expectedResult": "Canadian Dollar (CAD)",
+        "port": "Vancouver, British Columbia",
+        "port_validation": true
+    },
+    {
+        "caseId": "L-07",
+        "question": "What language is spoken in Vancouver?",
+        "expectedResult": "English",
+        "port": "Vancouver, British Columbia",
+        "port_validation": true
+    },
+    {
+        "caseId": "L-08",
+        "question": "Does the ship move berths during the 14–15 July Vancouver call?",
+        "expectedResult": "Yes — due to port scheduling, The World must vacate the berth at 06:00hrs and remain at anchorage until 17:00hrs, when the Ship will be able to return alongside; tender operations will be available while at anchor",
+        "port": "Vancouver, British Columbia",
+        "port_validation": true
+    },
+    {
+        "caseId": "L-09",
+        "question": "Are tender operations available during the anchorage period on 15 July?",
+        "expectedResult": "Yes — tender operations will be available while at anchor",
+        "port": "Vancouver, British Columbia",
+        "port_validation": true
+    },
+    {
+        "caseId": "L-10",
+        "question": "Will US Customs clearance take place during this Vancouver call?",
+        "expectedResult": "Yes — upon return to the berth, U.S. Customs & Border Protection clearance procedures will commence in preparation for sailing to Alaska",
+        "port": "Vancouver, British Columbia",
+        "port_validation": true
+    },
+    {
+        "caseId": "L-11",
+        "question": "What is the next port after Vancouver on the 14–15 July call?",
+        "expectedResult": "Per Navigator the next port is listed as Salt Spring Island, British Columbia (11 Jul 2026) — note this appears to be a stale linkage; the actual subsequent itinerary continues to Fjordland (Cruising) and on to Ketchikan, Alaska, then Klawock, Alaska",
+        "port": "Vancouver, British Columbia",
+        "port_validation": false
+    },
+    {
+        "caseId": "L-12",
+        "question": "Was the 14–15 July Vancouver call always scheduled this way?",
+        "expectedResult": "No — The World will now spend an additional day in Vancouver at anchor, staying through 15 July 2026, replacing the previously scheduled departure of 17:00hrs on 14 July 2026",
+        "port": "Vancouver, British Columbia",
+        "port_validation": true
+    },
+    {
+        "caseId": "L-13",
+        "question": "Is Vancouver a Schengen port?",
+        "expectedResult": "No",
+        "port": "Vancouver, British Columbia",
+        "port_validation": true
+    },
+    {
+        "caseId": "L-14",
+        "question": "What is the port code for Vancouver?",
+        "expectedResult": "VAN",
+        "port": "Vancouver, British Columbia",
+        "port_validation": true
+    },
+    {
+        "caseId": "L-15",
+        "question": "Is this a maiden call to Vancouver?",
+        "expectedResult": "No",
+        "port": "Vancouver, British Columbia",
+        "port_validation": true
+    },
+    {
+        "caseId": "T-01",
+        "question": "What is the nearest airport to Vancouver port?",
+        "expectedResult": "Vancouver International Airport (YVR)",
+        "port": "Vancouver, British Columbia",
+        "port_validation": true
+    },
+    {
+        "caseId": "T-02",
+        "question": "How far is YVR from the pier in Vancouver?",
+        "expectedResult": "Per Navigator: 4.5 km to pier, 4 km to city center; per World Central port-visit data: 8 mi / 13 km",
+        "port": "Vancouver, British Columbia",
+        "port_validation": true
+    },
+    {
+        "caseId": "T-03",
+        "question": "What is the cost of an airport taxi from YVR to the ship?",
+        "expectedResult": "$55",
+        "port": "Vancouver, British Columbia",
+        "port_validation": true
+    },
+    {
+        "caseId": "T-04",
+        "question": "What is the cost of an airport sedan from YVR to the ship?",
+        "expectedResult": "$140, capacity 2 passengers, 2 luggage",
+        "port": "Vancouver, British Columbia",
+        "port_validation": true
+    },
+    {
+        "caseId": "T-05",
+        "question": "Is there a shuttle from the pier during the Vancouver call?",
+        "expectedResult": "No — there will not be a shuttle in operation during our visit to Vancouver",
+        "port": "Vancouver, British Columbia",
+        "port_validation": true
+    },
+    {
+        "caseId": "T-06",
+        "question": "Are taxis available at the Vancouver cruise terminal?",
+        "expectedResult": "Yes — taxis are readily available throughout the day at the cruise terminal; they are metered and accept all major credit cards",
+        "port": "Vancouver, British Columbia",
+        "port_validation": true
+    },
+    {
+        "caseId": "T-07",
+        "question": "What is the phone number for Vancouver Taxi?",
+        "expectedResult": "+1 604 871 1111",
+        "port": "Vancouver, British Columbia",
+        "port_validation": true
+    },
+    {
+        "caseId": "T-08",
+        "question": "What is the phone number for Yellow Cab in Vancouver?",
+        "expectedResult": "+1 604 681 1111",
+        "port": "Vancouver, British Columbia",
+        "port_validation": true
+    },
+    {
+        "caseId": "T-09",
+        "question": "Can I use Uber or Lyft in Vancouver?",
+        "expectedResult": "Yes — Uber and Lyft are available; other available car share companies popular with locals include ZipCar, Modo, and Evo",
+        "port": "Vancouver, British Columbia",
+        "port_validation": true
+    },
+    {
+        "caseId": "T-10",
+        "question": "Where can I rent a car near Canada Place in Vancouver?",
+        "expectedResult": "Enterprise at 102-1111 West Georgia Street, +1 604 688 5500; Hertz at 413 Seymour Street, +1 604 606 1666",
+        "port": "Vancouver, British Columbia",
+        "port_validation": true
+    },
+    {
+        "caseId": "T-11",
+        "question": "What are Enterprise's opening hours in downtown Vancouver?",
+        "expectedResult": "Mon to Fri 08:00-18:00hrs, Sat 09:00-15:00hrs, Sun 10:00-14:00hrs",
+        "port": "Vancouver, British Columbia",
+        "port_validation": true
+    },
+    {
+        "caseId": "T-12",
+        "question": "What are Hertz's opening hours in downtown Vancouver?",
+        "expectedResult": "Mon to Sat 08:00-16:00hrs, Sun 08:00-14:00hrs",
+        "port": "Vancouver, British Columbia",
+        "port_validation": true
+    },
+    {
+        "caseId": "T-13",
+        "question": "Does Vancouver have public transit, and how do I pay for it?",
+        "expectedResult": "Vancouver's public transportation network includes buses, the SkyTrain, and the SeaBus routes; fares can be paid using a reloadable Compass Card, contactless credit or debit card, or cash",
+        "port": "Vancouver, British Columbia",
+        "port_validation": true
+    },
+    {
+        "caseId": "T-14",
+        "question": "What are SkyTrain operating hours in Vancouver?",
+        "expectedResult": "Daily between approximately 05:30hrs and 01:00hrs",
+        "port": "Vancouver, British Columbia",
+        "port_validation": true
+    },
+    {
+        "caseId": "T-15",
+        "question": "Which SkyTrain line connects downtown Vancouver to YVR?",
+        "expectedResult": "The Canada Line links downtown with Vancouver International Airport",
+        "port": "Vancouver, British Columbia",
+        "port_validation": true
+    },
+    {
+        "caseId": "T-16",
+        "question": "Is there long-distance rail service from Vancouver?",
+        "expectedResult": "Yes — Vancouver's Pacific Central Station offers Amtrak Cascades rail service to Seattle, Portland, and Eugene, Oregon; stops include Mount Vernon, Everett, Tacoma, and Salem",
+        "port": "Vancouver, British Columbia",
+        "port_validation": true
+    },
+    {
+        "caseId": "T-17",
+        "question": "What is the phone number for TransLink (Vancouver public transit)?",
+        "expectedResult": "+1 604 953 3333",
+        "port": "Vancouver, British Columbia",
+        "port_validation": true
+    },
+    {
+        "caseId": "T-18",
+        "question": "Is there a hop-on/hop-off sightseeing bus in Vancouver?",
+        "expectedResult": "Yes — West Coast Sightseeing offers hop-on hop-off tours with more than 20 stops, including Granville Island, Stanley Park, Chinatown, and Gastown; audio commentary is available in multiple languages",
+        "port": "Vancouver, British Columbia",
+        "port_validation": true
+    },
+    {
+        "caseId": "DE-01",
+        "question": "Is there an architecture-themed walking experience in Vancouver?",
+        "expectedResult": "Yes — Vancouver Downtown Architecture and Design Walk, led by an architect registered with the Architectural Institute of British Columbia, following Hastings, Burrard, and Georgia streets",
+        "port": "Vancouver, British Columbia",
+        "port_validation": true
+    },
+    {
+        "caseId": "DE-02",
+        "question": "What does each participant receive on the Architecture and Design Walk?",
+        "expectedResult": "A custom Architecture Foundation of BC (AFBC) keepsake booklet featuring route details and background information for each featured site",
+        "port": "Vancouver, British Columbia",
+        "port_validation": true
+    },
+    {
+        "caseId": "DE-03",
+        "question": "Is there a fitness/morning walk experience offered in Vancouver on 15 July?",
+        "expectedResult": "Yes — Lost Lagoon Morning Walk: an out-and-back walk to Stanley Park's Lost Lagoon, approximately 3 mi / 5 km, mostly flat",
+        "port": "Vancouver, British Columbia",
+        "port_validation": true
+    },
+    {
+        "caseId": "DE-04",
+        "question": "What is the cost and capacity of the Lost Lagoon Morning Walk?",
+        "expectedResult": "Price: guest $20; capacity: 1-100 participants; activity level: Easy",
+        "port": "Vancouver, British Columbia",
+        "port_validation": true
+    },
+    {
+        "caseId": "DE-05",
+        "question": "What is the booking deadline for the Lost Lagoon Morning Walk?",
+        "expectedResult": "15 Jul 2026",
+        "port": "Vancouver, British Columbia",
+        "port_validation": true
+    },
+    {
+        "caseId": "DE-06",
+        "question": "What kind of summer entertainment is available in Vancouver in July?",
+        "expectedResult": "Summer markets including the Richmond Night Market and neighborhood pop-ups; open-air performances like Bard on the Beach; FIFA World Cup matches at BC Place",
+        "port": "Vancouver, British Columbia",
+        "port_validation": true
+    },
+    {
+        "caseId": "D-01",
+        "question": "Are gratuities included for DYOD services in Vancouver?",
+        "expectedResult": "No — gratuities for Design Your Own Day services and transfers are not included but appreciated",
+        "port": "Vancouver, British Columbia",
+        "port_validation": true
+    },
+    {
+        "caseId": "D-02",
+        "question": "Can I arrange a private arrival transfer from YVR to The World?",
+        "expectedResult": "Yes — private car arrival transfers are available; example confirmed booking: Vancouver - KJ Limousine, one-way transfer from YVR to The World, $140, capacity 2 luggage",
+        "port": "Vancouver, British Columbia",
+        "port_validation": true
+    },
+    {
+        "caseId": "D-03",
+        "question": "What kind of day-trips beyond Vancouver are rental cars best suited for?",
+        "expectedResult": "Rental cars are best suited for exploring beyond the city, including Whistler, the Sea-to-Sky Highway, or the Okanagan Valley",
+        "port": "Vancouver, British Columbia",
+        "port_validation": true
+    },
+    {
+        "caseId": "D-04",
+        "question": "What do international drivers need to rent a car in Vancouver?",
+        "expectedResult": "A valid driver's license is required; international visitors may also need an International Driving Permit, depending on their country of origin",
+        "port": "Vancouver, British Columbia",
+        "port_validation": true
+    },
+    {
+        "caseId": "A-01",
+        "question": "What are some signature activities in Vancouver?",
+        "expectedResult": "Cycling the Stanley Park seawall, exploring the Granville Island Public Market, or browsing international brands and local design along Robson and Alberni Streets",
+        "port": "Vancouver, British Columbia",
+        "port_validation": true
+    },
+    {
+        "caseId": "A-02",
+        "question": "What major sporting event is happening in Vancouver in July 2026?",
+        "expectedResult": "FIFA World Cup matches at BC Place",
+        "port": "Vancouver, British Columbia",
+        "port_validation": true
+    },
+    {
+        "caseId": "A-03",
+        "question": "What outdoor theatre event is on in Vancouver in summer?",
+        "expectedResult": "Bard on the Beach — open-air performances drawing audiences to the shoreline",
+        "port": "Vancouver, British Columbia",
+        "port_validation": true
+    },
+    {
+        "caseId": "A-04",
+        "question": "What is a notable geographic fact about Vancouver?",
+        "expectedResult": "Stretching across only 3.7 mi / 6 km at its widest point, Vancouver is one of only a few major cities where beaches, forests, and downtown skyscrapers coexist within minutes of each other",
+        "port": "Vancouver, British Columbia",
+        "port_validation": true
+    },
+    {
+        "caseId": "A-05",
+        "question": "What is the population of Vancouver?",
+        "expectedResult": "776,584",
+        "port": "Vancouver, British Columbia",
+        "port_validation": true
+    },
+    {
+        "caseId": "A-06",
+        "question": "Are there any current health notices affecting Vancouver travel?",
+        "expectedResult": "Yes — Hepatitis A outbreak in Manitoba, Canada, and Global Measles advisory; CDC Health Notice Level 1",
+        "port": "Vancouver, British Columbia",
+        "port_validation": true
+    },
+    {
+        "caseId": "R-01",
+        "question": "Is Vancouver known for fine dining?",
+        "expectedResult": "Yes — the city is known for dining on Michelin-recognized cuisine",
+        "port": "Vancouver, British Columbia",
+        "port_validation": true
+    },
+    {
+        "caseId": "R-02",
+        "question": "How much should I tip a restaurant server in Vancouver?",
+        "expectedResult": "15-20%; service charges not typically added to the bill unless there is a large group",
+        "port": "Vancouver, British Columbia",
+        "port_validation": true
+    },
+    {
+        "caseId": "R-03",
+        "question": "How much should I tip a taxi driver in Vancouver?",
+        "expectedResult": "15-20%",
+        "port": "Vancouver, British Columbia",
+        "port_validation": true
+    },
+    {
+        "caseId": "R-04",
+        "question": "Are gratuities for Destination Experience drivers and guides included?",
+        "expectedResult": "Yes — gratuities for drivers and guides are included",
+        "port": "Vancouver, British Columbia",
+        "port_validation": true
+    },
+    {
+        "caseId": "SH-01",
+        "question": "What is Alberni Street in Vancouver known for?",
+        "expectedResult": "Often referred to as Vancouver's \"Rodeo Drive,\" lined with luxury stores and high-end restaurants, primarily located between Burrard and Bute streets",
+        "port": "Vancouver, British Columbia",
+        "port_validation": true
+    },
+    {
+        "caseId": "SH-02",
+        "question": "What is Commercial Drive in Vancouver?",
+        "expectedResult": "Known simply as \"the drive,\" it features over 130 unique shops and restaurants, easily accessed via the SkyTrain",
+        "port": "Vancouver, British Columbia",
+        "port_validation": true
+    },
+    {
+        "caseId": "SH-03",
+        "question": "Where can I find antique shops in Vancouver?",
+        "expectedResult": "Antique lovers should head to the Main Street shopping district that runs between 6th and 30th Avenues",
+        "port": "Vancouver, British Columbia",
+        "port_validation": true
+    },
+    {
+        "caseId": "SH-04",
+        "question": "What stores are at CF Pacific Centre in Vancouver?",
+        "expectedResult": "Over 90 stores including Nordstrom, Harry Rosen, Sephora and Michael Kors",
+        "port": "Vancouver, British Columbia",
+        "port_validation": true
+    },
+    {
+        "caseId": "SH-05",
+        "question": "Where is the Granville Island Public Market located, and is it worth visiting?",
+        "expectedResult": "Yes — Granville Island Public Market is a signature Vancouver experience alongside Stanley Park seawall cycling and Robson Street browsing",
+        "port": "Vancouver, British Columbia",
+        "port_validation": true
+    },
+    {
+        "caseId": "P-01",
+        "question": "Who is the port agent for the 14–15 July Vancouver call?",
+        "expectedResult": "Navitrans Shipping Agencies, agency@navitranscanada.com",
+        "port": "Vancouver, British Columbia",
+        "port_validation": true
+    },
+    {
+        "caseId": "P-02",
+        "question": "What is the port agent's mailing address in Vancouver?",
+        "expectedResult": "[\"Attention: The World, [Name/Apt - or Crew Name]\" C/O Navitrans Shipping Agencies, 853 Seaborne Ave, Suite 1170, Port Coquitlam, B.C., Canada, V3B 0N9](C13)",
+        "port": "Vancouver, British Columbia",
+        "port_validation": true
+    },
+    {
+        "caseId": "P-03",
+        "question": "Who is the port agent contact and phone number?",
+        "expectedResult": "Stefanos Scourtellis - +1 514 9271486",
+        "port": "Vancouver, British Columbia",
+        "port_validation": true
+    },
+    {
+        "caseId": "P-04",
+        "question": "Is cabotage activated for the Vancouver port visit?",
+        "expectedResult": "Yes — Activate Cabotage Info: Yes",
+        "port": "Vancouver, British Columbia",
+        "port_validation": true
+    },
+    {
+        "caseId": "P-05",
+        "question": "Can R&G embark and disembark in the same country during the Vancouver call?",
+        "expectedResult": "Yes",
+        "port": "Vancouver, British Columbia",
+        "port_validation": true
+    },
+    {
+        "caseId": "P-06",
+        "question": "Can R&G embark/disembark with a foreign country during the Vancouver call?",
+        "expectedResult": "No",
+        "port": "Vancouver, British Columbia",
+        "port_validation": true
+    },
+    {
+        "caseId": "E-01",
+        "question": "Vancouver",
+        "expectedResult": "Should surface the 14–15 July 2026 Vancouver, BC port-call results (not Vancouver, WA); berth Canada Place, 999 Canada Pl",
+        "port": "Vancouver, British Columbia",
+        "port_validation": true
+    },
+    {
+        "caseId": "E-02",
+        "question": "When does the ship leave Vancouver — 14 July or 15 July 2026?",
+        "expectedResult": "15 July 2026 — the previously scheduled 14 July 17:00hrs departure was replaced by an additional day at anchor through 15 July; final departure 20:00hrs on 15 July",
+        "port": "Vancouver, British Columbia",
+        "port_validation": true
+    },
+    {
+        "caseId": "E-03",
+        "question": "Is the ship docked the entire 14–15 July Vancouver call?",
+        "expectedResult": "No — on 15 July the ship vacates the berth at 06:00hrs, remains at anchorage until 17:00hrs, then returns alongside",
+        "port": "Vancouver, British Columbia",
+        "port_validation": true
+    },
+    {
+        "caseId": "E-04",
+        "question": "Is there a shuttle from the pier to downtown Vancouver?",
+        "expectedResult": "No — there will not be a shuttle in operation during our visit to Vancouver; note: pier-to-town distance is 0 mi / 0 km per Navigator so a shuttle is not needed",
+        "port": "Vancouver, British Columbia",
+        "port_validation": true
+    },
+    {
+        "caseId": "E-05",
+        "question": "Does the 14–15 July Vancouver call include clearance for Salt Spring Island disembarkation?",
+        "expectedResult": "No — clearance for Salt Spring Island (11–12 July) disembarkation must be completed upon arrival in Vancouver on 7 July, not on the 14–15 July call",
+        "port": "Vancouver, British Columbia",
+        "port_validation": true
+    },
+    {
+        "caseId": "E-06",
+        "question": "Is the 13 July Chemainus call still happening before Vancouver on 14 July?",
+        "expectedResult": "No — the Chemainus call was cancelled due to current regulatory and marine safety requirements; that day is now scheduled as a Sea Day",
+        "port": "Vancouver, British Columbia",
+        "port_validation": true
+    },
+    {
+        "caseId": "E-07",
+        "question": "What is the next port after Vancouver on the 14–15 July call?",
+        "expectedResult": "Navigator lists Salt Spring Island, British Columbia (11 Jul 2026) as \"next port\" but this is the prior-call linkage; the actual forward itinerary continues to Fjordland (Cruising), Ketchikan, Alaska, then Klawock, Alaska — flag this as a Navigator data inconsistency worth testing",
+        "port": "Vancouver, British Columbia",
+        "port_validation": false
+    },
+    {
+        "caseId": "E-08",
+        "question": "Is Vancouver a tender port for the 14 July arrival?",
+        "expectedResult": "Mixed — on 14 July the ship is docked (Port Type: P); on 15 July the ship operates as tender (Port Type: T) during the 06:00–17:00hrs anchorage window",
+        "port": "Vancouver, British Columbia",
+        "port_validation": true
+    }
+]

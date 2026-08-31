@@ -47,7 +47,7 @@ export class UniversalAnswerQualityRunService {
     );
     const finalErrors: string[] = [];
     let answerResult: UniversalAnswerQualityAnswerResult | null = null;
-    let lmStudioVerdict: LmStudioVerdict | 'not-run' = 'not-run';
+    let lmStudioVerdict: LmStudioVerdict | 'not-run' | 'validation-issue' = 'not-run';
     let lmStudioReason = 'LM Studio validation was not run.';
 
     console.info(`--- Test start: ${testCase.caseId}`);
@@ -84,7 +84,10 @@ export class UniversalAnswerQualityRunService {
       finalErrors.push(reason);
     }
 
-    const finalVerdict = this.presentationLogService.buildFinalVerdict(finalErrors);
+    const finalVerdict = this.presentationLogService.buildFinalVerdict(
+      finalErrors,
+      lmStudioVerdict
+    );
     await this.presentationLogService.appendCaseResult({
       testCase,
       target: this.config.target,

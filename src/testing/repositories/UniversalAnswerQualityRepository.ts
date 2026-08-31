@@ -79,7 +79,7 @@ export class UniversalAnswerQualityRepository {
   ): Promise<UniversalAnswerQualityAnswerResult> {
     const payload: ChatRequestPayload = {
       query: testCase.question,
-      model: 'string',
+      model: 'anthropic/claude-haiku-4-5-20251001',
       includeAnswerLog: true
     };
     const errors: string[] = [];

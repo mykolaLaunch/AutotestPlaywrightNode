@@ -35,7 +35,7 @@ test.describe('CPS Los Angeles workbook chat quality with ChatWrite auth', () =>
       );
       const payload: ChatRequestPayload = {
         query: tc.question,
-        model: 'string',
+        model: 'claude-haiku-4-5-20251001',
         includeAnswerLog: true
       };
 
@@ -158,7 +158,7 @@ test.describe('Matanga Los Angeles workbook expected-answer quality with ChatWri
       );
       const payload: ChatRequestPayload = {
         query: 'Using the processed CPS Los Angeles workbook - '+tc.question,
-        model: 'string',
+        model: 'claude-haiku-4-5-20251001',
         includeAnswerLog: true
       };
 

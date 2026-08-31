@@ -7,14 +7,14 @@ import {
 } from '../repositories/UniversalAnswerQualityRepository';
 import { UniversalAnswerQualityTarget } from './UniversalAnswerQualityEnvironmentService';
 
-export type UniversalAnswerQualityFinalVerdict = 'Pass' | 'Fail';
+export type UniversalAnswerQualityFinalVerdict = 'Pass' | 'Fail' | 'Validation issue';
 
 export interface UniversalAnswerQualityPresentationLogEntry {
   testCase: UniversalAnswerQualityCase;
   target: UniversalAnswerQualityTarget;
   targetDisplayName: string;
   answerResult: UniversalAnswerQualityAnswerResult | null;
-  lmStudioVerdict: LmStudioVerdict | 'not-run';
+  lmStudioVerdict: LmStudioVerdict | 'not-run' | 'validation-issue';
   lmStudioReason: string;
   finalErrors: string[];
   finalVerdict: UniversalAnswerQualityFinalVerdict;
@@ -37,8 +37,19 @@ export class UniversalAnswerQualityPresentationLogService {
     return this.filePath;
   }
 
-  public buildFinalVerdict(finalErrors: string[]): UniversalAnswerQualityFinalVerdict {
-    return finalErrors.length === 0 ? 'Pass' : 'Fail';
+  public buildFinalVerdict(
+    finalErrors: string[],
+    lmStudioVerdict: UniversalAnswerQualityPresentationLogEntry['lmStudioVerdict']
+  ): UniversalAnswerQualityFinalVerdict {
+    if (finalErrors.length > 0) {
+      return 'Fail';
+    }
+
+    if (lmStudioVerdict === 'validation-issue') {
+      return 'Validation issue';
+    }
+
+    return 'Pass';
   }
 
   public async appendCaseResult(

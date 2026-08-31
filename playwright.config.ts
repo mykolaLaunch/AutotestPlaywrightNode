@@ -7,7 +7,8 @@ export default defineConfig({
   reporter: [
     ['line'],
     ['html'],
-    ['allure-playwright']
+    ['allure-playwright'],
+    ['./src/testing/reporters/ConnectorSlackReporter.ts']
   ],
   use: {
     baseURL: process.env.API_BASE_URL ?? 'https://localhost:5198',

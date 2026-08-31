@@ -5,6 +5,7 @@
   "scripts": {
     "test": "playwright test",
     "test:smoke": "playwright test --grep @smoke",
+    "test:connectors": "playwright test tests/api/admin-health-connectors.spec.ts tests/api/google_calendar_tests.spec.ts tests/api/slack_tests.spec.ts tests/api/local_files_tests.spec.ts tests/api/google_drive_tests.spec.ts tests/api/gmail_tests.spec.ts",
     "test:instances": "playwright test tests/not_used/admin-instances.spec.ts",
     "typecheck": "tsc --noEmit",
     "evaluate:chat": "node scripts/evaluate-chat-logs.js --spec testCases/chat-general-knowledge.json --logs test-results/chat-logs/run-latest.jsonl --mode rule",

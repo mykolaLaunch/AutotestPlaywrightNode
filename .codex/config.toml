@@ -1,0 +1,52 @@
+# Project-scoped database MCP servers.
+# Credentials are forwarded from the environment; never put them in this file.
+
+[mcp_servers.postgres]
+command = "docker"
+args = [
+  "run",
+  "--interactive",
+  "--rm",
+  "--env",
+  "DATABASE_URI",
+  "crystaldba/postgres-mcp:0.3.0",
+  "--access-mode=restricted",
+]
+env_vars = ["DATABASE_URI"]
+startup_timeout_sec = 60
+tool_timeout_sec = 120
+default_tools_approval_mode = "prompt"
+enabled = true
+required = false
+
+[mcp_servers.neo4j]
+command = "docker"
+args = [
+  "run",
+  "--interactive",
+  "--rm",
+  "--env",
+  "NEO4J_URI",
+  "--env",
+  "NEO4J_USERNAME",
+  "--env",
+  "NEO4J_PASSWORD",
+  "--env",
+  "NEO4J_DATABASE",
+  "--env",
+  "NEO4J_READ_ONLY=true",
+  "--env",
+  "NEO4J_TELEMETRY=false",
+  "neo4j/mcp:v1.5.3",
+]
+env_vars = [
+  "NEO4J_URI",
+  "NEO4J_USERNAME",
+  "NEO4J_PASSWORD",
+  "NEO4J_DATABASE",
+]
+startup_timeout_sec = 60
+tool_timeout_sec = 120
+default_tools_approval_mode = "prompt"
+enabled = true
+required = false
