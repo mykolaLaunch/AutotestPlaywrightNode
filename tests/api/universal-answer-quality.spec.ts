@@ -17,7 +17,7 @@ const CASE_FILE_PATH = 'testCases/fukuoka-ai-search-cases.json';
 //const CASE_FILE_PATH = 'testCases/person-ai-search-cases.json';
 // const CASE_FILE_PATH = 'testCases/victoria-british-columbia-ai-search-cases.json';
 // const CASE_FILE_PATH = 'testCases/astoria-riverfront-wc-cases2.json';
-const ANSWER_QUALITY_LOG_DIR = path.resolve(process.cwd(), 'Results', 'fukuoka_08_28');
+const ANSWER_QUALITY_LOG_DIR = path.resolve(process.cwd(), 'Results', 'fukuoka_08_31');
 // const ANSWER_QUALITY_LOG_DIR = path.resolve(process.cwd(), 'Results', 'universalAnswerQuality');
 
 const config = new UniversalAnswerQualityEnvironmentService().load(ANSWER_TARGET);
