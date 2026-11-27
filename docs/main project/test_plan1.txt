@@ -1,0 +1,224 @@
+План тестирования Launch.AI
+
+Основание
+- README.md описывает основную архитектуру MVP: DesktopApp -> LocalApi -> AgentHost -> connectors -> ingestion -> Neo4j/Postgres -> retrieval/chat.
+- CHANGELOG.md показывает, что в последних изменениях основные рискованные зоны: personalization, prompt packages, image parser, follow-up retrieval, web search, Google Drive folder selection, стабильность AgentHost.
+
+Текущее состояние покрытия
+- Реальные автоматические тесты есть в основном в tests/Unit.
+- Покрыты:
+  - retrieval-классификация и post-processing поиска
+  - caching secret store
+  - парсеры документов: HTML, DOCX, PDF, plain text, Excel
+- Integration и E2E проекты сейчас фактически пустые заглушки.
+- В текущем дереве tests нет заметного автоматического покрытия для:
+  - LocalApi controllers
+  - OAuth flows
+  - Postgres connector admin lifecycle
+  - AgentHost reconciler
+  - ingestion pipeline end-to-end
+  - memory/personalization flows
+  - prompt packages
+  - chat attachments pipeline
+  - connector-specific regressions для Gmail / Slack / Google Drive / FileSystem
+
+Главный вывод
+- Если сейчас есть тесты только на загрузку данных в Postgres через коннекторы, этого недостаточно для покрытия основного функционала продукта.
+- Наибольшую ценность дадут integration tests, которые закрывают путь от создания connector instance до получения ответа в retrieval/chat.
+
+Приоритет P0
+
+1. Сквозной ingestion-поток
+Цель:
+- Проверить полный путь: connector instance -> shard run -> raw content -> Postgres metadata -> ingestion -> Neo4j -> retrieval availability.
+Что тестировать:
+- создание instance
+- запуск shard
+- запись raw/meta в Postgres
+- создание data items/chunks в Neo4j
+- доступность данных для retrieval
+Почему это важно:
+- Это центральный продуктовый сценарий.
+
+2. Lifecycle коннектора
+Цель:
+- Проверить, что инстансы корректно управляются и восстанавливаются.
+Что тестировать:
+- rescan connector definitions
+- create/get/update/delete instance
+- enable/disable instance
+- сброс cursor при изменении settings
+- restart при изменении settings
+- перевод в AuthRequired при auth error
+- auto-disable после нескольких падений
+Почему это важно:
+- Даже при рабочем ingestion продукт нестабилен, если lifecycle инстансов не надёжен.
+
+3. Retrieval/chat поверх ingested data
+Цель:
+- Проверить, что уже загруженные данные реально используются для ответа.
+Что тестировать:
+- маршрутизация single / collection / sequential / direct
+- follow-up path в рамках одной сессии
+- answer log persistence
+- general question не уходит в data search
+- work/data question возвращает citations и использует ingested data
+Почему это важно:
+- Это основной пользовательский функционал.
+
+4. Chat attachments pipeline
+Цель:
+- Проверить загрузку, дедупликацию и ingestion вложений.
+Что тестировать:
+- upload attachment
+- dedup по file hash
+- mark for ingestion из chat endpoint
+- worker статусы processing/completed/skipped/failed
+- image attachments skip-аются по дизайну
+- unsupported mime types skip-аются корректно
+Почему это важно:
+- Это важный сценарий для современных chat workflows и частая зона регрессий.
+
+Приоритет P1
+
+5. OAuth и admin API
+Что тестировать:
+- oauth start/status/callback
+- invalid state / expired state
+- upsert existing account вместо создания дубля
+- корректное отражение ошибок callback
+
+6. Personalization / Memory
+Что тестировать:
+- CRUD user facts
+- CRUD manual memories
+- extraction queue и debounce
+- resolve add/update/delete/noop для извлечённых фактов
+- eviction при достижении лимита memories
+- invalidation profile cache после редактирования facts
+
+7. Prompt packages
+Что тестировать:
+- list/create/update/delete package
+- create/list prompts inside package
+- export/import package
+- upsert по ExportId
+- soft delete package и вложенных prompts
+- отражение изменений в chat prompt selection
+
+8. Connector-specific regression tests
+Что тестировать:
+- Slack:
+  - newest-first import across channels
+  - thread replies processing
+  - channel filters / archived filters
+- Gmail:
+  - newest-first processing
+  - backfill vs changes scan
+  - label filtering
+- Google Drive:
+  - GetDriveFolders tree
+  - My Drive / Shared Drives / Shared with me
+  - lazy loading child folders
+- FileSystem:
+  - initial backfill
+  - changes scan
+  - retry queue
+  - recursive/non-recursive modes
+
+Приоритет P2
+
+9. Desktop UI smoke E2E
+Что тестировать:
+- connect connector
+- post-OAuth setup
+- folder/channel selection dialogs
+- send chat message
+- streaming response
+- retry latest
+- upload attachment
+- edit/delete facts on Memory page
+- prompt package insertion into chat
+
+10. Нагрузочные и soak tests
+Что тестировать:
+- несколько коннекторов одновременно
+- параллельный ingestion без падения AgentHost
+- длительная работа reconciler
+- регрессия race condition в embedder/ingestion
+- поведение после временной недоступности Postgres/Neo4j
+
+11. Upgrade/install smoke
+Что тестировать:
+- авто-применение миграций БД
+- bootstrap схемы Neo4j
+- обновление со старой версии
+- installer checks, особенно на macOS, если это часть целевого релиза
+
+Рекомендуемая стратегия по типам тестов
+
+Unit tests
+- Оставить для:
+  - parser logic
+  - retrieval helpers
+  - cursor/state transformations
+  - JSON normalization
+  - pure business rules
+
+Integration tests
+- Сделать основным слоем покрытия.
+- Здесь должны жить тесты на:
+  - LocalApi controllers
+  - PostgresConnectorAdminService
+  - OAuth flow with fake handlers
+  - ConnectorReconciler
+  - IngestionPipeline
+  - MemoryOrchestrator
+  - PromptPackages stores/controllers
+  - ChatAttachment ingestion worker
+  - SearchOrchestrator + RetrievalService на тестовых данных
+
+E2E tests
+- Использовать как smoke/regression слой.
+- Не пытаться закрыть ими всю бизнес-логику.
+- Основная задача:
+  - доказать, что ключевые пользовательские сценарии работают целиком
+  - ловить интеграционные regressions между DesktopApp, LocalApi и AgentHost
+
+Что лучше делать в первую очередь
+
+Этап 1
+- Поднять test harness для Integration:
+  - Postgres container
+  - Neo4j container
+  - fake connector / fake LLM / deterministic embedder
+
+Этап 2
+- Реализовать первые 6 критичных integration tests:
+  - connector instance CRUD + enable/disable
+  - reconciler starts shard for enabled connector
+  - auth failure переводит instance в AuthRequired
+  - ingestion pipeline кладёт данные в graph
+  - retrieval/chat возвращает ответ по ingested данным
+  - attachment upload + ingestion worker processing
+
+Этап 3
+- Добавить P1 блок:
+  - OAuth
+  - memory/user facts
+  - prompt packages
+  - connector-specific regressions
+
+Этап 4
+- Добавить desktop smoke E2E и нагрузочные сценарии.
+
+Итоговая рекомендация
+- Основной функционал проекта лучше всего покрывать не дополнительными unit-тестами, а integration-тестами на реальные связки сервисов.
+- Минимально достаточное покрытие должно закрывать:
+  - connector lifecycle
+  - ingestion end-to-end
+  - retrieval/chat over ingested data
+  - attachments pipeline
+  - personalization/memory
+  - prompt packages
+- Всё остальное уже добавлять поверх этого как regression и smoke coverage.

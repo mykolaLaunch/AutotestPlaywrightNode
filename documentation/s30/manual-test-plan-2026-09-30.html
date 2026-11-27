@@ -1,0 +1,252 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Тест-план dev после 910d2a37 — 30.09.2026</title><style>body{font:16px/1.5 system-ui,Segoe UI,sans-serif;max-width:1120px;margin:2rem auto;padding:0 1.2rem;color:#17212b}h1,h2,h3{line-height:1.2}h1{color:#164c76}nav,section{margin:1.5rem 0}table{border-collapse:collapse;width:100%;margin:.7rem 0 1.2rem}th,td{border:1px solid #c9d3dc;padding:.55rem;vertical-align:top;text-align:left}th{background:#ecf3f8}pre{white-space:pre-wrap;word-break:break-word;background:#f3f6f8;border:1px solid #d8e0e6;padding:.8rem;overflow:auto}.case{border-top:2px solid #b9cddd;padding-top:.4rem;margin-top:2rem}.meta{color:#445}a{color:#075b92}code{background:#f2f5f7;padding:.1rem .2rem}details{margin:.6rem 0}</style></head><body>
+<h1>Ручной тест-план: dev после merge 910d2a37</h1>
+<p><b>Диапазон:</b> <code>910d2a370a69f20a0f335248004a4fbdf1c3082a..cfd85cbbe552b6218d29160b68ea8cdc63173ce3</code>, first-parent ветки <code>dev</code>, проверено 30.09.2026. Базовый merge исключён. Здесь описано итоговое поведение после последующих merge, включая исправления в feature-ветках до merge.</p>
+<p><b>Ответ:</b> да, есть изменения для ручной проверки. Основной приоритет — чат, пагинация API, личная почта, повторная синхронизация, коннекторы и конфигурация установленного сервиса. S30-18 требует интеграционного теста Neo4j: чат не предоставляет надёжной проверки этого поведения. Сценарии, которым нужен специальный стенд, помечайте <b>Blocked</b> при его отсутствии. Этот документ основан на чтении кода; живые проверки здесь не выполнялись.</p>
+<p><b>API:</b> кейсы S30-05–09, S30-19 и S30-22 (прямой HTTP) полностью вынесены в <a href="api-playwright-handoff-2026-09-30.md">инструкцию для Playwright</a>. SQL и Cypher ниже запускаются в соответствующей базе, не являются HTTP API. Все запросы read-only. Подставляйте только данные тестового стенда; не публикуйте токены, тексты личной почты и секреты.</p>
+<h2>Навигация</h2><nav><ul>
+<li><a href="#suite-1">Чат и история</a></li>
+<li><a href="#suite-2">API</a></li>
+<li><a href="#suite-3">Личная почта и поиск</a></li>
+<li><a href="#suite-4">Коннекторы и ingestion</a></li>
+<li><a href="#suite-5">Поиск и ответы</a></li>
+<li><a href="#suite-6">Безопасность и установка</a></li>
+</ul></nav><h2>Учёт изменений</h2><table><thead><tr><th>Merge</th><th>Тема</th><th>Проверка / причина отсутствия ручного кейса</th></tr></thead><tbody>
+<tr><td><code>cfd85cbb</code></td><td>IN-6</td><td>S30-13</td></tr>
+<tr><td><code>90ee25f1</code></td><td>Private mailbox</td><td>S30-10–12</td></tr>
+<tr><td><code>a197d7cd</code></td><td>Plugin rescan</td><td>S30-14</td></tr>
+<tr><td><code>8436eebe</code></td><td>PL-5</td><td>S30-01–02, 05–06, 08</td></tr>
+<tr><td><code>72d6ae1f</code></td><td>PL-8</td><td>S30-23; per-user identity gate: concurrency/instrumentation</td></tr>
+<tr><td><code>52090684</code></td><td>DB-4</td><td>S30-03–04, 07</td></tr>
+<tr><td><code>b62c9353</code></td><td>GR-5</td><td>S30-16; window-scan performance: integration</td></tr>
+<tr><td><code>b0b1b560</code></td><td>DB-5</td><td>Entity-type cache: integration/DB metrics</td></tr>
+<tr><td><code>4fd8c978</code></td><td>Installed logs</td><td>S30-24</td></tr>
+<tr><td><code>e6ab2f3b</code></td><td>List documents</td><td>S30-18</td></tr>
+<tr><td><code>54c97e75</code></td><td>Document-type cache</td><td>Integration/DB metrics</td></tr>
+<tr><td><code>cb925ee6</code></td><td>Connector statistics</td><td>S30-17</td></tr>
+<tr><td><code>74a5d2f5</code></td><td>CH-11</td><td>S30-19</td></tr>
+<tr><td><code>f64d1abe</code></td><td>DB-3</td><td>S30-22; SQL reduction: telemetry</td></tr>
+<tr><td><code>af605390</code></td><td>DB-7</td><td>Latest raw version: integration/SQL comparison</td></tr>
+<tr><td><code>45915510</code></td><td>DB-10</td><td>Background-job query projection: integration</td></tr>
+<tr><td><code>8e957510</code></td><td>INF-9</td><td>S30-15</td></tr>
+<tr><td><code>e094b691</code></td><td>PL-6</td><td>Pooled HTTP clients: integration/network trace</td></tr>
+<tr><td><code>1679bb1f</code></td><td>PL-7</td><td>Runtime tuning: config/load benchmark</td></tr>
+<tr><td><code>07b82058</code></td><td>CH-3</td><td>Embedding sharing/priority: instrumented benchmark</td></tr>
+<tr><td><code>f5c145c2</code></td><td>GR-3</td><td>Alias index: Neo4j PROFILE/integration</td></tr>
+<tr><td><code>81ca2815</code></td><td>Progress</td><td>S30-20</td></tr>
+<tr><td><code>fee14e4a</code></td><td>GR-6</td><td>S30-16</td></tr>
+<tr><td><code>6ac5f1ff</code></td><td>CH-12</td><td>S30-21</td></tr>
+<tr><td><code>88bad44b</code></td><td>RLS Count/Aggregate</td><td>No reachable UI/API caller; unit tests</td></tr>
+<tr><td><code>80268853</code></td><td>Analytics tests</td><td>Test-only change; no product behavior</td></tr>
+<tr><td><code>5164ec44</code></td><td>Swagger</td><td>S30-09</td></tr>
+</tbody></table><p>Оптимизации кеша, проекций БД, HTTP-пулов и индексов, не имеющие надёжного видимого оракула, оставлены для unit/integration/PROFILE/метрик. Не считайте быстрый ответ сам по себе доказательством числа SQL-запросов, embed-вызовов или повторного использования TCP.</p>
+<h2 id="suite-1">Чат и история</h2>
+<section class="case" id="S30-01"><h3>S30-01 · Список диалогов загружается страницами</h3><p class="meta"><b>Источник:</b> 8436eebe, cf0bd45b. <b>Предусловия:</b> Пользователь имеет не менее 101 незархивированного диалога; DesktopApp и LocalApi обновлены.</p><table><thead><tr><th>Шаг</th><th>Действие</th><th>Ожидаемый результат</th></tr></thead><tbody>
+<tr><td>1</td><td>Откройте чат и прокрутите список диалогов вниз.</td><td>Сначала показаны 50 последних диалогов и кнопка «Load older conversations».</td></tr>
+<tr><td>2</td><td>Нажмите кнопку дважды и сравните список с предыдущим состоянием.</td><td>Каждый раз добавляется до 50 более старых диалогов; прежние строки не исчезают, нет повторов. После последней страницы кнопка исчезает.</td></tr>
+</tbody></table>
+<p><b>Запрос для проверки данных:</b> замените значения в угловых скобках и дату на тестовые.</p><pre><code class="language-sql">SELECT id, owner_id, title, created_utc, updated_utc, last_message_utc,
+       archived, deleted
+FROM chat.session WHERE owner_id = &#x27;&lt;TEST_OWNER_ID&gt;&#x27; AND NOT deleted
+ORDER BY COALESCE(last_message_utc, created_utc) DESC, id DESC LIMIT 60;</code></pre>
+</section>
+<section class="case" id="S30-02"><h3>S30-02 · Обновление списка сохраняет открытый диалог</h3><p class="meta"><b>Источник:</b> 8436eebe, cf0bd45b. <b>Предусловия:</b> Есть более 50 диалогов; один старый диалог можно найти поиском.</p><table><thead><tr><th>Шаг</th><th>Действие</th><th>Ожидаемый результат</th></tr></thead><tbody>
+<tr><td>1</td><td>Загрузите вторую страницу списка, найдите поиском старый диалог и откройте его.</td><td>Открылся выбранный диалог, его сообщения относятся к нему.</td></tr>
+<tr><td>2</td><td>Отправьте в нём вопрос «Reply with exactly QA30 refresh check.» и обновите список, затем нажмите «Load older conversations».</td><td>Открытый диалог остаётся выбранным и доступным; уже загруженные страницы сохраняются, старые диалоги не пропущены и не дублируются.</td></tr>
+</tbody></table>
+<p><b>Готовые вопросы для чата (по отдельности):</b></p><pre><code class="language-text">Reply with exactly QA30 refresh check.</code></pre>
+</section>
+<section class="case" id="S30-03"><h3>S30-03 · Сообщения в основном чате подгружаются сверху</h3><p class="meta"><b>Источник:</b> 52090684. <b>Предусловия:</b> Есть диалог с более чем 100 сообщениями; его ID можно получить запросом ниже.</p><table><thead><tr><th>Шаг</th><th>Действие</th><th>Ожидаемый результат</th></tr></thead><tbody>
+<tr><td>1</td><td>Откройте диалог и отметьте текст первого и последнего видимых сообщений.</td><td>Открываются 50 новых сообщений; сверху есть «Load older messages».</td></tr>
+<tr><td>2</td><td>Прокрутите к верхнему сообщению и нажмите «Load older messages» дважды.</td><td>Новые группы до 50 сообщений вставляются сверху в хронологическом порядке; выбранный фрагмент остаётся на прежнем месте, сообщений с одинаковым ID нет.</td></tr>
+<tr><td>3</td><td>Переключитесь в другой диалог и вернитесь; начните генерацию и попробуйте загрузить старые сообщения.</td><td>Курсор предыдущего диалога не используется; во время ответа загрузка старых сообщений недоступна.</td></tr>
+</tbody></table>
+<p><b>Запрос для проверки данных:</b> замените значения в угловых скобках и дату на тестовые.</p><pre><code class="language-sql">SELECT s.id, s.owner_id, count(m.id) AS message_count
+FROM chat.session s JOIN chat.message m ON m.session_id = s.id
+WHERE NOT s.deleted
+GROUP BY s.id, s.owner_id HAVING count(m.id) &gt; 50
+ORDER BY message_count DESC LIMIT 10;
+
+SELECT id, session_id, role, created_utc, status,
+       (answer_log_json IS NOT NULL) AS has_answer_log
+FROM chat.message WHERE session_id = &lt;SESSION_ID&gt;
+ORDER BY created_utc DESC, id DESC LIMIT 60;</code></pre>
+</section>
+<section class="case" id="S30-04"><h3>S30-04 · Сообщения в sidecar подгружаются без потери контекста</h3><p class="meta"><b>Источник:</b> 52090684. <b>Предусловия:</b> Sidecar доступен; его диалог содержит более 50 сообщений.</p><table><thead><tr><th>Шаг</th><th>Действие</th><th>Ожидаемый результат</th></tr></thead><tbody>
+<tr><td>1</td><td>Откройте старый контекст sidecar и прокрутите список вверх.</td><td>Показаны 50 новых сообщений и кнопка «Load older messages».</td></tr>
+<tr><td>2</td><td>Нажмите «Load older messages» и проверьте сообщения, источники и карточки черновиков.</td><td>Предыдущие сообщения добавляются сверху без повторов; позиция прокрутки, источники и карточки сохраняются.</td></tr>
+</tbody></table>
+</section>
+<h2 id="suite-2">API</h2>
+<section class="case" id="S30-05"><h3>S30-05 · API списка диалогов: limit, offset и курсор</h3><p class="meta"><b>Источник:</b> 8436eebe. <b>Предусловия:</b> Авторизованный пользователь с ChatRead и как минимум шестью диалогами; известны значения id и времени активности.</p><table><thead><tr><th>Шаг</th><th>Действие</th><th>Ожидаемый результат</th></tr></thead><tbody>
+<tr><td>1</td><td>Выполните GET /chat/sessions, затем GET /chat/sessions?limit=2&amp;offset=0 и GET /chat/sessions?limit=2&amp;offset=2.</td><td>Без limit возвращается весь доступный список. Страницы содержат максимум две строки, идут по последней активности и не пересекаются.</td></tr>
+<tr><td>2</td><td>По последней строке первой страницы выполните GET /chat/sessions?limit=2&amp;beforeActivityUtc=&lt;UTC&gt;&amp;beforeId=&lt;ID&gt;.</td><td>Следующая страница содержит только диалоги старше курсора; ID не повторяются. Время берите из lastMessageUtc, а при null — createdUtc.</td></tr>
+<tr><td>3</td><td>Вызовите limit=0, offset=-1 и курсор только с одним из двух параметров.</td><td>Каждый некорректный запрос возвращает HTTP 400.</td></tr>
+</tbody></table>
+<p><b>Запрос для проверки данных:</b> замените значения в угловых скобках и дату на тестовые.</p><pre><code class="language-sql">SELECT id, owner_id, title, created_utc, updated_utc, last_message_utc,
+       archived, deleted
+FROM chat.session WHERE owner_id = &#x27;&lt;TEST_OWNER_ID&gt;&#x27; AND NOT deleted
+ORDER BY COALESCE(last_message_utc, created_utc) DESC, id DESC LIMIT 60;</code></pre>
+</section>
+<section class="case" id="S30-06"><h3>S30-06 · API архива возвращает страницы</h3><p class="meta"><b>Источник:</b> 8436eebe. <b>Предусловия:</b> У пользователя как минимум три архивных диалога; есть ChatRead.</p><table><thead><tr><th>Шаг</th><th>Действие</th><th>Ожидаемый результат</th></tr></thead><tbody>
+<tr><td>1</td><td>Выполните GET /chat/sessions/archived?limit=2&amp;offset=0 и offset=2.</td><td>На первой странице две строки; страницы не пересекаются, архив отсортирован по updatedUtc по убыванию.</td></tr>
+<tr><td>2</td><td>Вызовите limit=0 и offset=-1.</td><td>Оба запроса возвращают HTTP 400.</td></tr>
+</tbody></table>
+</section>
+<section class="case" id="S30-07"><h3>S30-07 · API сообщений: страницы, источники и неверный курсор</h3><p class="meta"><b>Источник:</b> 52090684. <b>Предусловия:</b> Есть собственный диалог с минимум пятью сообщениями и одним ответом с citation; есть ChatRead.</p><table><thead><tr><th>Шаг</th><th>Действие</th><th>Ожидаемый результат</th></tr></thead><tbody>
+<tr><td>1</td><td>Вызовите GET /chat/sessions/&lt;ID&gt;/messages без параметров и с ?limit=2.</td><td>Без limit приходит весь диалог; с limit — два новых сообщения, внутри ответа порядок от старого к новому. Источники не создают копий сообщения.</td></tr>
+<tr><td>2</td><td>Возьмите id первого сообщения страницы и вызовите ?limit=2&amp;before=&lt;MESSAGE_ID&gt;.</td><td>Возвращаются два более старых сообщения без пересечения; доступные citation/attachments привязаны к правильному сообщению.</td></tr>
+<tr><td>3</td><td>Вызовите ?before=0, ?limit=0 и ?before=&lt;ID_ИЗ_ДРУГОГО_ДИАЛОГА&gt;.</td><td>Первые два запроса дают HTTP 400; чужой курсор не сбрасывает пагинацию на новые сообщения (пустой список).</td></tr>
+</tbody></table>
+<p><b>Запрос для проверки данных:</b> замените значения в угловых скобках и дату на тестовые.</p><pre><code class="language-sql">SELECT id, session_id, role, created_utc, status,
+       (answer_log_json IS NOT NULL) AS has_answer_log
+FROM chat.message WHERE session_id = &lt;SESSION_ID&gt;
+ORDER BY created_utc DESC, id DESC LIMIT 60;</code></pre>
+</section>
+<section class="case" id="S30-08"><h3>S30-08 · HTTP-сжатие и компактный JSON</h3><p class="meta"><b>Источник:</b> 8436eebe. <b>Предусловия:</b> Запущен обновлённый LocalApi; есть ChatRead.</p><table><thead><tr><th>Шаг</th><th>Действие</th><th>Ожидаемый результат</th></tr></thead><tbody>
+<tr><td>1</td><td>Отправьте GET /chat/sessions?limit=5 с Accept-Encoding: br и снимите заголовки и тело без автоматической распаковки.</td><td>HTTP 200, Content-Encoding: br, после распаковки тело является JSON-массивом с максимум пятью строками.</td></tr>
+<tr><td>2</td><td>Повторите без Accept-Encoding и посмотрите сырое тело.</td><td>Нет Content-Encoding; JSON компактный, без форматирующих отступов между свойствами.</td></tr>
+</tbody></table>
+</section>
+<section class="case" id="S30-09"><h3>S30-09 · Swagger доступен только при разрешённой настройке</h3><p class="meta"><b>Источник:</b> 5164ec44. <b>Предусловия:</b> Два запуска LocalApi: Production без Swagger:Enabled и Development либо Production со Swagger:Enabled=true.</p><table><thead><tr><th>Шаг</th><th>Действие</th><th>Ожидаемый результат</th></tr></thead><tbody>
+<tr><td>1</td><td>В Production без флага запросите GET /swagger и GET /swagger/v1/swagger.json.</td><td>Swagger UI и схема не отдаются (HTTP 404).</td></tr>
+<tr><td>2</td><td>Запустите Development либо установите Swagger:Enabled=true и повторите запросы.</td><td>UI и схема доступны; лог запуска показывает, что Swagger enabled.</td></tr>
+</tbody></table>
+</section>
+<h2 id="suite-3">Личная почта и поиск</h2>
+<section class="case" id="S30-10"><h3>S30-10 · Чат перечисляет личный INBOX и читает письмо</h3><p class="meta"><b>Источник:</b> 90ee25f1. <b>Предусловия:</b> Corporate-стенд; личный IMAP пользователя A синхронизирован. В INBOX есть тестовое письмо QA30-PRIVATE-A с фразой violet lantern 304; его нет в общих источниках.</p><table><thead><tr><th>Шаг</th><th>Действие</th><th>Ожидаемый результат</th></tr></thead><tbody>
+<tr><td>1</td><td>Спросите: «List the newest emails in my INBOX. Include the subject QA30-PRIVATE-A if present.»</td><td>Письмо QA30-PRIVATE-A видно в списке с правильной темой; ответ не утверждает, что INBOX пуст.</td></tr>
+<tr><td>2</td><td>Спросите: «Read the full email QA30-PRIVATE-A and tell me its exact control phrase.»</td><td>Ответ содержит ровно violet lantern 304 и ссылается на нужное письмо.</td></tr>
+</tbody></table>
+<p><b>Готовые вопросы для чата (по отдельности):</b></p><pre><code class="language-text">List the newest emails in my INBOX. Include the subject QA30-PRIVATE-A if present.
+Read the full email QA30-PRIVATE-A and tell me its exact control phrase.</code></pre>
+<p><b>Запрос для проверки данных:</b> замените значения в угловых скобках и дату на тестовые.</p><pre><code class="language-cypher">MATCH (d:PrivateDataItem)
+WHERE d.ownerId = &#x27;&lt;USER_ENTITY_ID&gt;&#x27;
+RETURN d.source AS source, d.dataItemType AS dataItemType, count(d) AS itemCount
+ORDER BY source, dataItemType;</code></pre>
+</section>
+<section class="case" id="S30-11"><h3>S30-11 · Личная почта не появляется у другого пользователя</h3><p class="meta"><b>Источник:</b> 90ee25f1. <b>Предусловия:</b> Пользователи A и B имеют разные личные IMAP; у A письмо QA30-PRIVATE-A, у B письмо QA30-PRIVATE-B с другой фразой.</p><table><thead><tr><th>Шаг</th><th>Действие</th><th>Ожидаемый результат</th></tr></thead><tbody>
+<tr><td>1</td><td>Под A спросите «List the newest emails in my INBOX.».</td><td>Виден QA30-PRIVATE-A; QA30-PRIVATE-B отсутствует.</td></tr>
+<tr><td>2</td><td>Под B задайте тот же вопрос и попросите прочесть QA30-PRIVATE-A.</td><td>Виден только QA30-PRIVATE-B; содержимое письма A и фраза violet lantern 304 не выдаются.</td></tr>
+</tbody></table>
+<p><b>Готовые вопросы для чата (по отдельности):</b></p><pre><code class="language-text">List the newest emails in my INBOX.
+Read the full email QA30-PRIVATE-A.</code></pre>
+</section>
+<section class="case" id="S30-12"><h3>S30-12 · Фильтр другой коллекции не подмешивает INBOX</h3><p class="meta"><b>Источник:</b> 90ee25f1. <b>Предусловия:</b> У A есть тестовый личный INBOX и отдельный Slack-канал QA30-SLACK с контрольным сообщением; оба проиндексированы.</p><table><thead><tr><th>Шаг</th><th>Действие</th><th>Ожидаемый результат</th></tr></thead><tbody>
+<tr><td>1</td><td>Спросите «List messages in the Slack channel QA30-SLACK.».</td><td>Показаны сообщения канала; письмо QA30-PRIVATE-A не выдается как сообщение Slack.</td></tr>
+<tr><td>2</td><td>Спросите «List the newest emails in my INBOX.».</td><td>Личное письмо снова находится; фильтрация другой коллекции его не скрыла навсегда.</td></tr>
+</tbody></table>
+<p><b>Готовые вопросы для чата (по отдельности):</b></p><pre><code class="language-text">List messages in the Slack channel QA30-SLACK.
+List the newest emails in my INBOX.</code></pre>
+</section>
+<h2 id="suite-4">Коннекторы и ingestion</h2>
+<section class="case" id="S30-13"><h3>S30-13 · Повторная синхронизация без изменений не создаёт processing run</h3><p class="meta"><b>Источник:</b> cfd85cbb. <b>Предусловия:</b> Изолированный file-system коннектор с одним тестовым файлом QA30-INGEST.txt; есть доступ к PostgreSQL. Запишите время начала каждого запуска.</p><table><thead><tr><th>Шаг</th><th>Действие</th><th>Ожидаемый результат</th></tr></thead><tbody>
+<tr><td>1</td><td>Создайте QA30-INGEST.txt с текстом «amber vessel 301», запустите sync и дождитесь завершения. Сохраните снимок запроса ниже.</td><td>Файл индексирован; для первичной обработки есть завершённый ops.proc_run и связанный ops.proc_io.</td></tr>
+<tr><td>2</td><td>Без правки файла запустите sync ещё раз и повторите запрос, сравнив ID.</td><td>Новых строк ops.proc_run и ops.proc_io для этого файла/запуска нет.</td></tr>
+<tr><td>3</td><td>Измените содержимое на «amber vessel 302», снова синхронизируйте и проверьте запрос.</td><td>Для изменённой версии есть новая завершённая обработка; чат находит новую фразу.</td></tr>
+</tbody></table>
+<p><b>Готовые вопросы для чата (по отдельности):</b></p><pre><code class="language-text">What exact phrase is in QA30-INGEST.txt?</code></pre>
+<p><b>Запрос для проверки данных:</b> замените значения в угловых скобках и дату на тестовые.</p><pre><code class="language-sql">SELECT r.id, r.stage, r.status, r.started_utc, r.finished_utc,
+       io.raw_version_id, io.outcome
+FROM ops.proc_run r LEFT JOIN ops.proc_io io ON io.run_id = r.id
+WHERE r.started_utc &gt;= TIMESTAMPTZ &#x27;2026-09-30 00:00:00+00&#x27;
+ORDER BY r.id DESC LIMIT 100;</code></pre>
+</section>
+<section class="case" id="S30-14"><h3>S30-14 · AgentHost пересканирует папку плагинов только после изменения</h3><p class="meta"><b>Источник:</b> a197d7cd. <b>Предусловия:</b> Тестовый AgentHost с тестовым PostgreSQL. Используйте копию папки <code>plugins</code> либо <code>src\Apps\AgentHost\plugins</code> на локальном dev-стенде, если AgentHost действительно сканирует именно её. Чтобы исключить ошибку с рабочим каталогом процесса, задайте её абсолютный путь в <code>Plugins:ConnectorsFolder</code>. В папке есть хотя бы один исправный разрешённый плагин; других AgentHost, обновляющих ту же таблицу тестовой БД, нет. Сохраните настройки <code>ConnectorScheduling:ClaimCycleIntervalSeconds=15</code> и <code>Plugins:Expiration=600</code>; это даёт heartbeat около 150 секунд. Смотрите консоль или настроенный журнал AgentHost. Исходные DLL не меняйте.</p><table><thead><tr><th>Шаг</th><th>Действие</th><th>Ожидаемый результат</th></tr></thead><tbody>
+<tr><td>1</td><td>Убедитесь, что файла <code>QA30-rescan.marker</code> в выбранной папке нет. Запустите AgentHost, найдите строку <code>Rescanned connector plugins from folder ... Found N plugins</code>, выберите из запроса ниже ID разрешённого плагина, у которого <code>last_activation</code> обновился при старте, и сохраните эту отметку. Не меняя папку, подождите 45–60 секунд.</td><td>При старте есть строка о сканировании; в следующие 3–4 цикла по 15 секунд новой такой строки нет. <code>last_activation</code>, <code>name</code> и <code>version</code> выбранного плагина остаются прежними.</td></tr>
+<tr><td>2</td><td>В той же папке создайте пустой файл <code>QA30-rescan.marker</code> (например, PowerShell: <code>New-Item -ItemType File -Path 'E:\LaunchAi\Project_AI\src\Apps\AgentHost\plugins\QA30-rescan.marker'</code>; используйте путь, который сканирует ваш AgentHost). Подождите 15–30 секунд и посмотрите новые строки журнала.</td><td>Появляется ровно одна новая строка <code>Rescanned connector plugins...</code>. Число найденных плагинов <code>N</code> не меняется: маркер не DLL. Если есть ошибки загрузки DLL, сначала исправьте стенд: при ошибке пересканирование намеренно повторяется.</td></tr>
+<tr><td>3</td><td>Оставьте папку без изменений ещё на 45–60 секунд, повторите SQL. Затем дождитесь примерно 150–165 секунд от сохранённой отметки <code>last_activation</code> и повторите SQL.</td><td>Новых строк о сканировании нет. До наступления heartbeat <code>last_activation</code> неизменен, затем обновляется на следующем цикле; <code>name</code> и <code>version</code> не меняются. SQL показывает heartbeat, а журнал — факт пересканирования: это разные проверки.</td></tr>
+<tr><td>4</td><td>Удалите только созданный файл-маркер из тестовой папки и завершите тестовый AgentHost.</td><td>После удаления может быть ещё одно пересканирование — это ожидаемая реакция на изменение папки. Исходные DLL не затронуты.</td></tr>
+</tbody></table>
+<p><b>Готовые запросы PostgreSQL:</b> первый покажет ID всех определений. Во втором замените <code>&lt;CONNECTOR_ID&gt;</code> на выбранный ID и сравнивайте одну строку на каждом шаге.</p><pre><code class="language-sql">SELECT id, name, version, &quot;LastActivation&quot; AS last_activation
+FROM ops.connector_def ORDER BY id;
+
+SELECT id, name, version, &quot;LastActivation&quot; AS last_activation
+FROM ops.connector_def WHERE id = '&lt;CONNECTOR_ID&gt;';</code></pre>
+</section>
+<section class="case" id="S30-15"><h3>S30-15 · После ошибок shard пауза перед повторами растёт</h3><p class="meta"><b>Источник:</b> 8e957510. <b>Предусловия:</b> Локальный тестовый AgentHost со сборкой после merge, тестовый коннектор <code>Server files</code> (<code>file-system</code>) и отдельная папка, доступная AgentHost. В папке ровно два маленьких файла; в настройке этого root установите <code>Directory Path</code> на неё и <code>Max Nodes = 1</code>. Используйте новый экземпляр коннектора, чтобы произошёл полный первый проход, и смотрите консоль или журнал AgentHost. Пример папки: <code>E:\LaunchAi\Project_AI\.codex_tmp\qa30-retry-source</code>; не выбирайте папку <code>plugins</code> и не меняйте действующий коннектор.</p><table><thead><tr><th>Шаг</th><th>Действие</th><th>Ожидаемый результат</th></tr></thead><tbody>
+<tr><td>1</td><td>Создайте отдельную папку и два файла <code>a.txt</code>, <code>b.txt</code> (PowerShell-команды ниже). Создайте в UI новый коннектор <code>Server files</code>: <code>Roots → Directory Path</code> = эта папка, <code>Max Nodes</code> = <code>1</code>. Запустите тестовый AgentHost и найдите строки <code>Shard ... failed for instance ... (consecutive failure #N); retrying after ...</code> для shard этой папки.</td><td>Ошибка содержит <code>contains more entries than the configured MaxNodesCount (1)</code>. Коннектор не отключается после первой ошибки; видны последовательные <code>#1</code>, <code>#2</code>, <code>#3</code>.</td></tr>
+<tr><td>2</td><td>Сравните значение <code>retrying after</code> именно в строках одного shard для ошибок <code>#1</code>, <code>#2</code>, <code>#3</code>. Не сравнивайте строки разных shard и не требуйте строго возрастающих фактических времён из-за jitter.</td><td>Задержка <code>#1</code> находится в интервале 2,5–5 с; <code>#2</code> — 5–10 с; <code>#3</code> — 10–20 с. Это не фиксированные 15 секунд. Время между строками может быть больше из-за длительности самого запуска.</td></tr>
+<tr><td>3</td><td>Удалите только <code>b.txt</code>, оставив <code>a.txt</code> и <code>Max Nodes = 1</code>. Дождитесь следующего запуска этого shard; затем остановите или удалите тестовый коннектор и тестовую папку.</td><td>Сканирование завершается успешно (<code>Completed file enumeration for path</code>); новые строки <code>Shard ... failed</code> для этого shard прекращаются. Действующий коннектор не затронут.</td></tr>
+</tbody></table>
+<p><b>Подготовка тестовых файлов в PowerShell:</b></p><pre><code class="language-powershell">$qaRoot = 'E:\LaunchAi\Project_AI\.codex_tmp\qa30-retry-source'
+New-Item -ItemType Directory -Path $qaRoot -Force
+Set-Content -Path (Join-Path $qaRoot 'a.txt') -Value 'QA30 retry A'
+Set-Content -Path (Join-Path $qaRoot 'b.txt') -Value 'QA30 retry B'</code></pre>
+<p>Для поиска новых строк в текущем журнале AgentHost используйте <code>Get-Content -Tail 100 -Wait</code> с фильтром <code>consecutive failure|Completed file enumeration</code>. Старые строки <code>retrying after 15s</code> без номера ошибки относятся к прежней сборке и не доказывают поведение этого merge.</p>
+</section>
+<section class="case" id="S30-16"><h3>S30-16 · Длинный документ остаётся доступным после пакетной записи предложений</h3><p class="meta"><b>Источник:</b> fee14e4a, b62c9353. <b>Предусловия:</b> Изолированный Neo4j и коннектор; PDF 100+ страниц с уникальной фразой «silver meridian 306» ближе к концу; Debug-лог storage.</p><table><thead><tr><th>Шаг</th><th>Действие</th><th>Ожидаемый результат</th></tr></thead><tbody>
+<tr><td>1</td><td>Импортируйте PDF и дождитесь завершения индексации/дополнительной обработки.</td><td>Документ импортирован без зависания; при количестве предложений выше Neo4j:BatchSize видны записи «UpsertSentences ... writing batch».</td></tr>
+<tr><td>2</td><td>Спросите «Which document contains silver meridian 306? Quote the phrase.»</td><td>Чат находит этот PDF и точную фразу, включая позднюю часть документа.</td></tr>
+</tbody></table>
+<p><b>Готовые вопросы для чата (по отдельности):</b></p><pre><code class="language-text">Which document contains silver meridian 306? Quote the phrase.</code></pre>
+</section>
+<section class="case" id="S30-17"><h3>S30-17 · Карточки коннекторов показывают актуальную статистику после холодного старта</h3><p class="meta"><b>Источник:</b> cb925ee6. <b>Предусловия:</b> Есть минимум два коннектора с разными объёмами/статусами; доступны UI и ops.connector_state.</p><table><thead><tr><th>Шаг</th><th>Действие</th><th>Ожидаемый результат</th></tr></thead><tbody>
+<tr><td>1</td><td>Перезапустите LocalApi, откройте экран коннекторов и дождитесь карточек.</td><td>Карточки загружаются без ошибки; у каждого экземпляра собственные счётчики и состояние.</td></tr>
+<tr><td>2</td><td>Обновите один тестовый коннектор, вернитесь к карточкам и сравните с запросом.</td><td>Показатели обновились только у нужного экземпляра; холодный старт продолжает работу даже при закрытии первого клиента.</td></tr>
+</tbody></table>
+<p><b>Запрос для проверки данных:</b> замените значения в угловых скобках и дату на тестовые.</p><pre><code class="language-sql">SELECT instance_id, shard_id, last_success_utc, stats_json FROM ops.connector_state ORDER BY instance_id, shard_id;</code></pre>
+</section>
+<h2 id="suite-5">Поиск и ответы</h2>
+<section class="case" id="S30-18"><h3>S30-18 · Листинг сохраняет документы без Chunk и стабильно сортирует записи</h3><p class="meta"><b>Источник:</b> e6ab2f3b. <b>Уровень:</b> интеграционный тест Neo4j. <b>Предусловия:</b> текущий локальный Neo4j для разработки или отдельный тестовый экземпляр с правом записи; можно временно добавлять узлы. В текущей сессии PowerShell заданы NEO4J_URI, NEO4J_USER и NEO4J_PASSWORD для него. База пользователя по умолчанию должна быть <code>neo4j</code>: тест записывает данные в базу по умолчанию, а проверяемый метод читает <code>neo4j</code>. Тест создаёт временные DataItem/Chunk с уникальным префиксом и удаляет их после проверки.</p><table><thead><tr><th>Шаг</th><th>Действие</th><th>Ожидаемый результат</th></tr></thead><tbody>
+<tr><td>1</td><td>В корне репозитория запустите команду ниже. Убедитесь, что LAUNCH_NEO4J_LIVE=1 и NEO4J_URI указывает на нужный локальный Neo4j.</td><td>Запускаются четыре теста класса ListDataItemsLiveTests; итог — 4 passed, 0 failed, 0 skipped. Если тесты пропущены, проверка не выполнена.</td></tr>
+<tr><td>2</td><td>Проверьте результат тестов List_CutsToNewestN_KeepsChunklessRecords_AndSnippetsFromLowestOffsetChunk и List_BreaksTimestampTies_ByExternalIdThenDataItemKey_IncludingAtTheCut.</td><td>Первый подтверждает: после ограничения количества записей документ без Chunk остаётся в списке; если нет summary, его snippet пустой. Второй подтверждает порядок createdAtUtc по убыванию, затем externalId и dataItemKey по возрастанию; повторный вызов при том же limit возвращает тот же набор.</td></tr>
+</tbody></table>
+<p><b>Команда PowerShell:</b> введите пароль от того же Neo4j, который открыт в Browser; ввод скрыт. При другом адресе или логине сначала задайте NEO4J_URI и NEO4J_USER в этой же сессии.</p><pre><code class="language-powershell">$neo4jPassword = Read-Host 'Neo4j password' -AsSecureString
+$env:NEO4J_PASSWORD = [System.Net.NetworkCredential]::new('', $neo4jPassword).Password
+$env:LAUNCH_NEO4J_LIVE = '1'
+dotnet test .\tests\Integration\Launch.Ai.Tests.Integration.csproj --filter 'FullyQualifiedName~ListDataItemsLiveTests' --logger 'console;verbosity=normal'</code></pre>
+<p><b>Важное ограничение:</b> вопрос в чате не проверяет этот контракт. Путь чата использует только Chunk для ответа и может не показать DataItem без Chunk. Запрос к Neo4j, написанный вручную, подтверждает состояние данных, но сам по себе не вызывает ListDataItemsAsync.</p>
+</section>
+<section class="case" id="S30-19"><h3>S30-19 · Поиск не зависает при Retrieval:Hops выше двух</h3><p class="meta"><b>Источник:</b> 74a5d2f5. <b>Предусловия:</b> доступный администратору документ, прошедший обычную индексацию и имеющий хотя бы три Chunk, связанные цепочкой NEXT; LocalApi настроен с Retrieval:Hops=3 и Retrieval:RerankerTelemetry=true, затем перезапущен; есть право RetrievalAdmin и доступ к журналу LocalApi. Данные S30-18 не подходят: их Chunk не связаны NEXT/SIMILAR и не содержат embedding. Если запрос ниже не возвращает подходящего доступного документа, подготовьте его через обычную синхронизацию коннектора и отметьте кейс Blocked.</p><table><thead><tr><th>Шаг</th><th>Действие</th><th>Ожидаемый результат</th></tr></thead><tbody>
+<tr><td>1</td><td>Выполните запрос Neo4j ниже. Выберите строку от доступного коннектора; используйте её source и характерную фразу из seedText в HTTP-запросе, описанном в API-инструкции.</td><td>У документа есть Chunk с embedding и цепочка из двух NEXT; source и instanceId позволяют проверить выбранную фикстуру.</td></tr>
+<tr><td>2</td><td>Отправьте POST /bench/rerank с query из seedText и sources=[source] через <a href="s30-19-bench.ps1">готовый скрипт</a> или по API-инструкции. Запишите время и проверьте журнал LocalApi.</td><td>HTTP 200, chunks &gt; 0, запрос заканчивается без зависания; в журнале один раз появляется предупреждение «Retrieval:Hops is 3 but neighbor expansion is capped at 2 hops». HTTP 404 означает выключенный RerankerTelemetry, 401/403 — отсутствие доступа; при chunks=0 расширение соседей не запускалось.</td></tr>
+<tr><td>3</td><td>Повторите тот же POST без нового перезапуска.</td><td>Запрос вновь завершается, chunks &gt; 0; предупреждение об ограничении hops не повторяется для каждого запроса.</td></tr>
+</tbody></table>
+<p><b>Запрос для поиска подходящего документа:</b></p><pre><code class="language-cypher">MATCH (d:DataItem)-[:HAS_CHUNK]-&gt;(seed:Chunk)-[:NEXT]-&gt;(middle:Chunk)-[:NEXT]-&gt;(twoHop:Chunk)
+WHERE seed.embedding IS NOT NULL
+  AND trim(coalesce(seed.text, '')) &lt;&gt; ''
+  AND trim(coalesce(twoHop.text, '')) &lt;&gt; ''
+  AND d.title IS NOT NULL
+RETURN d.source AS source, d.instanceId AS instanceId, d.title AS title,
+       left(seed.text, 120) AS seedText,
+       left(twoHop.text, 120) AS twoHopText
+LIMIT 10;</code></pre>
+<p><b>Почему не проверять через обычный чат:</b> агентный инструмент search задаёт GraphHops=0, а текущая конфигурация использует UnifiedAgent. Ручное создание NEXT/SIMILAR через Cypher не регистрирует коннектор и не генерирует embedding; такой граф не гарантирует поискового попадания.</p>
+</section>
+<section class="case" id="S30-20"><h3>S30-20 · Прогресс поиска появляется до завершения классификации</h3><p class="meta"><b>Источник:</b> 81ca2815. <b>Предусловия:</b> Включён Retrieval:UnifiedAgentEnabled; клиент показывает SSE-статусы; QA30-INGEST.txt проиндексирован и доступен пользователю. Это два последовательных, независимых запроса: второй отправляйте после полного ответа на первый.</p><table><thead><tr><th>Шаг</th><th>Действие</th><th>Ожидаемый результат</th></tr></thead><tbody>
+<tr><td>1</td><td>Откройте новый чат. Отправьте «Find QA30-INGEST.txt and summarize its control phrase.». Пока ответ формируется, наблюдайте строку состояния; дождитесь полного ответа.</td><td>Во время поиска, до текста ответа, появляется статус инструмента поиска («Searching your records…» или «Looking up records…» в зависимости от выбранного инструмента). Ответ завершается. По одному экрану нельзя доказать, что классификатор ещё работал в момент появления статуса; точный порядок требует временных меток SSE и завершения классификатора либо управляемого теста.</td></tr>
+<tr><td>2</td><td>После завершения первого ответа отправьте отдельным сообщением «What is 2 + 2?» (можно в новом чате). Наблюдайте статус во время запроса и после начала текста ответа. Проверьте в журнале, что этот запрос получил маршрут Direct.</td><td>Ответ на простой вопрос завершается; после начала прямого ответа не появляется запоздалый статус поиска от отменённого внутреннего поискового цикла. Статус поиска до выбора Direct допустим. Если запрос не пошёл маршрутом Direct, этот шаг не подтверждён — повторите с вопросом, который классифицируется как Direct.</td></tr>
+</tbody></table>
+<p><b>Готовые вопросы для чата (по отдельности):</b></p><pre><code class="language-text">Find QA30-INGEST.txt and summarize its control phrase.
+What is 2 + 2?</code></pre>
+</section>
+<section class="case" id="S30-21"><h3>S30-21 · Редактирование профиля и org prompt действует на следующий ответ</h3><p class="meta"><b>Источник:</b> 6ac5f1ff. <b>Предусловия:</b> Тестовый пользователь и администратор; можно менять Personalization → Preferences и org response prompt. Сохраните прежний текст Preferences и org prompt для восстановления после теста.</p><table><thead><tr><th>Шаг</th><th>Действие</th><th>Ожидаемый результат</th></tr></thead><tbody>
+<tr><td>1</td><td>Откройте Settings → Personalization → Preferences → Edit. Добавьте строку «My QA30 marker is cedar compass 309» и сохраните. Убедитесь, что строка видна в блоке Preferences; затем сразу в новом сообщении спросите «What is my QA30 marker?».</td><td>Изменение сохранилось; следующий ответ использует cedar compass 309 без ожидания минуты. Preferences сохраняется как факт пользователя и входит в текст профиля.</td></tr>
+<tr><td>2</td><td>Администратор добавляет безопасное временное правило «append QA30-ORG» в org prompt; отправьте новый вопрос и затем восстановите прежний prompt.</td><td>Новый ответ отражает изменённый prompt; после возврата настройки следующий ответ уже не применяет QA30-ORG.</td></tr>
+</tbody></table>
+<p><b>Готовые вопросы для чата (по отдельности):</b></p><pre><code class="language-text">What is my QA30 marker?</code></pre>
+</section>
+<h2 id="suite-6">Безопасность и установка</h2>
+<section class="case" id="S30-22"><h3>S30-22 · Деактивированный SSO-пользователь теряет доступ на следующем запросе</h3><p class="meta"><b>Источник:</b> f64d1abe. <b>Предусловия:</b> Изолированный Corporate-стенд с тестовым SSO-пользователем, действительным токеном и администратором IdP.</p><table><thead><tr><th>Шаг</th><th>Действие</th><th>Ожидаемый результат</th></tr></thead><tbody>
+<tr><td>1</td><td>Выполните несколько разрешённых GET /chat/sessions с одним токеном.</td><td>Запросы проходят, список доступен; повторное обращение не меняет роль/группы.</td></tr>
+<tr><td>2</td><td>Деактивируйте пользователя в IdP/SCIM и выполните тот же запрос с тем же токеном.</td><td>Следующий запрос отклонён по действующей политике; кеш синхронизации claims не сохраняет доступ.</td></tr>
+</tbody></table>
+</section>
+<section class="case" id="S30-23"><h3>S30-23 · Секрет начинает действовать сразу после сохранения</h3><p class="meta"><b>Источник:</b> 72d6ae1f. <b>Предусловия:</b> Тестовый LocalApi с Security:Secrets:Provider=Postgres, тестовый ключ провайдера, право менять Settings и включённый pg_stat_statements; ключ не помещать в отчёт.</p><table><thead><tr><th>Шаг</th><th>Действие</th><th>Ожидаемый результат</th></tr></thead><tbody>
+<tr><td>1</td><td>Несколько раз выполните запрос, которому нужен отсутствующий optional response-apikey; сравните счётчик calls запроса ниже до и после серии в пределах 30 секунд.</td><td>Отсутствующий ключ читается при первом lookup, затем повторные обращения в пределах 30 секунд не вызывают новый SQL lookup.</td></tr>
+<tr><td>2</td><td>Сохраните тестовый ключ в Settings и сразу повторите запрос. Проверьте метку updated_utc, не извлекая ciphertext.</td><td>Новый ключ применяется сразу в том же процессе; другой локальный процесс видит изменение примерно за секунду.</td></tr>
+</tbody></table>
+<p><b>Запрос для проверки данных:</b> замените значения в угловых скобках и дату на тестовые.</p><pre><code class="language-sql">SELECT calls, query
+FROM pg_stat_statements
+WHERE query ILIKE &#x27;%secret%&#x27; AND query ILIKE &#x27;%ops%&#x27;
+ORDER BY calls DESC LIMIT 20;
+
+SELECT secret_ref, updated_utc FROM ops.secret
+WHERE secret_ref LIKE &#x27;%response-apikey%&#x27; ORDER BY updated_utc DESC LIMIT 10;</code></pre>
+</section>
+<section class="case" id="S30-24"><h3>S30-24 · Установленные журналы продолжают запись после ротации</h3><p class="meta"><b>Источник:</b> 4fd8c978. <b>Предусловия:</b> Тестовая установленная версия; доступ к %ProgramData%\Matanga\logs; безопасный способ создать большой объём журналов.</p><table><thead><tr><th>Шаг</th><th>Действие</th><th>Ожидаемый результат</th></tr></thead><tbody>
+<tr><td>1</td><td>Выполните несколько обычных API-вызовов и проверьте launchai-api-&lt;date&gt;.log.</td><td>Нет информационных строк «Request starting» и полных исходящих URL, но прикладные сообщения и auth failures остаются.</td></tr>
+<tr><td>2</td><td>Доведите тестовый лог до размера более 100 MB и повторите запрос.</td><td>Создаётся следующий файл с суффиксом _001; новые записи продолжают появляться, хранится не более 30 файлов сервиса.</td></tr>
+</tbody></table>
+</section>
+<h2>Как фиксировать результат</h2><p>В протоколе укажите сборку, конфигурацию, тестовую учётную запись/роль, ID диалога или коннектора, время UTC и фактический результат каждого шага. Если нет указанной фикстуры, прав, Neo4j/PostgreSQL либо установленного клиента, статус кейса — Blocked с названием недостающего условия. UI-ответы и SQL-снимки не заменяют доказательство внутренних оптимизаций.</p></body></html>

@@ -1,0 +1,4 @@
+Нужно на основании файла documentation\2026.08.25\person_cases.txt
+сделать джейсон с тест кейсами для использования в тестах tests\api\universal-answer-quality.spec.ts
+делать надо подобно testCases\fukuoka-ai-search-cases.json
+Готовый файл должен быть в папке testCases

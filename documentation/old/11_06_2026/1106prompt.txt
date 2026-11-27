@@ -1,0 +1,10 @@
+Привет
+надо сделать .md версии файлов с кейсами :
+testCases/eureka-ai-search-cases.json
+testCases/astoria-riverfront-wc-cases2.json
+Формат должен быть такой:
+caseId
+question
+expectedResult
+Также сделай просто списки вопросов где они будут просто перечислятся
+Готовые файлы поставь в папку documentation/11_06_2026

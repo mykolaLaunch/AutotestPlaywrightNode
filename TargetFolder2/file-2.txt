@@ -1,0 +1,1 @@
+Local files rename scenario - second file after rename.

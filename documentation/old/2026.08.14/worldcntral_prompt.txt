@@ -1,0 +1,12 @@
+login - tony@launchnyc.io
+Password - Andriiaccess
+url - https://worldcentraldev.com/inventory-management
+
+First name - Mykola
+Last Name Mykola H
+Status CONFIRMED
+Event Code: ONB-260815-01
+EVENT DATE 15 August 2026
+START TIME 09:00
+END TIME 22:45
+Event name Kodiak onboard 1

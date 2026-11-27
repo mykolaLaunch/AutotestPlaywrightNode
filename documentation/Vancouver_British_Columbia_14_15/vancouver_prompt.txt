@@ -1,0 +1,6 @@
+Привет.
+Нужно сделать файл с тест-кейсами подобный testCases/eureka-ai-search-cases.json
+на основе вопросов и ответов из файла - documentation/Vancouver_British_Columbia_14_15/source.md
+только пока что без проверки дополнительных данных
+Тест кейсы должны быть пригодны для использования в тесте tests/api/universal-answer-quality.spec.ts
+Если есть вопросы то задавай сначала

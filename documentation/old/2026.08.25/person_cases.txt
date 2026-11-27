@@ -1,0 +1,165 @@
+P-01
+Q: Which apartment is resident Neil Naughton registered in?
+A: Neil Naughton is registered in apartment 82
+P-02
+Q: Since what date has Neil Naughton been a resident?
+A: Neil Naughton has been a resident since 2019-11-0
+P-03
+Q: What is Neil Naughton's Fidelio ID?
+A: Neil Naughton's Fidelio ID is 14405
+P-04
+Q: What is Neil Naughton's date of birth?
+A: Neil Naughton was born on 1969-12-1
+P-05
+Q: What country is Neil Naughton from?
+A: Neil Naughton is from Ireland (IE
+P-06
+Q: What is Deirdre Naughton's resident type?
+A: Deirdre Naughton is a Designated Residen
+P-07
+Q: What is Deirdre Naughton's date of birth?
+A: Deirdre Naughton was born on 1969-02-2
+P-08
+Q: Since what date has Deirdre Naughton been a resident?
+A: Deirdre Naughton has been a resident since 2021-03-3
+P-09
+Q: What is Fergal Naughton's Fidelio ID?
+A: Fergal Naughton's Fidelio ID is 15750
+P-10
+Q: What is Fergal Naughton's birth location?
+A: Fergal Naughton was born in Down, I
+P-11
+Q: What apartment is Fiona Naughton currently in?
+A: Fiona Naughton's Current Apartment Number is 827 (note: her Apartment Numbers field lists 1001 — discrepancy for QA to validate
+P-12
+Q: Since what date has Fiona Naughton been a resident?
+A: Fiona Naughton has been a resident since 2021-10-0
+P-13
+Q: What is Carmel Naughton's country of residence?
+A: Carmel Naughton's country is Andorra (AD
+P-14
+Q: What is Alain Bouchard's Fidelio ID?
+A: Alain Bouchard's Fidelio ID is 32
+P-15
+Q: Since what date has Frank Newman been a resident?
+A: Frank Newman has been a resident since 2017-07-3
+R-01
+Q: Who is Neil Naughton's wife?
+A: Neil Naughton's wife is Deirdre Mary Naughto
+R-02
+Q: Who is Neil Naughton's parent according to his profile?
+A: Neil Naughton's parent is Martin Lawrence Naughto
+R-03
+Q: Who is Neil Naughton's son?
+A: Neil Naughton's son is Martin Ferdia Naughto
+R-04
+Q: Who is Deirdre Naughton's husband?
+A: Deirdre Naughton's husband is Neil Naughto
+R-05
+Q: Who was Martin Lawrence Naughton's wife?
+A: Martin Lawrence Naughton's wife was Carmel Patricia Naughto
+R-06
+Q: Who are Martin Lawrence Naughton's children?
+A: Martin Lawrence Naughton's children are Fergal Naughton (son), Fiona Mary Naughton (daughter), and Neil Naughton (son
+R-07
+Q: Who is Fiona Naughton's husband?
+A: Fiona Naughton's husband is Donogh Joseph Lysagh
+R-08
+Q: Who is Fergal Naughton's parent according to his profile?
+A: Fergal Naughton's parent is Martin Lawrence Naughto
+R-09
+Q: Who are Martin Ferdia Naughton's parents?
+A: Martin Ferdia Naughton's parents are Deirdre Mary Naughton and Neil Naughto
+R-10
+Q: Is Leah Butler related to the Naughton family, and how?
+A: Leah Butler is registered as a Friend of the Naughton family, with Fiona Mary Naughton and Neil Naughton listed as her Resident Host
+C-01
+Q: What is Neil Naughton's primary email address?
+A: Neil Naughton's primary email is neil.naughton@glendimplex.co
+C-02
+Q: What is Neil Naughton's primary phone number?
+A: Neil Naughton's primary phone number is +353 87 806 084
+C-03
+Q: What is Deirdre Naughton's primary email address?
+A: Deirdre Naughton's primary email is deidre@deidrenaughton.co
+C-04
+Q: What is Fergal Naughton's residential address?
+A: Fergal Naughton's address is 71 Merrion Square, Dublin D02 K223, Irelan
+C-05
+Q: What is Fiona Naughton's IMS contact email?
+A: Fiona Naughton's IMS contact email is fiona@fionanaughton.co
+C-06
+Q: What is Leah Butler's primary email address?
+A: Leah Butler's primary email is leahbutler0708@gmail.co
+PR-01
+Q: What are Neil Naughton's coffee/tea preferences?
+A: Neil Naughton prefers a Latte at Fredy's Caf
+PR-02
+Q: How does Neil Naughton prefer his meat cooked?
+A: Neil Naughton prefers his meat cooked medium wel
+PR-03
+Q: What type of restaurants does Carmel Naughton prefer for dining out?
+A: Carmel Naughton prefers fine dining Michelin-starred restaurant
+PR-04
+Q: What is Carmel Naughton's preferred restaurant type?
+A: Carmel Naughton's preferred restaurant type is Seafoo
+PR-05
+Q: What tea does Alain Bouchard prefer when dining in East?
+A: Alain Bouchard prefers Decaffeinated Green Tea when dining in Eas
+PR-06
+Q: What coffee does Alain Bouchard prefer?
+A: Alain Bouchard prefers a Nespresso / double espress
+PR-07
+Q: How does Alain Bouchard like his water served?
+A: Alain Bouchard likes The World water plain, with no lemon or lim
+PR-08
+Q: What tea does Frank Newman prefer?
+A: Frank Newman prefers English Breakfast Tea with no milk (he does not drink coffee
+PR-09
+Q: What wine does Frank Newman like with lunch and dinner?
+A: Frank Newman likes Chardonnay with lunch and dinne
+PR-10
+Q: What standing bread order does Frank Newman have?
+A: Frank Newman has a standing order of freshly baked Sourdough Bread once a week delivered to his apartment whenever he is on boar
+G-01
+Q: What is Leah Butler's resident type?
+A: Leah Butler is a Registered Gues
+G-02
+Q: Which apartment is Leah Butler registered to?
+A: Leah Butler is registered to apartment 72
+G-03
+Q: Who are Leah Butler's Resident Hosts?
+A: Leah Butler's Resident Hosts are Fiona Mary Naughton and Neil Naughto
+G-04
+Q: What is Rachael Naughton's resident type?
+A: Rachael Naughton is a Registered Gues
+G-05
+Q: In which apartment is Rachael Naughton registered as a guest?
+A: Rachael Naughton is registered in apartment 82
+G-06
+Q: What is Martin Ferdia Naughton's resident type?
+A: Martin Ferdia Naughton is a Registered Gues
+S-01
+Q: Is Martin Lawrence Naughton deceased?
+A: Yes, Martin Lawrence Naughton is decease
+S-02
+Q: Is Martin Lawrence Naughton hidden from the community?
+A: Yes, Martin Lawrence Naughton is hidden from the communit
+S-03
+Q: What is the date of birth of the minor guest Martin Ferdia Naughton?
+A: Martin Ferdia Naughton was born on 2008-02-2
+S-04
+Q: What is Fiona Naughton's next expected date on board?
+A: Fiona Naughton's next expected date is 2026-09-1
+S-05
+Q: There are two residents named Martin Naughton — how can they be distinguished?
+A: One is Martin Lawrence Naughton (Fidelio 130328, Resident Owner, deceased, Apartment 1001); the other is Martin Ferdia Naughton (Fidelio 211603, Registered Guest, born 2008-02-25, Apartment 827), the son of Neil and Deirdre Naughto
+S-06
+Q: Which Naughton profiles do not permit sharing of profile contact info?
+A: Martin Lawrence Naughton, Martin Ferdia Naughton, and Rachael Naughton do not allow sharing of profile contact inf
+S-07
+Q: Which apartment did Martin Lawrence Naughton hold as Resident Owner?
+A: Martin Lawrence Naughton held apartment 100
+S-08
+Q: Since what date has Martin Lawrence Naughton been recorded as a resident?
+A: Martin Lawrence Naughton has been a resident since 2004-05-06.

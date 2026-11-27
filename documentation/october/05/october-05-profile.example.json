@@ -1,0 +1,647 @@
+{
+  "environmentName": "REPLACE_ISOLATED_TEST_DEPLOYMENT",
+  "testEnvironmentConfirmed": false,
+  "fixtureSnapshotConfirmed": false,
+  "diagnosticDirectory": "secrets/october-05-diagnostics",
+  "users": {
+    "A": {
+      "role": "admin",
+      "userEntityId": "REPLACE_AUTH_ME_ID_A",
+      "grantsConfirmed": false,
+      "allowedInstanceIds": [
+        "REPLACE_EFFECTIVE_INSTANCE_ID"
+      ],
+      "allowedScopeIds": [
+        "REPLACE_EFFECTIVE_SCOPE_ID"
+      ],
+      "authorEntityIds": []
+    },
+    "B": {
+      "role": "user",
+      "userEntityId": "REPLACE_AUTH_ME_ID_B",
+      "grantsConfirmed": false,
+      "allowedInstanceIds": [
+        "REPLACE_EFFECTIVE_INSTANCE_ID"
+      ],
+      "allowedScopeIds": [
+        "REPLACE_EFFECTIVE_SCOPE_ID"
+      ],
+      "authorEntityIds": []
+    },
+    "Deactivated": {
+      "role": "user",
+      "userEntityId": "REPLACE_AUTH_ME_ID_Deactivated",
+      "grantsConfirmed": false,
+      "allowedInstanceIds": [
+        "REPLACE_EFFECTIVE_INSTANCE_ID"
+      ],
+      "allowedScopeIds": [
+        "REPLACE_EFFECTIVE_SCOPE_ID"
+      ],
+      "authorEntityIds": [],
+      "tokenEnv": "OCT05_DEACTIVATION_TOKEN"
+    }
+  },
+  "arms": {
+    "default": {
+      "baseURL": "http://localhost:5198",
+      "configurationConfirmed": false,
+      "recordCountsEnabled": true,
+      "structuredCollections": [
+        "apartments",
+        "events",
+        "port-visits",
+        "logbooks"
+      ],
+      "serverBuild": {
+        "commit": "e12b6f2d9faa9ba7cff78d018b5990f64b274be0",
+        "evidence": "REPLACE_ACTUAL_RUNNING_BUILD_EVIDENCE"
+      }
+    },
+    "counts-on": {
+      "baseURL": "http://localhost:5198",
+      "configurationConfirmed": false,
+      "recordCountsEnabled": true,
+      "structuredCollections": [
+        "apartments",
+        "events",
+        "port-visits",
+        "logbooks"
+      ],
+      "serverBuild": {
+        "commit": "e12b6f2d9faa9ba7cff78d018b5990f64b274be0",
+        "evidence": "REPLACE_ACTUAL_RUNNING_BUILD_EVIDENCE"
+      }
+    },
+    "counts-off": {
+      "baseURL": "http://localhost:5198",
+      "configurationConfirmed": false,
+      "recordCountsEnabled": false,
+      "structuredCollections": [],
+      "serverBuild": {
+        "commit": "e12b6f2d9faa9ba7cff78d018b5990f64b274be0",
+        "evidence": "REPLACE_ACTUAL_RUNNING_BUILD_EVIDENCE"
+      }
+    },
+    "undeclared-events": {
+      "baseURL": "http://localhost:5198",
+      "configurationConfirmed": false,
+      "recordCountsEnabled": true,
+      "structuredCollections": [
+        "apartments",
+        "port-visits",
+        "logbooks"
+      ],
+      "serverBuild": {
+        "commit": "e12b6f2d9faa9ba7cff78d018b5990f64b274be0",
+        "evidence": "REPLACE_ACTUAL_RUNNING_BUILD_EVIDENCE"
+      }
+    },
+    "unified": {
+      "baseURL": "http://localhost:5198",
+      "configurationConfirmed": false,
+      "recordCountsEnabled": true,
+      "structuredCollections": [
+        "apartments",
+        "events",
+        "port-visits",
+        "logbooks"
+      ],
+      "serverBuild": {
+        "commit": "e12b6f2d9faa9ba7cff78d018b5990f64b274be0",
+        "evidence": "REPLACE_ACTUAL_RUNNING_BUILD_EVIDENCE"
+      },
+      "unifiedAgentEnabled": true,
+      "unifiedFollowUpEnabled": true,
+      "searchProvider": "openai",
+      "toolApi": "responses"
+    },
+    "files": {
+      "baseURL": "http://localhost:5198",
+      "configurationConfirmed": false,
+      "recordCountsEnabled": true,
+      "structuredCollections": [
+        "apartments",
+        "events",
+        "port-visits",
+        "logbooks"
+      ],
+      "serverBuild": {
+        "commit": "e12b6f2d9faa9ba7cff78d018b5990f64b274be0",
+        "evidence": "REPLACE_ACTUAL_RUNNING_BUILD_EVIDENCE"
+      }
+    },
+    "no-local-files": {
+      "baseURL": "http://localhost:5198",
+      "configurationConfirmed": false,
+      "recordCountsEnabled": true,
+      "structuredCollections": [
+        "apartments",
+        "events",
+        "port-visits",
+        "logbooks"
+      ],
+      "serverBuild": {
+        "commit": "e12b6f2d9faa9ba7cff78d018b5990f64b274be0",
+        "evidence": "REPLACE_ACTUAL_RUNNING_BUILD_EVIDENCE"
+      }
+    },
+    "hops": {
+      "baseURL": "http://localhost:5198",
+      "configurationConfirmed": false,
+      "recordCountsEnabled": true,
+      "structuredCollections": [
+        "apartments",
+        "events",
+        "port-visits",
+        "logbooks"
+      ],
+      "serverBuild": {
+        "commit": "e12b6f2d9faa9ba7cff78d018b5990f64b274be0",
+        "evidence": "REPLACE_ACTUAL_RUNNING_BUILD_EVIDENCE"
+      },
+      "isolated": true,
+      "hops": 3,
+      "rerankerTelemetry": true,
+      "logFile": "secrets/october-05-hops.log"
+    },
+    "swagger-off": {
+      "baseURL": "http://localhost:5198",
+      "configurationConfirmed": false,
+      "recordCountsEnabled": true,
+      "structuredCollections": [
+        "apartments",
+        "events",
+        "port-visits",
+        "logbooks"
+      ],
+      "serverBuild": {
+        "commit": "e12b6f2d9faa9ba7cff78d018b5990f64b274be0",
+        "evidence": "REPLACE_ACTUAL_RUNNING_BUILD_EVIDENCE"
+      },
+      "environmentName": "Production",
+      "swaggerEnabled": false,
+      "logFile": "secrets/october-05-swagger.log"
+    },
+    "swagger-on": {
+      "baseURL": "http://localhost:5198",
+      "configurationConfirmed": false,
+      "recordCountsEnabled": true,
+      "structuredCollections": [
+        "apartments",
+        "events",
+        "port-visits",
+        "logbooks"
+      ],
+      "serverBuild": {
+        "commit": "e12b6f2d9faa9ba7cff78d018b5990f64b274be0",
+        "evidence": "REPLACE_ACTUAL_RUNNING_BUILD_EVIDENCE"
+      },
+      "environmentName": "Production",
+      "swaggerEnabled": true,
+      "logFile": "secrets/october-05-swagger.log"
+    },
+    "american": {
+      "baseURL": "http://localhost:5198",
+      "configurationConfirmed": false,
+      "recordCountsEnabled": true,
+      "structuredCollections": [
+        "apartments",
+        "events",
+        "port-visits",
+        "logbooks"
+      ],
+      "serverBuild": {
+        "commit": "e12b6f2d9faa9ba7cff78d018b5990f64b274be0",
+        "evidence": "REPLACE_ACTUAL_RUNNING_BUILD_EVIDENCE"
+      },
+      "responseLanguage": "American English"
+    },
+    "british": {
+      "baseURL": "http://localhost:5198",
+      "configurationConfirmed": false,
+      "recordCountsEnabled": true,
+      "structuredCollections": [
+        "apartments",
+        "events",
+        "port-visits",
+        "logbooks"
+      ],
+      "serverBuild": {
+        "commit": "e12b6f2d9faa9ba7cff78d018b5990f64b274be0",
+        "evidence": "REPLACE_ACTUAL_RUNNING_BUILD_EVIDENCE"
+      },
+      "responseLanguage": "British English"
+    },
+    "language-blank": {
+      "baseURL": "http://localhost:5198",
+      "configurationConfirmed": false,
+      "recordCountsEnabled": true,
+      "structuredCollections": [
+        "apartments",
+        "events",
+        "port-visits",
+        "logbooks"
+      ],
+      "serverBuild": {
+        "commit": "e12b6f2d9faa9ba7cff78d018b5990f64b274be0",
+        "evidence": "REPLACE_ACTUAL_RUNNING_BUILD_EVIDENCE"
+      },
+      "responseLanguage": ""
+    },
+    "actions": {
+      "baseURL": "http://localhost:5198",
+      "configurationConfirmed": false,
+      "recordCountsEnabled": true,
+      "structuredCollections": [
+        "apartments",
+        "events",
+        "port-visits",
+        "logbooks"
+      ],
+      "serverBuild": {
+        "commit": "e12b6f2d9faa9ba7cff78d018b5990f64b274be0",
+        "evidence": "REPLACE_ACTUAL_RUNNING_BUILD_EVIDENCE"
+      },
+      "unifiedAgentEnabled": true,
+      "unifiedFollowUpEnabled": true,
+      "searchProvider": "openai",
+      "toolApi": "responses"
+    },
+    "categorizer-default": {
+      "baseURL": "http://localhost:5198",
+      "configurationConfirmed": false,
+      "recordCountsEnabled": true,
+      "structuredCollections": [
+        "apartments",
+        "events",
+        "port-visits",
+        "logbooks"
+      ],
+      "serverBuild": {
+        "commit": "e12b6f2d9faa9ba7cff78d018b5990f64b274be0",
+        "evidence": "REPLACE_ACTUAL_RUNNING_BUILD_EVIDENCE"
+      },
+      "categorizer": {
+        "provider": "openai",
+        "model": "gpt-5.6-luna",
+        "thinkingLevel": "off",
+        "override": false
+      }
+    },
+    "faults": {
+      "baseURL": "http://localhost:5198",
+      "configurationConfirmed": false,
+      "recordCountsEnabled": true,
+      "structuredCollections": [
+        "apartments",
+        "events",
+        "port-visits",
+        "logbooks"
+      ],
+      "serverBuild": {
+        "commit": "e12b6f2d9faa9ba7cff78d018b5990f64b274be0",
+        "evidence": "REPLACE_ACTUAL_RUNNING_BUILD_EVIDENCE"
+      },
+      "isolated": true
+    },
+    "zero-retry": {
+      "baseURL": "http://localhost:5198",
+      "configurationConfirmed": false,
+      "recordCountsEnabled": true,
+      "structuredCollections": [
+        "apartments",
+        "events",
+        "port-visits",
+        "logbooks"
+      ],
+      "serverBuild": {
+        "commit": "e12b6f2d9faa9ba7cff78d018b5990f64b274be0",
+        "evidence": "REPLACE_ACTUAL_RUNNING_BUILD_EVIDENCE"
+      },
+      "isolated": true
+    },
+    "long-outage": {
+      "baseURL": "http://localhost:5198",
+      "configurationConfirmed": false,
+      "recordCountsEnabled": true,
+      "structuredCollections": [
+        "apartments",
+        "events",
+        "port-visits",
+        "logbooks"
+      ],
+      "serverBuild": {
+        "commit": "e12b6f2d9faa9ba7cff78d018b5990f64b274be0",
+        "evidence": "REPLACE_ACTUAL_RUNNING_BUILD_EVIDENCE"
+      },
+      "isolated": true
+    },
+    "rls": {
+      "baseURL": "http://localhost:5198",
+      "configurationConfirmed": false,
+      "recordCountsEnabled": true,
+      "structuredCollections": [
+        "apartments",
+        "events",
+        "port-visits",
+        "logbooks"
+      ],
+      "serverBuild": {
+        "commit": "e12b6f2d9faa9ba7cff78d018b5990f64b274be0",
+        "evidence": "REPLACE_ACTUAL_RUNNING_BUILD_EVIDENCE"
+      },
+      "isolated": true,
+      "smallPoolConfirmed": false,
+      "poolerMode": "direct"
+    },
+    "openai-model": {
+      "baseURL": "http://localhost:5198",
+      "configurationConfirmed": false,
+      "recordCountsEnabled": true,
+      "structuredCollections": [
+        "apartments",
+        "events",
+        "port-visits",
+        "logbooks"
+      ],
+      "serverBuild": {
+        "commit": "e12b6f2d9faa9ba7cff78d018b5990f64b274be0",
+        "evidence": "REPLACE_ACTUAL_RUNNING_BUILD_EVIDENCE"
+      }
+    },
+    "anthropic-model": {
+      "baseURL": "http://localhost:5198",
+      "configurationConfirmed": false,
+      "recordCountsEnabled": true,
+      "structuredCollections": [
+        "apartments",
+        "events",
+        "port-visits",
+        "logbooks"
+      ],
+      "serverBuild": {
+        "commit": "e12b6f2d9faa9ba7cff78d018b5990f64b274be0",
+        "evidence": "REPLACE_ACTUAL_RUNNING_BUILD_EVIDENCE"
+      }
+    },
+    "google-model": {
+      "baseURL": "http://localhost:5198",
+      "configurationConfirmed": false,
+      "recordCountsEnabled": true,
+      "structuredCollections": [
+        "apartments",
+        "events",
+        "port-visits",
+        "logbooks"
+      ],
+      "serverBuild": {
+        "commit": "e12b6f2d9faa9ba7cff78d018b5990f64b274be0",
+        "evidence": "REPLACE_ACTUAL_RUNNING_BUILD_EVIDENCE"
+      }
+    }
+  },
+  "models": {
+    "openai": {
+      "arm": "openai-model",
+      "model": "REPLACE_WORKING_ANSWER_MODEL",
+      "provider": "openai"
+    },
+    "anthropic": {
+      "arm": "anthropic-model",
+      "model": "REPLACE_WORKING_ANSWER_MODEL",
+      "provider": "anthropic"
+    },
+    "google": {
+      "arm": "google-model",
+      "model": "REPLACE_WORKING_ANSWER_MODEL",
+      "provider": "google"
+    }
+  },
+  "cases": {
+    "O05-05": {
+      "confirmed": false,
+      "evidence": "REPLACE_FIXTURE_EVIDENCE; see qa/test-cases/october-05-merged-changes.json O05-05"
+    },
+    "O05-06": {
+      "confirmed": false,
+      "evidence": "REPLACE_FIXTURE_EVIDENCE; see qa/test-cases/october-05-merged-changes.json O05-06"
+    },
+    "O05-07": {
+      "confirmed": false,
+      "evidence": "REPLACE_FIXTURE_EVIDENCE; see qa/test-cases/october-05-merged-changes.json O05-07"
+    },
+    "O05-08": {
+      "confirmed": false,
+      "evidence": "REPLACE_FIXTURE_EVIDENCE; see qa/test-cases/october-05-merged-changes.json O05-08"
+    },
+    "O05-09": {
+      "confirmed": false,
+      "evidence": "REPLACE_FIXTURE_EVIDENCE; see qa/test-cases/october-05-merged-changes.json O05-09"
+    },
+    "O05-19": {
+      "confirmed": false,
+      "evidence": "REPLACE_FIXTURE_EVIDENCE; see qa/test-cases/october-05-merged-changes.json O05-19"
+    },
+    "O05-20": {
+      "confirmed": false,
+      "evidence": "REPLACE_FIXTURE_EVIDENCE; see qa/test-cases/october-05-merged-changes.json O05-20"
+    },
+    "O05-22": {
+      "confirmed": false,
+      "evidence": "REPLACE_FIXTURE_EVIDENCE; see qa/test-cases/october-05-merged-changes.json O05-22",
+      "adapterModule": "secrets/october-05-fixtures.cjs"
+    },
+    "O05-25": {
+      "confirmed": false,
+      "evidence": "REPLACE_FIXTURE_EVIDENCE; see qa/test-cases/october-05-merged-changes.json O05-25"
+    },
+    "O05-26": {
+      "confirmed": false,
+      "evidence": "REPLACE_FIXTURE_EVIDENCE; see qa/test-cases/october-05-merged-changes.json O05-26"
+    },
+    "O05-27": {
+      "confirmed": false,
+      "evidence": "REPLACE_FIXTURE_EVIDENCE; see qa/test-cases/october-05-merged-changes.json O05-27"
+    },
+    "O05-28": {
+      "confirmed": false,
+      "evidence": "REPLACE_FIXTURE_EVIDENCE; see qa/test-cases/october-05-merged-changes.json O05-28"
+    },
+    "O05-29": {
+      "confirmed": false,
+      "evidence": "REPLACE_FIXTURE_EVIDENCE; see qa/test-cases/october-05-merged-changes.json O05-29"
+    },
+    "O05-30": {
+      "confirmed": false,
+      "evidence": "REPLACE_FIXTURE_EVIDENCE; see qa/test-cases/october-05-merged-changes.json O05-30"
+    },
+    "O05-31": {
+      "confirmed": false,
+      "evidence": "REPLACE_FIXTURE_EVIDENCE; see qa/test-cases/october-05-merged-changes.json O05-31"
+    },
+    "O05-32": {
+      "confirmed": false,
+      "evidence": "REPLACE_FIXTURE_EVIDENCE; see qa/test-cases/october-05-merged-changes.json O05-32"
+    },
+    "O05-33": {
+      "confirmed": false,
+      "evidence": "REPLACE_FIXTURE_EVIDENCE; see qa/test-cases/october-05-merged-changes.json O05-33"
+    },
+    "O05-34": {
+      "confirmed": false,
+      "evidence": "REPLACE_FIXTURE_EVIDENCE; see qa/test-cases/october-05-merged-changes.json O05-34"
+    },
+    "O05-35": {
+      "confirmed": false,
+      "evidence": "REPLACE_FIXTURE_EVIDENCE; see qa/test-cases/october-05-merged-changes.json O05-35"
+    },
+    "O05-36": {
+      "confirmed": false,
+      "evidence": "REPLACE_FIXTURE_EVIDENCE; see qa/test-cases/october-05-merged-changes.json O05-36"
+    },
+    "O05-37": {
+      "confirmed": false,
+      "evidence": "REPLACE_FIXTURE_EVIDENCE; see qa/test-cases/october-05-merged-changes.json O05-37"
+    },
+    "O05-38": {
+      "confirmed": false,
+      "evidence": "REPLACE_FIXTURE_EVIDENCE; see qa/test-cases/october-05-merged-changes.json O05-38"
+    },
+    "O05-39": {
+      "confirmed": false,
+      "evidence": "REPLACE_FIXTURE_EVIDENCE; see qa/test-cases/october-05-merged-changes.json O05-39"
+    },
+    "O05-40": {
+      "confirmed": false,
+      "evidence": "REPLACE_FIXTURE_EVIDENCE; see qa/test-cases/october-05-merged-changes.json O05-40"
+    },
+    "O05-41": {
+      "confirmed": false,
+      "evidence": "REPLACE_FIXTURE_EVIDENCE; see qa/test-cases/october-05-merged-changes.json O05-41"
+    },
+    "O05-42": {
+      "confirmed": false,
+      "evidence": "REPLACE_FIXTURE_EVIDENCE; see qa/test-cases/october-05-merged-changes.json O05-42"
+    },
+    "O05-43": {
+      "confirmed": false,
+      "evidence": "REPLACE_FIXTURE_EVIDENCE; see qa/test-cases/october-05-merged-changes.json O05-43"
+    },
+    "O05-53": {
+      "confirmed": false,
+      "evidence": "REPLACE_FIXTURE_EVIDENCE; see qa/test-cases/october-05-merged-changes.json O05-53"
+    },
+    "O05-54": {
+      "confirmed": false,
+      "evidence": "REPLACE_FIXTURE_EVIDENCE; see qa/test-cases/october-05-merged-changes.json O05-54"
+    },
+    "O05-55": {
+      "confirmed": false,
+      "evidence": "REPLACE_FIXTURE_EVIDENCE; see qa/test-cases/october-05-merged-changes.json O05-55"
+    },
+    "O05-56": {
+      "confirmed": false,
+      "evidence": "REPLACE_FIXTURE_EVIDENCE; see qa/test-cases/october-05-merged-changes.json O05-56"
+    },
+    "O05-57": {
+      "confirmed": false,
+      "evidence": "REPLACE_FIXTURE_EVIDENCE; see qa/test-cases/october-05-merged-changes.json O05-57"
+    },
+    "O05-59": {
+      "confirmed": false,
+      "evidence": "REPLACE_FIXTURE_EVIDENCE; see qa/test-cases/october-05-merged-changes.json O05-59",
+      "adapterModule": "secrets/october-05-fixtures.cjs"
+    },
+    "O05-61": {
+      "confirmed": false,
+      "evidence": "REPLACE_FIXTURE_EVIDENCE; see qa/test-cases/october-05-merged-changes.json O05-61",
+      "adapterModule": "secrets/october-05-fixtures.cjs"
+    },
+    "O05-62": {
+      "confirmed": false,
+      "evidence": "REPLACE_FIXTURE_EVIDENCE; see qa/test-cases/october-05-merged-changes.json O05-62",
+      "adapterModule": "secrets/october-05-fixtures.cjs"
+    },
+    "O05-66": {
+      "confirmed": false,
+      "evidence": "REPLACE_FIXTURE_EVIDENCE; see qa/test-cases/october-05-merged-changes.json O05-66",
+      "adapterModule": "secrets/october-05-fixtures.cjs"
+    },
+    "O05-67": {
+      "confirmed": false,
+      "evidence": "REPLACE_FIXTURE_EVIDENCE; see qa/test-cases/october-05-merged-changes.json O05-67",
+      "adapterModule": "secrets/october-05-fixtures.cjs"
+    },
+    "O05-71": {
+      "confirmed": false,
+      "evidence": "REPLACE_FIXTURE_EVIDENCE; see qa/test-cases/october-05-merged-changes.json O05-71",
+      "adapterModule": "secrets/october-05-fixtures.cjs"
+    },
+    "O05-74": {
+      "confirmed": false,
+      "evidence": "REPLACE_FIXTURE_EVIDENCE; see qa/test-cases/october-05-merged-changes.json O05-74",
+      "adapterModule": "secrets/october-05-fixtures.cjs"
+    },
+    "O05-75": {
+      "confirmed": false,
+      "evidence": "REPLACE_FIXTURE_EVIDENCE; see qa/test-cases/october-05-merged-changes.json O05-75",
+      "adapterModule": "secrets/october-05-fixtures.cjs"
+    },
+    "O05-79": {
+      "confirmed": false,
+      "evidence": "REPLACE_FIXTURE_EVIDENCE; see qa/test-cases/october-05-merged-changes.json O05-79",
+      "adapterModule": "secrets/october-05-fixtures.cjs"
+    },
+    "O05-80": {
+      "confirmed": false,
+      "evidence": "REPLACE_FIXTURE_EVIDENCE; see qa/test-cases/october-05-merged-changes.json O05-80",
+      "adapterModule": "secrets/october-05-fixtures.cjs"
+    },
+    "O05-81": {
+      "confirmed": false,
+      "evidence": "REPLACE_FIXTURE_EVIDENCE; see qa/test-cases/october-05-merged-changes.json O05-81",
+      "adapterModule": "secrets/october-05-fixtures.cjs"
+    },
+    "O05-82": {
+      "confirmed": false,
+      "evidence": "REPLACE_FIXTURE_EVIDENCE; see qa/test-cases/october-05-merged-changes.json O05-82",
+      "adapterModule": "secrets/october-05-fixtures.cjs"
+    },
+    "O05-84": {
+      "confirmed": false,
+      "evidence": "REPLACE_FIXTURE_EVIDENCE; see qa/test-cases/october-05-merged-changes.json O05-84"
+    },
+    "O05-85": {
+      "confirmed": false,
+      "evidence": "REPLACE_FIXTURE_EVIDENCE; see qa/test-cases/october-05-merged-changes.json O05-85"
+    },
+    "O05-86": {
+      "confirmed": false,
+      "evidence": "REPLACE_FIXTURE_EVIDENCE; see qa/test-cases/october-05-merged-changes.json O05-86"
+    },
+    "O05-87": {
+      "confirmed": false,
+      "evidence": "REPLACE_FIXTURE_EVIDENCE; see qa/test-cases/october-05-merged-changes.json O05-87",
+      "adapterModule": "secrets/october-05-fixtures.cjs"
+    },
+    "O05-88": {
+      "confirmed": false,
+      "evidence": "REPLACE_FIXTURE_EVIDENCE; see qa/test-cases/october-05-merged-changes.json O05-88"
+    },
+    "O05-96": {
+      "confirmed": false,
+      "evidence": "REPLACE_FIXTURE_EVIDENCE; see qa/test-cases/october-05-merged-changes.json O05-96"
+    },
+    "O05-98": {
+      "confirmed": false,
+      "evidence": "REPLACE_FIXTURE_EVIDENCE; see qa/test-cases/october-05-merged-changes.json O05-98",
+      "adapterModule": "secrets/october-05-fixtures.cjs"
+    },
+    "O05-100": {
+      "confirmed": false,
+      "evidence": "REPLACE_FIXTURE_EVIDENCE; see qa/test-cases/october-05-merged-changes.json O05-100"
+    }
+  },
+  "companionReports": {}
+}

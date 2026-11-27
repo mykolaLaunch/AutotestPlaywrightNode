@@ -1,0 +1,489 @@
+PLAN FOR E:\Launch\playwright_node
+
+1. Current state of the project
+
+The project E:\Launch\playwright_node is currently an API/integration test project that uses Playwright mostly as a runner, not as a real browser UI automation project.
+
+What is actually present now:
+- Playwright is configured with baseURL pointing to LocalApi in playwright.config.ts.
+- There are working API repositories for /chat and /admin/instances:
+  - src/api/repositories/ChatRepository.ts
+  - src/api/repositories/AdminInstancesRepository.ts
+- There are integration helpers for Postgres and Neo4j:
+  - src/db/DBTool.ts
+  - src/neo4j/Neo4jTool.ts
+- Main active tests cover:
+  - chat quality scenarios
+  - ingestion canary scenarios for Gmail / Google Drive / Google Calendar / Slack / local files
+- There is also a hybrid manual-assisted QA runner in qa/codex.
+
+Important practical conclusion:
+- This repository is already useful for API + integration verification.
+- It is not yet a complete regression project.
+- It is almost not used for real browser/UI automation.
+
+
+2. What is covered now
+
+Main active API tests:
+- tests/api/chat-general-knowledge.spec.ts
+- tests/api/chat-entity-profile.spec.ts
+- tests/api/chat-mixed-retrieval.spec.ts
+- tests/api/gmail_tests.spec.ts
+- tests/api/google_drive_tests.spec.ts
+- tests/api/google_calendar_tests.spec.ts
+- tests/api/slack_tests.spec.ts
+- tests/api/local_files_tests.spec.ts
+
+Auxiliary/manual-assisted area:
+- qa/codex/runner/run-case.ts
+
+Current strengths:
+- There is already coverage for real ingestion scenarios.
+- There is already verification against Postgres.
+- There is already partial verification against Neo4j.
+- There are dynamic tests that create new external objects and then validate ingestion.
+- There is a mechanism for semantic validation of chat answers.
+
+
+3. Main gaps
+
+3.1. Very weak real Playwright UI coverage
+
+The repository practically does not contain real browser coverage for product behavior.
+The only page-based Playwright test is a starter example:
+- tests/example.spec.ts
+
+This means:
+- The project should not be treated as a mature UI regression suite.
+- It should be treated as an API/integration harness first.
+
+3.2. A large part of LocalApi is not covered
+
+Based on docs/api-overview.md, the project still has little or no automation for:
+- GET /health
+- GET /admin/connectors/definitions
+- POST /admin/connectors/rescan
+- many admin/instances lifecycle scenarios
+- /chat/stream
+- /chat/attachments
+- /chat/messages/{id}/answer-log
+- /chat/sessions
+- /oauth/*
+- /prompt-packages
+- /prompts
+- /settings/llm/*
+- /user/facts
+- /api/memory
+
+3.3. Disabled or unfinished tests exist
+
+Examples:
+- tests/api_regression.spec.ts is effectively empty
+- tests/not_used/admin-instances.spec.ts
+- tests/not_used/chat-memory-facts.spec.ts
+
+This indicates the project has useful ideas, but the suite organization is unfinished.
+
+3.4. Too much dependence on live environments
+
+The current tests depend heavily on:
+- real accounts
+- real tokens
+- real external data
+- real state of Gmail / Slack / Google Drive / Google Calendar
+
+This is useful for canary testing, but it makes the suite unstable as a strict regression gate.
+
+3.5. Security/process risk
+
+The repository currently contains plaintext secrets and OAuth-related credentials in local config files. These should not stay in the repo in this form.
+
+
+4. Main strategic conclusion
+
+The correct direction is not "make this a big Playwright UI suite".
+
+The correct direction is:
+- keep this repository focused on API automation
+- strengthen API contract and integration coverage
+- keep dynamic external-provider canaries
+- use qa/codex for manual-assisted end-to-end scenarios
+- leave desktop UI as primarily manual testing
+
+Reason:
+- the product UI is desktop/Avalonia, not a browser-first web app
+- Playwright is strong for browser and API work
+- Playwright is not the primary tool for full desktop UI automation
+
+If desktop automation is needed later, it should be evaluated separately with a desktop-oriented stack, not forced into this repository.
+
+
+5. Recommended structure for the Playwright project
+
+5.1. Split suites by purpose
+
+Recommended logical structure:
+- tests/api/contracts
+- tests/integration/ingestion
+- tests/chat/quality
+- tests/manual-assisted
+- tests/smoke
+- tests/nightly
+
+5.2. Split by execution intent
+
+Recommended execution layers:
+- smoke
+  - fast
+  - deterministic
+  - no destructive actions
+- regression
+  - full LocalApi contract coverage
+  - stable integration assertions
+- nightly
+  - dynamic/live-provider scenarios
+  - semantic answer evaluation
+  - codex bundle generation
+- manual-assisted
+  - real end-to-end scenarios where final human verdict is required
+
+5.3. Do not mix different goals in one test
+
+Today some tests combine too much at once:
+- API interaction
+- external provider manipulation
+- DB verification
+- semantic answer validation
+
+That is useful as a canary, but poor for diagnosing failures.
+
+Better pattern:
+- contract test
+- integration side-effect test
+- semantic chat test
+
+
+6. API automation development plan
+
+Priority P0: build deterministic LocalApi coverage first.
+
+6.1. Health and connector administration
+
+Add tests for:
+- GET /health
+- GET /admin/connectors/definitions
+- POST /admin/connectors/rescan
+- list instances
+- create instance
+- update instance
+- enable/disable instance
+- delete instance
+- call instance method where relevant
+
+Why:
+- these are foundation APIs
+- failures here make all connector tests harder to debug
+
+6.2. Chat API core
+
+Add tests for:
+- POST /chat basic success path
+- POST /chat negative cases
+- follow-up behavior
+- retrieval-based question vs general-knowledge question
+- answer-log retrieval
+- route/citation structure assertions when applicable
+
+Why:
+- chat is a core product surface
+- current semantic tests are useful but not enough as strict API coverage
+
+6.3. Chat sessions
+
+Add tests for:
+- create session
+- list sessions
+- rename session
+- archive session
+- delete session
+- fetch messages for a session
+
+Why:
+- these are deterministic API flows
+- they should be fast and reliable
+
+6.4. Chat attachments
+
+Add tests for:
+- upload attachment
+- get attachment metadata
+- download attachment if applicable
+- delete attachment
+- verify ingestion status changes if API exposes them
+
+Why:
+- attachments are a critical user path
+- today this area is under-covered
+
+6.5. Prompt packages and prompts
+
+Add tests for:
+- list/create/update/delete prompt packages
+- export/import prompt packages
+- create/update/delete prompts
+- verify import behavior for duplicate export identifiers if relevant
+
+Why:
+- prompt assets are product functionality, not edge behavior
+- this is deterministic API coverage with high value
+
+6.6. LLM settings and provider config
+
+Add tests for:
+- GET providers
+- get/set default model
+- provider test endpoint
+- negative validation for invalid provider payloads
+
+Why:
+- configuration regressions break chat globally
+
+6.7. User facts and memory APIs
+
+Add tests for:
+- user facts CRUD
+- memory CRUD
+- basic validation rules
+
+Why:
+- these are product-level APIs
+- there are disabled tests in this area already, so the project has partial groundwork
+
+6.8. OAuth API
+
+Add limited automation for:
+- /oauth/{provider}/start
+- /oauth/{provider}/status
+
+Do not over-invest in full provider UI automation here.
+Provider consent UI should stay mostly manual, but start/status contract checks should be automated.
+
+
+7. Integration coverage development plan
+
+Priority P1: keep and strengthen dynamic ingestion tests.
+
+7.1. Keep provider canaries
+
+Retain dynamic scenarios for:
+- Gmail
+- Google Drive
+- Google Calendar
+- Slack
+- FileSystem
+
+These are valuable because they validate real connector behavior.
+
+7.2. Strengthen DB and Neo4j assertions
+
+Current direction should be expanded toward:
+- verify raw item presence in Postgres
+- verify no unexpected duplicates
+- verify ordering rules
+- verify ingested graph/chunk presence in Neo4j
+- verify data becomes retrievable through chat
+
+7.3. Make instance selection configurable
+
+Avoid hardcoded dependence on specific accounts and IDs in test code.
+
+Move toward configuration such as:
+- TEST_GMAIL_ACCOUNT
+- TEST_DRIVE_ACCOUNT
+- TEST_CALENDAR_ACCOUNT
+- TEST_SLACK_WORKSPACE
+- TEST_SLACK_CHANNEL
+- TEST_FILESYSTEM_ROOT
+
+This reduces maintenance cost and makes suites easier to move between environments.
+
+
+8. Manual-assisted QA development plan
+
+Priority P1: expand qa/codex instead of replacing it.
+
+The qa/codex runner is useful for scenarios where:
+- automation can perform setup
+- automation can collect evidence
+- a human must make the final quality decision
+
+Recommended scenarios to add there:
+- slack-chat
+- drive-chat
+- calendar-chat
+- attachment-chat
+- follow-up-chat
+
+Recommended use:
+- create or locate real external data
+- wait for ingestion
+- ask a chat question
+- save evidence bundle
+- let QA assign final verdict
+
+This is the right place for non-deterministic quality verification.
+
+
+9. Manual testing plan
+
+Manual testing should be separated into 3 levels.
+
+9.1. Release smoke
+
+Run before each release:
+- start LocalApi / AgentHost / Postgres / Neo4j
+- verify health endpoint
+- verify connector definitions load
+- create or open one connector instance
+- verify one ingestion event works
+- ask one data-grounded chat question
+- ask one general-knowledge chat question
+- run one prompt package scenario
+- run one attachment scenario
+- run one session rename/archive scenario
+
+Purpose:
+- fast confidence that core system paths are not broken
+
+9.2. Weekly regression
+
+Run weekly or before major merge/release:
+
+Gmail:
+- OAuth/connect
+- label/filter configuration
+- ingestion of a new message
+- duplicates/order behavior
+- correct citation/retrieval in chat
+
+Google Drive:
+- folder tree
+- My Drive / Shared Drives / Shared with me
+- ingestion of a new file
+- changed file handling
+- retrieval in chat
+
+Google Calendar:
+- calendar selection
+- ingestion of a future event
+- date/time interpretation in chat
+
+Slack:
+- workspace/channel selection
+- public/private behavior as applicable
+- thread replies
+- new message ingestion
+- chat retrieval against ingested messages
+
+FileSystem:
+- initial backfill
+- new file
+- modified file
+- nested folder behavior
+
+Purpose:
+- detect regressions in connector-specific behavior
+
+9.3. Exploratory and quality regression
+
+Keep manual:
+- answer quality in realistic chat scenarios
+- follow-up question quality
+- personalization / facts behavior
+- prompt package UX
+- attachment UX
+- error states and recovery
+- LLM provider switching
+- desktop app navigation and usability
+- first-run, upgrade, recovery, installer behavior
+
+Purpose:
+- cover areas where deterministic automation is a poor fit
+
+
+10. What should remain manual
+
+The following should stay primarily manual:
+- desktop app UX and navigation
+- provider consent screens during OAuth
+- semantic quality of non-deterministic LLM responses
+- installer/update/repair/recovery flows
+- visual and interaction quality in the desktop app
+
+Reason:
+- these are not the strongest fit for the current Playwright project
+- trying to force them into this suite will create fragile tests with poor ROI
+
+
+11. What should be automated first
+
+Highest-value automation targets:
+- deterministic LocalApi contract coverage
+- admin/instances lifecycle
+- chat core API
+- chat sessions API
+- chat attachments API
+- answer-log checks
+- prompt packages API
+- prompts API
+- settings/llm API
+- user facts API
+- memory API
+- ingestion side-effects in Postgres and Neo4j
+
+
+12. Practical roadmap
+
+Stage 1
+- remove starter or empty specs from normal execution
+- decide which disabled tests should be restored
+- move secrets out of repository and rotate them
+- add tags/suites: smoke, regression, nightly, manual-assisted
+- add health and connector admin contract tests
+
+Stage 2
+- add admin/instances full lifecycle tests
+- add chat deterministic API tests
+- add chat sessions coverage
+- add chat attachments coverage
+- add answer-log coverage
+
+Stage 3
+- add prompt-packages coverage
+- add prompts coverage
+- add settings/llm coverage
+- add user facts and memory coverage
+
+Stage 4
+- improve Neo4j assertions
+- formalize provider canaries as nightly or dedicated integration jobs
+- expand qa/codex bundles for manual QA
+
+Stage 5
+- only after the API/integration suite is stable, evaluate whether any browser-based OAuth smoke tests are worth adding
+- desktop automation, if needed, should be handled as a separate initiative with the right toolchain
+
+
+13. Final recommendation
+
+Do not frame E:\Launch\playwright_node as "a Playwright UI project that needs more pages and selectors".
+
+Frame it as:
+- an API contract suite
+- an integration suite for connectors
+- a DB/Neo4j verification layer
+- a manual-assisted QA tool for end-to-end chat quality
+
+That direction matches the actual product architecture and gives the best ROI.
+

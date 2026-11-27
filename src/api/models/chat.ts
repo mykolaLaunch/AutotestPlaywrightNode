@@ -40,6 +40,40 @@ export interface ChatRetrievalChunk {
   }>;
 }
 
+export interface ChatTokenComponentUsage {
+  inputTokens: number;
+  outputTokens: number;
+  totalTokens: number;
+  cacheCreationInputTokens?: number;
+  cacheReadInputTokens?: number;
+  webSearchRequests?: number;
+  reasoningTokens?: number;
+}
+
+export interface ChatTokenUsage {
+  totalInputTokens: number;
+  totalOutputTokens: number;
+  totalTokens: number;
+  categorizer?: ChatTokenComponentUsage | null;
+  planner?: ChatTokenComponentUsage | null;
+  agents?: ChatTokenComponentUsage | null;
+  answer?: ChatTokenComponentUsage | null;
+  action?: ChatTokenComponentUsage | null;
+  fanOut?: ChatTokenComponentUsage | null;
+  fanOutRetry?: ChatTokenComponentUsage | null;
+  totalCacheCreationInputTokens?: number;
+  totalCacheReadInputTokens?: number;
+  totalWebSearchRequests?: number;
+  totalReasoningTokens?: number;
+}
+
+export interface ChatComponentConfig {
+  provider?: string | null;
+  model?: string | null;
+  thinkingLevel?: string | null;
+  webSearch?: boolean | null;
+}
+
 export interface ChatAnswerLog {
   originalQuery: string;
   rewrittenQuery?: string;
@@ -85,6 +119,18 @@ export interface ChatAnswerLog {
     retrievalTotalMs?: number;
     llmMs?: number;
     totalMs?: number;
+    llmFirstTokenMs?: number | null;
+  };
+  tokenUsage?: ChatTokenUsage;
+  modelSelection?: {
+    modelSelected?: string | null;
+  };
+  config?: {
+    categorizer?: ChatComponentConfig | null;
+    agent?: ChatComponentConfig | null;
+    answer?: ChatComponentConfig | null;
+    action?: ChatComponentConfig | null;
+    fanOutRetry?: ChatComponentConfig | null;
   };
   responseSource?: string;
   resolvedStrategy?: string;

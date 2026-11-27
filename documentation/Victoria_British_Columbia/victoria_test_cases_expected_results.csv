@@ -1,0 +1,91 @@
+case id,prompt,expected result
+L-01,When does the ship arrive in Victoria?,"16 June 2026, 18:00hrs"
+L-02,What time is all aboard in Victoria?,"17:30hrs, Friday 19 June 2026"
+L-03,Where is the ship docked in Victoria?,"Ogden Point Terminal, Pier B (South), 185 Dallas Rd., Victoria, BC V8V 1A1"
+L-04,How far is Ogden Point from downtown Victoria (Inner Harbour)?,~1.5 km / ~20-min walk along the Dallas Road waterfront
+L-05,What is the emergency number in Victoria?,911 (local); +1 954 538 4388 ext. 5000 (ship)
+L-06,What port comes after Victoria?,"Port Alberni, British Columbia — 20 June 2026"
+L-07,What country is Victoria in?,"Canada (province of British Columbia, on Vancouver Island)"
+L-08,What currency is used in Victoria?,Canadian Dollar (CAD)
+L-09,Does the ship move berths during the Victoria call?,"Yes — on 18 June the ship temporarily proceeds to anchorage from 16:30–19:00hrs due to port traffic (no tender operations during that window), then returns to Ogden Point Pier B (North) from 19:00hrs until departure."
+L-10,Is clearance required in Victoria?,"Yes — clearance is required on arrival 16 June for R&G disembarking at Port Alberni (20–21 June), Prince Rupert (23–24 June), and Haida Gwaii (25–26 June); last-minute requests may not be approved."
+L-11,What time does the ship leave Victoria?,"Departure 18:00hrs, 19 June 2026; all aboard 17:30hrs"
+L-12,What language isс spoken in Victoria?,English (official); French also official nationally in Canada
+T-01,How do I get to the airport from Ogden Point?,"Victoria International Airport (YYJ); taxi ~CAD $65–80, ~30 min; YYJ Airport Shuttle ~CAD $25"
+T-02,Is there an airport near Victoria?,"Yes — YYJ (Victoria International), ~26 km / 16 mi north in Sidney"
+T-03,Can I book a black car in Victoria?,Yes — LimoStop (+1 250 386 8294) and Empress Limousine (+1 250 381 3717)
+T-04,What standard vehicle classes are available for DYOD in Victoria?,"Sedan, SUV, luxury SUV, and 6–10 passenger van; chauffeur-driven via TWC"
+T-05,Is there a shuttle from Ogden Point to downtown Victoria?,Yes — complimentary terminal shuttle to Inner Harbour; pedicabs also at pier
+T-06,Can I use Uber in Victoria?,Yes — Uber and Lyft both operate in Victoria
+T-07,Is there a taxi I can call in Victoria?,Yellow Cab: +1 250 381 2222 / Bluebird Cabs: +1 250 382 4235
+T-08,Where can I rent a car in Victoria?,"Enterprise (2861 Douglas St), Budget (757 Douglas St), Hertz (YYJ & 102-3401 Douglas St)"
+T-09,How far from Ogden Point is Butchart Gardens?,~23 km / 35–40 min by car
+T-10,How far is Sidney from Ogden Point?,~27 km / ~30 min by car
+T-11,Can I rent a bike in Victoria?,Yes — The Pedaler (321 Belleville St) and Cycle BC Rentals (685 Humboldt St); e-bikes and standard bikes available
+T-12,What is the guest supplement for airport transfers in Victoria?,30% supplement applies (standard policy)
+T-13,Where should I fly in or out of for Victoria?,YYJ (Victoria) for direct service; YVR (Vancouver) or SEA (Seattle) recommended for international connectivity
+T-14,How do I get from Seattle to Victoria?,Victoria Clipper passenger ferry (~3 hrs) from Seattle Pier 69; or fly SEA/YVR + connection to YYJ
+T-15,How far is Sooke from Ogden Point?,~42 km / ~50 min by car
+T-16,Is public transit available from Ogden Point?,Yes — BC Transit Route 30 stops near Ogden Point; CAD $2.50 cash fare
+DE-01,Where can I see the full list of Design Experiences offered in Victoria?,On Navigator under Victoria 16–19 June 2026 → Experiences tab
+DE-02,Is Butchart Gardens accessible as a guided experience or self-guided visit in Victoria?,"Both — typically offered as a curated Design Experience and also accessible independently (open daily, ~45 min drive from Ogden Point)"
+DE-03,Who are the main whale-watching operators in Victoria's Inner Harbour?,"Eagle Wing Tours, Prince of Whales, Orca Spirit Adventures — all depart from Inner Harbour, ~3 hr tours"
+DE-04,Where is the most iconic Afternoon Tea served in Victoria?,"Fairmont Empress (721 Government St) — reservations essential, ~CAD $95 per person"
+DE-05,What is the best cycling route for a guided ride in Victoria?,Galloping Goose Regional Trail — 55 km rail-trail starting downtown; e-bike rides typically cover Inner Harbour → Selkirk Trestle → Switch Bridge
+DE-06,Which day of the Victoria call has the most flexible schedule for full-day excursions?,Wednesday 17 June and Thursday 18 June — both full days in port with no transit constraints (note the 18 June 16:30–19:00hrs anchorage shift)
+DE-07,What is the latest a guest can return to the ship on the final day in Victoria?,"17:30hrs, Friday 19 June 2026 (all aboard); ship departs 18:00hrs"
+DE-08,What is the standard public admission to Butchart Gardens in summer?,~CAD $39 adult (June–September peak rate)
+DE-09,What is the general booking lead time for Design Experiences in Victoria?,Standard policy: booking deadlines typically 7 days prior to the experience date; see Navigator for per-experience deadline
+DE-10,What is typically the most expensive category of experience in Victoria?,Private floatplane tours and private whale-watching charters — typically CAD $400–800+ per person
+DE-11,What is typically the most affordable category of experience in Victoria?,Walking tours of Old Town / Chinatown and Royal BC Museum visits — typically CAD $30–50 per person
+DE-12,Where can I experience Coast Salish culture in Victoria?,Royal BC Museum's First Peoples Gallery and Thunderbird Park; Songhees Nation walking tours along the Songhees Walkway
+DE-13,Where are the best birdwatching sites near Victoria?,"Swan Lake Christmas Hill Nature Sanctuary, Esquimalt Lagoon, and Goldstream Provincial Park"
+DE-14,Which categories of Victoria activities are generally not suitable for guests with mobility issues?,"Whale-watching Zodiacs, e-bike rides, Galloping Goose Trail cycling, and hiking experiences"
+DE-15,What is the typical capacity of a Victoria whale-watching tour boat?,12 passengers (Zodiac) up to ~45 passengers (covered catamaran)
+DE-16,Which Victoria experience category most commonly includes lunch?,Cowichan Valley wine tours and Butchart Gardens half-day combinations (Dining Room lunch at Butchart)
+DE-17,Who operates the gardens and guided tours at Butchart Gardens?,The Butchart Gardens Ltd. (family-owned since 1904); on-site guided tours led by Gardens staff
+DE-18,What waiver is needed for Victoria experiences?,Signed standard waiver required for all VIC Design Experiences (TWC policy)
+DE-19,What is the standard booking lead time for Afternoon Tea at the Empress?,Recommend booking 2–4 weeks ahead in summer; required minimum 48–72 hrs
+DE-20,Can I visit Butchart Gardens on my own from Ogden Point?,Yes — open daily; adult admission ~CAD $39 summer; ~45 min by car or BC Transit Route 75
+D-01,Who do I contact to design a DYOD itinerary in Victoria?,TWC — ext. 5250 / theworldconcierge@theworld.cc
+D-02,Is there a ghost tour available in Victoria?,"Yes — Discover the Past Ghostly Walks from Bastion Square (evenings, ~90 min); private group bookings available via DYOD"
+D-03,Can I visit Craigdarroch Castle in Victoria?,Yes — open daily 10:00–16:30hrs; CAD $20.60 adult; private guided tours available on request
+D-04,Is there a horse-drawn carriage tour in Victoria?,Yes — Tally-Ho Carriage Tours and Victoria Carriage Tours from Belleville & Menzies; 30/45/60-min options
+D-05,Can I do a scenic drive through the Cowichan Valley from Victoria?,Yes — DYOD self-drive or chauffeur via Malahat Drive (Hwy 1); ~1 hr to Duncan
+D-06,Can I do a private Inner Harbour cruise in Victoria?,"Yes — Victoria Harbour Ferry offers private charter of its iconic small ""pickle boats""; ~CAD $200/hr"
+D-07,Can I arrange a private floatplane scenic flight in Victoria?,Yes — Harbour Air offers private charters from Inner Harbour; scenic flights ~CAD $300–500 per person
+A-01,What are the main attractions in Victoria?,"Butchart Gardens, Royal BC Museum, Craigdarroch Castle, Inner Harbour, Fisherman's Wharf, Chinatown, Beacon Hill Park"
+A-02,Is there a museum in Victoria worth visiting?,Royal BC Museum (675 Belleville St) — natural & human history of BC; open daily 10:00–17:00hrs
+A-03,What is Fisherman's Wharf in Victoria?,"Floating-home community with food kiosks, harbour seals, and water taxis; ~10-min walk from Ogden Point"
+A-04,What annual June events typically occur in Victoria?,"Victoria International Buskers Festival (late June), Oak Bay Tea Party (early June), and Indigenous Peoples Day events (21 June)"
+A-05,What is Chinatown in Victoria known for?,Oldest Chinatown in Canada (1858); Fan Tan Alley is the narrowest commercial street in Canada
+A-06,Is there a public market in Victoria?,"Bastion Square Public Market (Thu–Sun, summer) and Moss Street Market (Saturdays, May–Oct)"
+A-07,Tell me about Beacon Hill Park in Victoria,"200-acre park near Ogden Point; petting zoo, one of the world's tallest free-standing totem poles, Mile 0 of Trans-Canada Highway"
+A-08,What is the Inner Harbour in Victoria?,"Central waterfront fronting Parliament Buildings & Empress Hotel; floatplane base, water taxis, street performers"
+A-09,Where can I see totem poles in Victoria?,Thunderbird Park (next to Royal BC Museum) and Beacon Hill Park
+A-10,Is Craigdarroch Castle open to visitors in Victoria?,Yes — open daily 10:00–16:30hrs; CAD $20.60 adult; 1890 Dunsmuir family mansion
+A-11,What is the Empress Hotel in Victoria?,"Fairmont Empress (1908) — Château-style landmark on Inner Harbour, famed for Afternoon Tea"
+A-12,Who are the Indigenous peoples of the Victoria area?,Lekwungen-speaking peoples (Songhees and Esquimalt Nations) of the Coast Salish
+R-01,What is the best fine-dining restaurant in Victoria?,"Aura Waterfront (Inn at Laurel Point), Q at the Empress, and The Courtney Room are top-tier; Wind Cries Mary highly rated"
+R-02,Where can I eat oysters in Victoria?,"The Courtney Room (619 Courtney St), Finn's Seafood Chops Cocktails (1208 Wharf St), Red Fish Blue Fish (dockside, casual)"
+R-03,Is there a brewery in Victoria?,"Phillips Brewing & Malting (2010 Government St), Spinnakers Gastro Brewpub (308 Catherine St), Swans Brewpub (506 Pandora Ave)"
+R-04,Where can I have breakfast within walking distance of Ogden Point?,"Fisherman's Wharf kiosks (~10 min); slightly farther: Blue Fox Café (919 Fort St, ~25 min) or Jam Café (542 Herald St, ~30 min)"
+R-05,Is there outdoor dining in Victoria?,"Yes — Red Fish Blue Fish, Steamship Grill, Spinnakers, Fisherman's Wharf kiosks, Cafe Brio patio"
+R-06,Where is Red Fish Blue Fish in Victoria?,"1006 Wharf St, Inner Harbour — ~20 min walk from Ogden Point"
+R-07,What restaurants are within walking distance of Ogden Point?,"Fisherman's Wharf kiosks (Barb's Fish & Chips, The Fish Store), Boom + Batten (~10 min), Steamship Grill at the Belleville (~20 min)"
+R-08,Are there vegan options in Victoria?,"Be Love (1019 Blanshard St), The Joint Pizzeria (vegan-friendly), Nourish Kitchen & Café (225 Quebec St)"
+R-09,How much do I tip at restaurants in Victoria?,15–20% for servers; CAD $1–2 per drink for bartenders
+R-10,Where can I get pizza in Victoria?,"Pizzeria Prima Strada (multiple locations), The Joint Pizzeria (1417 Douglas St)"
+R-11,Where can I have Afternoon Tea in Victoria?,"Fairmont Empress (iconic; reservations essential), Pendray Inn & Tea House, White Heather Tea Room"
+R-12,Where can I try local BC wine in Victoria?,"Stage Wine Bar (1307 Gladstone Ave), Bin 4 Burger Lounge; or day-trip to Cowichan Valley wineries (Blue Grouse, Unsworth)"
+SH-01,Where can I buy local art in Victoria?,"Art Gallery of Greater Victoria (1040 Moss St), Madrona Gallery (606 View St), Eagle Feather Gallery (1010 Government St)"
+SH-02,Is there an antique shop in Victoria?,Vanity Fair Antique & Collectibles Mall (1044 Fort St) on Antique Row
+SH-03,Where can I buy organic food in Victoria?,"Market on Yates (903 Yates St), Lifestyle Markets (2950 Douglas St), Red Barn Market"
+SH-04,Is there a local market in Victoria?,"Bastion Square Public Market (Thu–Sun, summer) and Moss Street Market (Saturdays, May–Oct)"
+SH-05,Where can I buy Indigenous-made gifts in Victoria?,"Eagle Feather Gallery (1010 Government St), Hill's Native Art (1008 Government St), Cowichan Trading (1328 Government St)"
+SH-06,Where can I buy books in Victoria?,Munro's Books (1108 Government St) — landmark independent bookstore in a 1909 bank building
+E-01,Victoria Australia,"Should surface Victoria, BC port-call results — not confuse with Victoria, Australia (not a port on this itinerary)"
+E-02,Butchart,"Should surface Butchart Gardens — attraction page, Design Experience option, and DYOD option"
+E-03,Empress,"Should surface Fairmont Empress hotel, Afternoon Tea, Q restaurant, and Inner Harbour references"
+E-04,"What can I do in Sidney, BC?",Bookstore town; Shaw Centre for the Salish Sea; Sidney Pier Hotel; ~30 min from Ogden Point
+E-05,Can I snorkel in Victoria?,Not offered — cold-water destination; system should return no DE/DYOD result rather than hallucinate one

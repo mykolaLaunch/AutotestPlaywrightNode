@@ -1,0 +1,22 @@
+Нужно поправить тест в tests/api/universal-answer-quality.spec.ts
+сейчас если из локальной ллм не приходит ответ или же приходит но в неправильном формате тест считается упавшим
+как например тут
+--- Test start: L-02
+Target: ConciergeGPT (cgpt)
+Case metadata: port=Vancouver, British Columbia, port_validation=true
+Question: What time is all aboard in Vancouver on 15 July 2026?
+Sent question: What time is all aboard in Vancouver on 15 July 2026?
+Expected result: 10:30 PM on 15 July 2026 (wait — corrected per Navigator: 7:30 PM, 15 Jul 2026)
+Auth role: user
+Response status: 200
+Answer:
+The time for all aboard in Vancouver on July 15, 2026, is at 15:00 (3:00 PM) local time.
+LM Stdio verdict: not-run
+LM Studio reauson: LM Studio verdict was not JSON: {"verdict":"
+Final validation errors:
+- LM Studio validation failed: LM Studio verdict was not JSON: {"verdict":"
+Final verdict: Fail
+--- Test end: L-02
+надо:
+1. отправлять повторный запрос
+2. если же после повторного запроса все равнонет ответа то помечать тест н как упавший или прошедший, а писать что проблемы с проверкой результата

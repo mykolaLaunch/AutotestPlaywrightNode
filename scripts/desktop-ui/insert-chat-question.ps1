@@ -3,7 +3,15 @@ param(
     [string]$ProcessName,
 
     [Parameter(Mandatory = $true)]
+    [AllowEmptyString()]
     [string]$TextBase64,
+
+    [switch]$SubmitAndWait,
+
+    [ValidateRange(30, 3600)]
+    [int]$ResponseTimeoutSeconds = 600,
+
+    [switch]$NewChatOnly,
 
     [switch]$InspectOnly
 )
@@ -85,6 +93,15 @@ namespace DesktopChatUi
         [DllImport("user32.dll")]
         private static extern IntPtr GetForegroundWindow();
 
+        [DllImport("kernel32.dll")]
+        private static extern uint GetCurrentThreadId();
+
+        [DllImport("user32.dll")]
+        private static extern bool AttachThreadInput(uint attachThreadId, uint attachToThreadId, bool attach);
+
+        [DllImport("user32.dll")]
+        private static extern bool BringWindowToTop(IntPtr hWnd);
+
         [DllImport("user32.dll")]
         private static extern bool GetWindowRect(IntPtr hWnd, out NativeRect rect);
 
@@ -145,6 +162,39 @@ namespace DesktopChatUi
             return SetForegroundWindow(new IntPtr(handle));
         }
 
+        public static bool ActivateWithAttachedInput(long handle)
+        {
+            IntPtr targetWindow = new IntPtr(handle);
+            IntPtr foregroundWindow = GetForegroundWindow();
+            if (foregroundWindow == targetWindow)
+            {
+                return true;
+            }
+
+            uint foregroundProcessId;
+            uint foregroundThread = foregroundWindow == IntPtr.Zero
+                ? 0
+                : GetWindowThreadProcessId(foregroundWindow, out foregroundProcessId);
+            uint currentThread = GetCurrentThreadId();
+            bool attached = foregroundThread != 0 && foregroundThread != currentThread &&
+                AttachThreadInput(currentThread, foregroundThread, true);
+
+            try
+            {
+                ShowWindowAsync(targetWindow, SwRestore);
+                BringWindowToTop(targetWindow);
+                SetForegroundWindow(targetWindow);
+                return GetForegroundWindow() == targetWindow;
+            }
+            finally
+            {
+                if (attached)
+                {
+                    AttachThreadInput(currentThread, foregroundThread, false);
+                }
+            }
+        }
+
         public static long GetForegroundHandle()
         {
             return GetForegroundWindow().ToInt64();
@@ -190,6 +240,17 @@ namespace DesktopChatUi
             int x = rect.Left + (width / 2);
             int bottomOffset = Math.Min(150, Math.Max(80, height / 6));
             int y = rect.Bottom - bottomOffset;
+
+            SetCursorPos(x, y);
+            mouse_event(MouseEventLeftDown, 0, 0, 0, UIntPtr.Zero);
+            mouse_event(MouseEventLeftUp, 0, 0, 0, UIntPtr.Zero);
+            SetCursorPos(previousCursor.X, previousCursor.Y);
+        }
+
+        public static void ClickAt(int x, int y)
+        {
+            NativePoint previousCursor;
+            GetCursorPos(out previousCursor);
 
             SetCursorPos(x, y);
             mouse_event(MouseEventLeftDown, 0, 0, 0, UIntPtr.Zero);
@@ -333,25 +394,328 @@ function Set-ChatComposerFocus {
     }
 }
 
+function Get-ChatActionButton {
+    param(
+        [long]$WindowHandle,
+        [ValidateSet('send', 'stop')]
+        [string]$Kind
+    )
+
+    $root = [System.Windows.Automation.AutomationElement]::FromHandle(
+        [System.IntPtr]::new($WindowHandle)
+    )
+    if ($null -eq $root) {
+        return $null
+    }
+
+    $rootRect = $root.Current.BoundingRectangle
+    $namePattern = if ($Kind -eq 'send') {
+        '(?i)send|submit|\u043e\u0442\u043f\u0440\u0430\u0432|\u043f\u043e\u0441\u043b\u0430\u0442\u044c'
+    } else {
+        '(?i)stop|cancel.{0,20}(response|generation)|\u043e\u0441\u0442\u0430\u043d\u043e\u0432|\u043f\u0440\u0435\u043a\u0440\u0430\u0442'
+    }
+
+    $allElements = $root.FindAll(
+        [System.Windows.Automation.TreeScope]::Descendants,
+        [System.Windows.Automation.Condition]::TrueCondition
+    )
+    $candidates = @()
+
+    foreach ($element in $allElements) {
+        try {
+            $current = $element.Current
+            $controlTypeObject = $current.ControlType
+            if ($null -eq $controlTypeObject) {
+                continue
+            }
+
+            $controlType = $controlTypeObject.ProgrammaticName
+            if ([string]::IsNullOrWhiteSpace($controlType)) {
+                continue
+            }
+
+            $rect = $current.BoundingRectangle
+
+            if (
+                $controlType -eq 'ControlType.Button' -and
+                $current.Name -match $namePattern -and
+                -not $current.IsOffscreen -and
+                $rect.Width -ge 16 -and
+                $rect.Height -ge 16 -and
+                ($rect.Left + ($rect.Width / 2)) -ge ($rootRect.Left + ($rootRect.Width * 0.5)) -and
+                $rect.Top -ge ($rootRect.Top + ($rootRect.Height * 0.5))
+            ) {
+                $candidates += [pscustomobject]@{
+                    Element = $element
+                    Name = $current.Name
+                    IsEnabled = $current.IsEnabled
+                    Rectangle = $rect
+                    Score = [double]$rect.Bottom + ([double]$rect.Right / 10000)
+                }
+            }
+        } catch {
+            # Chat UIs rebuild their accessibility tree while streaming. A node can
+            # disappear or temporarily expose incomplete properties mid-enumeration.
+            continue
+        }
+    }
+
+    return $candidates | Sort-Object Score -Descending | Select-Object -First 1
+}
+
+function Open-NewChat {
+    param(
+        [long]$WindowHandle,
+        [string]$ExpectedProcessName
+    )
+
+    $root = [System.Windows.Automation.AutomationElement]::FromHandle(
+        [System.IntPtr]::new($WindowHandle)
+    )
+    if ($null -eq $root) {
+        throw 'The target window has no UI Automation root for New chat.'
+    }
+
+    $rootRect = $root.Current.BoundingRectangle
+    $allElements = $root.FindAll(
+        [System.Windows.Automation.TreeScope]::Descendants,
+        [System.Windows.Automation.Condition]::TrueCondition
+    )
+    $candidates = @()
+    $newChatName = '(?i)^(new|new chat|new conversation|\u043d\u043e\u0432\u044b\u0439 \u0447\u0430\u0442)$'
+
+    foreach ($element in $allElements) {
+        try {
+            $current = $element.Current
+            $rect = $current.BoundingRectangle
+            $controlType = $current.ControlType
+            if (
+                $null -ne $controlType -and
+                $controlType.ProgrammaticName -in @('ControlType.Button', 'ControlType.Hyperlink', 'ControlType.Text') -and
+                $current.Name.Trim() -match $newChatName -and
+                $current.IsEnabled -and
+                -not $current.IsOffscreen -and
+                $rect.Width -ge 16 -and
+                $rect.Height -ge 16 -and
+                $rect.Left -lt ($rootRect.Left + ($rootRect.Width * 0.45)) -and
+                $rect.Top -lt ($rootRect.Top + ($rootRect.Height * 0.35))
+            ) {
+                $candidates += [pscustomobject]@{
+                    Element = $element
+                    Name = $current.Name
+                    Rectangle = $rect
+                    Score = [double]$rect.Top + ([double]$rect.Left / 10000)
+                }
+            }
+        } catch {
+            continue
+        }
+    }
+
+    $newChat = $candidates | Sort-Object Score | Select-Object -First 1
+    if ($null -eq $newChat) {
+        if ($rootRect.Width -lt 600 -or $rootRect.Height -lt 400) {
+            throw 'The New chat control was not found, and the window is too small for the screenshot-based fallback.'
+        }
+
+        $x = [int]($rootRect.Left + 65)
+        $y = if ($ExpectedProcessName -ieq 'ChatGPT') {
+            [int]($rootRect.Top + 100)
+        } elseif ($ExpectedProcessName -ieq 'claude') {
+            [int]($rootRect.Top + 56)
+        } else {
+            throw "No New chat fallback is configured for '$ExpectedProcessName'."
+        }
+        [DesktopChatUi.NativeWindow]::ClickAt($x, $y)
+        $strategy = 'screenshot-coordinate'
+        $controlName = $null
+    } else {
+        $invokePatternObject = $null
+        if ($newChat.Element.TryGetCurrentPattern(
+            [System.Windows.Automation.InvokePattern]::Pattern,
+            [ref]$invokePatternObject
+        )) {
+            ([System.Windows.Automation.InvokePattern]$invokePatternObject).Invoke()
+            $strategy = 'uia-invoke'
+        } else {
+            $rect = $newChat.Rectangle
+            [DesktopChatUi.NativeWindow]::ClickAt(
+                [int]($rect.Left + ($rect.Width / 2)),
+                [int]($rect.Top + ($rect.Height / 2))
+            )
+            $strategy = 'uia-coordinate'
+        }
+        $controlName = $newChat.Name
+    }
+
+    Start-Sleep -Milliseconds 500
+    if ($null -ne (Get-ChatActionButton -WindowHandle $WindowHandle -Kind 'stop')) {
+        throw 'A Stop control is still visible after opening New chat.'
+    }
+
+    return [pscustomobject]@{
+        Opened = $true
+        Strategy = $strategy
+        ControlName = $controlName
+    }
+}
+
+function Start-ChatSubmission {
+    param(
+        [long]$WindowHandle,
+        [pscustomobject]$FocusResult
+    )
+
+    $sendButton = Get-ChatActionButton -WindowHandle $WindowHandle -Kind 'send'
+    if ($null -ne $sendButton -and $sendButton.IsEnabled) {
+        $invokePatternObject = $null
+        if (
+            $sendButton.Element.TryGetCurrentPattern(
+                [System.Windows.Automation.InvokePattern]::Pattern,
+                [ref]$invokePatternObject
+            )
+        ) {
+            $startedAtUtc = [System.DateTimeOffset]::UtcNow
+            $stopwatch = [System.Diagnostics.Stopwatch]::StartNew()
+            ([System.Windows.Automation.InvokePattern]$invokePatternObject).Invoke()
+
+            return [pscustomobject]@{
+                StartedAtUtc = $startedAtUtc
+                Stopwatch = $stopwatch
+                Strategy = 'uia-invoke'
+                ControlName = $sendButton.Name
+            }
+        }
+
+        $rect = $sendButton.Rectangle
+        $startedAtUtc = [System.DateTimeOffset]::UtcNow
+        $stopwatch = [System.Diagnostics.Stopwatch]::StartNew()
+        [DesktopChatUi.NativeWindow]::ClickAt(
+            [int]($rect.Left + ($rect.Width / 2)),
+            [int]($rect.Top + ($rect.Height / 2))
+        )
+
+        return [pscustomobject]@{
+            StartedAtUtc = $startedAtUtc
+            Stopwatch = $stopwatch
+            Strategy = 'uia-coordinate'
+            ControlName = $sendButton.Name
+        }
+    }
+
+    if ($null -eq $FocusResult.Element) {
+        throw 'An enabled Send button was not exposed through UI Automation, and the composer bounds are unavailable for the coordinate fallback.'
+    }
+
+    $composerRect = $FocusResult.Element.Current.BoundingRectangle
+    if ($composerRect.Width -lt 120 -or $composerRect.Height -lt 20) {
+        throw 'An enabled Send button was not exposed through UI Automation, and the composer bounds are invalid for the coordinate fallback.'
+    }
+
+    $startedAtUtc = [System.DateTimeOffset]::UtcNow
+    $stopwatch = [System.Diagnostics.Stopwatch]::StartNew()
+    [DesktopChatUi.NativeWindow]::ClickAt(
+        [int]($composerRect.Right - 24),
+        [int]($composerRect.Bottom - 24)
+    )
+
+    return [pscustomobject]@{
+        StartedAtUtc = $startedAtUtc
+        Stopwatch = $stopwatch
+        Strategy = 'composer-coordinate'
+        ControlName = $null
+    }
+}
+
+function Wait-ForChatResponseCompletion {
+    param(
+        [long]$WindowHandle,
+        [System.Diagnostics.Stopwatch]$Stopwatch,
+        [int]$TimeoutSeconds
+    )
+
+    $generationStartDeadlineMs = [Math]::Min(30000, $TimeoutSeconds * 1000)
+    $generationObserved = $false
+
+    while ($Stopwatch.ElapsedMilliseconds -lt $generationStartDeadlineMs) {
+        $stopButton = Get-ChatActionButton -WindowHandle $WindowHandle -Kind 'stop'
+        if ($null -ne $stopButton) {
+            $generationObserved = $true
+            break
+        }
+
+        Start-Sleep -Milliseconds 250
+    }
+
+    if (-not $generationObserved) {
+        throw "The question was submitted, but a Stop/generating control was not observed within $([Math]::Round($generationStartDeadlineMs / 1000)) seconds. Response completion cannot be timed reliably."
+    }
+
+    $firstCompletedAtUtc = $null
+    $firstCompletedElapsedMs = $null
+    $stableAbsenceMs = 3000
+    $timeoutMs = $TimeoutSeconds * 1000
+    while ($Stopwatch.ElapsedMilliseconds -lt $timeoutMs) {
+        # A cached UIA element can retain its old properties after the UI removes it.
+        $stopButton = Get-ChatActionButton -WindowHandle $WindowHandle -Kind 'stop'
+        if ($null -ne $stopButton) {
+            $firstCompletedAtUtc = $null
+            $firstCompletedElapsedMs = $null
+        } else {
+            if ($null -eq $firstCompletedElapsedMs) {
+                $firstCompletedAtUtc = [System.DateTimeOffset]::UtcNow
+                $firstCompletedElapsedMs = [long]$Stopwatch.ElapsedMilliseconds
+            }
+
+            if (($Stopwatch.ElapsedMilliseconds - $firstCompletedElapsedMs) -ge $stableAbsenceMs) {
+                $sendButton = Get-ChatActionButton -WindowHandle $WindowHandle -Kind 'send'
+                return [pscustomobject]@{
+                    GenerationObserved = $true
+                    SendReadyObserved = $null -ne $sendButton -and $sendButton.IsEnabled
+                    Strategy = 'uia-stop-disappearance-stability'
+                    CompletedAtUtc = $firstCompletedAtUtc
+                    ResponseMs = $firstCompletedElapsedMs
+                }
+            }
+        }
+
+        Start-Sleep -Milliseconds 250
+    }
+
+    $stopButton = Get-ChatActionButton -WindowHandle $WindowHandle -Kind 'stop'
+    $sendButton = Get-ChatActionButton -WindowHandle $WindowHandle -Kind 'send'
+    $stopState = if ($null -eq $stopButton) { '<absent>' } else { $stopButton.Name }
+    $sendState = if ($null -eq $sendButton) { '<absent>' } else { $sendButton.Name }
+    throw "Chat response did not complete within $TimeoutSeconds seconds (Stop: '$stopState'; Send: '$sendState')."
+}
+
 function Get-MatchingWindow {
     param([string]$ExpectedProcessName)
 
     $allWindows = @([DesktopChatUi.NativeWindow]::GetWindows())
-    $escapedName = [System.Text.RegularExpressions.Regex]::Escape($ExpectedProcessName)
-    $namedMatches = @(
+    $processMatches = @(
         $allWindows |
             Where-Object {
                 $_.Title.Length -gt 0 -and
-                ($_.ProcessName -ieq $ExpectedProcessName -or $_.Title -match $escapedName)
+                $_.ProcessName -ieq $ExpectedProcessName
             }
     )
-    $visibleMatches = @($namedMatches | Where-Object { $_.IsVisible })
+    $visibleMatches = @($processMatches | Where-Object { $_.IsVisible })
 
     if ($visibleMatches.Count -eq 1) {
         return $visibleMatches[0]
     }
 
-    if ($namedMatches.Count -ne 1) {
+    $mainTitleMatches = @(
+        $processMatches |
+            Where-Object { $_.Title -ieq $ExpectedProcessName }
+    )
+
+    if ($mainTitleMatches.Count -eq 1) {
+        return $mainTitleMatches[0]
+    }
+
+    if ($processMatches.Count -ne 1) {
         $candidateSummary = @(
             $allWindows |
                 Where-Object {
@@ -361,10 +725,10 @@ function Get-MatchingWindow {
                 Select-Object ProcessName, ProcessId, Title, IsVisible, IsMinimized
         ) | ConvertTo-Json -Compress
 
-        throw "Expected one unambiguous top-level window for '$ExpectedProcessName', but found $($namedMatches.Count) named matches and $($visibleMatches.Count) visible matches. Candidates: $candidateSummary"
+        throw "Expected one unambiguous top-level window for '$ExpectedProcessName', but found $($processMatches.Count) process matches and $($visibleMatches.Count) visible matches. Candidates: $candidateSummary"
     }
 
-    return $namedMatches[0]
+    return $processMatches[0]
 }
 
 $targetWindow = Get-MatchingWindow -ExpectedProcessName $ProcessName
@@ -402,7 +766,32 @@ if ($foregroundProcessName -ine $ProcessName) {
 }
 
 if ($foregroundProcessName -ine $ProcessName) {
-    throw "The '$ProcessName' window could not be brought to the foreground. No text was inserted."
+    for ($attempt = 0; $attempt -lt 3 -and $foregroundProcessName -ine $ProcessName; $attempt++) {
+        [void][DesktopChatUi.NativeWindow]::ActivateWithAttachedInput($targetWindow.Handle)
+        Start-Sleep -Milliseconds 300
+        $foregroundProcessName = [DesktopChatUi.NativeWindow]::GetForegroundProcessName()
+    }
+}
+
+if ($foregroundProcessName -ine $ProcessName) {
+    $action = if ($NewChatOnly) { 'New chat was not clicked' } else { 'No text was inserted' }
+    $actualForeground = if ($foregroundProcessName) { $foregroundProcessName } else { '<none>' }
+    throw "The '$ProcessName' window could not be brought to the foreground (active process: '$actualForeground'; target PID: $($targetWindow.ProcessId)). $action."
+}
+
+if ($NewChatOnly) {
+    $newChatResult = Open-NewChat `
+        -WindowHandle $targetWindow.Handle `
+        -ExpectedProcessName $ProcessName
+    [pscustomobject]@{
+        processName = $targetWindow.ProcessName
+        processId = $targetWindow.ProcessId
+        title = $targetWindow.Title
+        newChatOpened = $newChatResult.Opened
+        newChatStrategy = $newChatResult.Strategy
+        newChatControlName = $newChatResult.ControlName
+    } | ConvertTo-Json -Compress
+    exit 0
 }
 
 $focusResult = Set-ChatComposerFocus `
@@ -481,6 +870,21 @@ if ($null -eq $inputStrategy) {
     }
 }
 
+$submissionResult = $null
+$completionResult = $null
+if ($SubmitAndWait) {
+    $submissionResult = Start-ChatSubmission `
+        -WindowHandle $targetWindow.Handle `
+        -FocusResult $focusResult
+
+    $completionResult = Wait-ForChatResponseCompletion `
+        -WindowHandle $targetWindow.Handle `
+        -Stopwatch $submissionResult.Stopwatch `
+        -TimeoutSeconds $ResponseTimeoutSeconds
+
+    $submissionResult.Stopwatch.Stop()
+}
+
 [pscustomobject]@{
     processName = $targetWindow.ProcessName
     processId = $targetWindow.ProcessId
@@ -493,4 +897,13 @@ if ($null -eq $inputStrategy) {
     focusedControlType = $focusResult.ControlType
     inserted = $true
     verified = $questionVerified
+    submitted = [bool]$SubmitAndWait
+    submitStrategy = if ($null -ne $submissionResult) { $submissionResult.Strategy } else { $null }
+    submitControlName = if ($null -ne $submissionResult) { $submissionResult.ControlName } else { $null }
+    generationObserved = if ($null -ne $completionResult) { $completionResult.GenerationObserved } else { $false }
+    sendReadyObserved = if ($null -ne $completionResult) { $completionResult.SendReadyObserved } else { $false }
+    completionStrategy = if ($null -ne $completionResult) { $completionResult.Strategy } else { $null }
+    startedAtUtc = if ($null -ne $submissionResult) { $submissionResult.StartedAtUtc.ToString('o') } else { $null }
+    completedAtUtc = if ($null -ne $completionResult) { $completionResult.CompletedAtUtc.ToString('o') } else { $null }
+    responseMs = if ($null -ne $completionResult) { [long]$completionResult.ResponseMs } else { $null }
 } | ConvertTo-Json -Compress

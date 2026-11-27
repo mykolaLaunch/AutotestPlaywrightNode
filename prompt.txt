@@ -1,0 +1,597 @@
+поменяй условия прохождения кейса 2 в chat-entity-profile.json чтоб подходило под такой ответ
+
+Answer: As the QA automation lead for the Puzzle Harbor project, Alex Carter's main responsibilities include:
+1. **Managing QA Automation**: He oversees the QA automation for the release cycle, ensuring that the end-to-end automated regression suite is maintained effectively for core gameplay, store flow, onboarding, and rewards [C2].
+2. **Release Readiness Evaluations**: Alex conducts release readiness reviews, which involve evaluating the stability of features and documenting the release checklist used for candidate sign-off [C5].
+3. **Crash Triage**: He leads crash triage efforts, linking crash clusters to automation failures, and differentiating between product issues and flaky or infrastructure-related problems [C1][C2].
+4. **Weekly Summaries and Documentation**: Alex is responsible for producing weekly QA summaries for leadership, which should connect test outcomes to their potential impact on players. He also documents test plans that include defining release gating criteria and outlining manual fallback scenarios [C2][C4][C9].
+5. **Improving Test Stability**: He works on improving test stability and minimizing noisy failures, ensuring that meaningful test coverage is maintained without hiding real product issues with retries [C2][C6].
+6. **Collaboration and Communication**: Alex participates in various meetings, such as the weekly QA sync, to present the status of automation efforts, report on blockers, and share the latest updates on release readiness [C1][C3][C10].
+These responsibilities highlight Alex's critical role in not only enhancing automation processes but also ensuring that the release is adequately assessed for quality and stability.
+
+Сделай проверку степов включаемой по флагу
+дефолтно не проверять
+Entity profile validation: 2 error(s).
+- Expected answerLog.steps to be non-empty.
+
+- Expected answerLog.steps to be non-empty.
+- Expected at least one step with retrieveKind=entity_profile.
+
+- Expected at least one step with retrieveKind=entity_profile.
+
+
+посмотри файлы AI_EVAL_README.md и AI_CHAT_CONTEXT.md для понимания контекста.
+Follow AGENTS.md
+Проведем эксперимент.
+ты можешь просканировать файл Swagger UI.html и прочитать какие есть в проекте ендпойнты с примерами запросов и ответов?
+
+I need a testing-oriented summary of the application in E:\LaunchAi for future AI agents.
+Before writing anything, inspect the repository and propose:
+- which files/folders you need to read
+- which parts of the app seem most relevant for testing
+- which output documents should be created
+
+Do not create files yet.
+Follow AGENTS.md.
+
+1. создавай docs/testing-summary.md и docs/project-summary.md в папке E:\Launch\playwright_node\docs
+2.docs/api-overview.md  уже есть в папке E:\Launch\playwright_node\docs
+
+Важное замечание : тесты в tests/Unit/, tests/Integration/, tests/E2E/ не нужно проверять и читать. У меня свой отдельный проект с тестами
+План выполнять без этого.
+
+Прочти файл docs/example/example-plan.md
+если есть вопросы то задавай сразу перед началом анализа и генерации плана.
+Прочти еще раз проект в E:\LaunchAi и сделай docs/project-summary-updated.md по схеме описанной в docs/example/example-plan.md
+Не спеши, если это займет много времени то я никуда не тороплюсь, сейчас качество в приоритете над скоростью.
+
+по пункту 10 файла docs/project-summary-updated.md
+тесты сейчас в текущем тестовом проекте в папке tests
+пункт 12
+это не нужно -- OAuth flows and token refresh for Google/Slack.
+              - Connector instance CRUD and enable/disable.
+посмотри файлы и AI_CHAT_CONTEXT.md, docs/testing-summary.md, docs/project-summary-updated.md для понимания контекста.
+Follow AGENTS.md
+Продолжаем эксперимент по созданию codex-based системы тестирования.
+Суть такова: Нужно сделать следующую вещь мы делаем систему в которой ты codex должен будешь выступать не разработчиком а именно тестировщиком приложения
+которое находится в папке E:\LaunchAi
+Подключать конектора я буду сам вручную.
+В текущем проекте есть уже готовые тесты в папке tests/api
+там есть функционал который позволяет отправлять на gmail, calendar, google-drive и тд новые письма, сообщения , евенты
+Необходимо сделать следующее
+1. В папке testCases создать подпапку где будут новые codex-based тест кейсы
+2. Создать тест кейс например следующей схемы отправляем мейл с тестовым содержанием(можно сгенерировать заранее в кейсе) которое описывает некое событие, дожидаемся
+
+того когда этот емейл будет принят проверяемой программой, через ендпойнт чат задаем вопрос по содержанию мейла и сам же codex читает ответ и принимает решение о том правильный он или нет.
+Продумай как реализовать функционал отправки генерации(возможно генерировать только один раз) тестового контента по назначениям
+далее как codex будет посылать запрос, получать ответ и принимать решение о том правильный ответ или нет.
+Далее результат такой проверки должен логироватся в отдельную папку.
+Общий приоритет - качество а не скорость. Избегай быстрых решений которые надо будет переделывать.
+Как такое реализовать?
+
+Ты или я неправильно поняли
+Ты предлагаешь использовать существующую LLM проверку, я хочу другого - полностью отказатся от валидаторов использовать
+ тебя а именно CLI codex.
+Надо чтоб ты запускал возможно специально подготовленную консольную команду которая запустит отправку мейла из контентом из мейла и ожидание приема.
+далее по приему запускаешь другую команду которая задаст через апи заранее подготовленный в тест-кейсе вопрос, примет ответ и запишет его во временный файл(или ты прочитаешь ответ из консоли?)
+Потом ты сравниваешь контент из емейла и полученный ответ и принимаешь решение о том правильно или нет.
+такая должна быть общая архитектура, как такое сделать.
+Подумай как сделать такое?
+
+С какой целью делаем такое  - groundTruth (краткая выжимка фактов из письма для LLM‑судьи) почему нельзя читать сразу body (статический контент письма)
+для упрощения с человеческой стороны нужно чтоб все запускалось одной командой
+потому что тестов будет в будущем много и множественные команды для каждого теста приведут к беспорядку.
+Пример запускаем одну команду и в кейсе читаемом codex есть инструкции какие команды и в каком порядке запускать это может быть компромиссом.
+
+В чем смысл такого ожидания? -  ingestWaitMs (опционально; default 3000)
+
+ты опять не понял : это не надо  Judge with LLM (EVAL_LLM_URL/API_KEY/MODEL) using body as ground truth.
+надо так
+Надо чтоб ты запускал возможно специально подготовленную консольную команду которая запустит отправку мейла из контентом из мейла и ожидание приема.
+далее по приему запускаешь другую команду которая задаст через апи заранее подготовленный в тест-кейсе вопрос, примет ответ и запишет его во временный файл(или ты прочитаешь ответ из консоли?)
+Потом ты сравниваешь контент из емейла и полученный ответ и принимаешь решение о том правильно или нет.
+Ты перед этим предложил архитектуру для такого надо так а не по ключу.
+
+надо изменить следующее в тест кейсе
+body письма должен быть больше и подробнее раза в 2-3
+также в кейсе под отдельным ключом должна идти команда для запуска
+
+
+очень хорошо
+только все тексты таких писем должны быть на английском языке и задаваемые вопросы тоже.
+
+где находится исполняемый командой код
+второй момент и запиши это в контекст все создаваемые тобой файлы должны быть добавлены к гиту
+
+мне не совсем нравится архитектура codex-based тестов.
+Все в одном файле.
+Будут добавлятся новые тесты и все это станет очень сложным и неподдерживаемым
+посмотри еще раз AGENTS.md для того что я планирую такая архитектура никак не подходит
+что можно сделать? один исполняемый командой файл для каждого типа тестов или более сложный конструктор из классов и метдов для более гибкой сборки тестов под кейсы?
+
+делай по первому подходу также дополни AGENTS.md и другие инструкции чтоб всегда придерживатся единой архитектуры
+кейсы пока держим по отдельности
+
+как можно протестировать ендпойнты GET /health, GET /admin/connectors/definitions, POST /admin/connectors/rescan
+начнем с этого
+я разблокировал тесты
+
+нужно добавить тест действующий по следующему сценарию -
+Create a new folder
+Put a file into that folder
+Add that folder to the Connector
+Confirm that the file is ingested
+Change the name of the folder on the file system
+Put a new file into that folder
+See if that new file is ingested into the application
+как такое сделать?
+
+Придержуйся архитектуры: Тест-репозиторий-валидатор
+Как поменять конектор
+SELECT ci.* FROM ops.connector_instance AS ci
+таблица где находятся инстансы конекторов
+там есть запись
+{
+"connector_instance": [
+	{
+		"id" : 1,
+		"connector_id" : "file-system",
+		"tenant_id" : "default",
+		"display_name" : "Local files",
+		"enabled" : true,
+		"settings_json" : "{\"roots\": [{\"path\": \"E:\\\\Launch\\\\playwright_node\\\\TestFilesDirectory\\\\\"}, {\"path\": \"E:\\\\Launch\\\\playwright_node\\\\secrets\\\\\"}], \"recursive\": true, \"maxNodesCount\": 100000, \"excludePatterns\": [\"~$*\", \"*.tmp\", \".DS_Store\"], \"includePatterns\": [\"*.pdf\", \"*.doc\", \"*.docx\", \"*.xlsx\", \"*.xls\", \"*.csv\", \"*.pptx\", \"*.ppt\", \"*.txt\", \"*.log\", \"*.md\", \"*.json\", \"*.xml\", \"*.yml\", \"*.yaml\", \"*.html\", \"*.jpg\", \"*.jpeg\", \"*.png\", \"*.gif\", \"*.bmp\", \"*.tif\", \"*.tiff\", \"*.webp\", \"*.svg\"], \"maxFileSizeBytes\": 52428800, \"maxRetryDelaySeconds\": 60}",
+		"created_utc" : "2026-04-09T19:24:21.059Z",
+		"updated_utc" : "2026-04-10T15:37:29.339Z",
+		"error" : null,
+		"status" : "Ok"
+	}
+]}
+Главное здесь "connector_id" : "file-system",
+папки добавляются через этот элемент
+[{\"path\": \"E:\\\\Launch\\\\playwright_node\\\\TestFilesDirectory\\\\\"}, {\"path\": \"E:\\\\Launch\\\\playwright_node\\\\secrets\\\\\"}]
+апи теперь 'https://localhost:5198';
+переделай тест с учетом этих изменений
+
+
+Привет
+посмотри тесты в спеке tests/api/gmail_tests.spec.ts
+посмотри как там организована работа с neo4j
+Нужно сделать тесты для проверки базы neo4j для спека tests/api/local_files_tests.spec.ts
+тесты должны быть аналогичными к уже существующим тестам которые проверяют базу postgres
+Придержуйся архитектуры тест-репозиторий-валидатор для того чтоб можно было легче переиспользовать функции
+
+теперь нужны neo4j аналоги для спека google_drive_tests.spec.ts
+
+теперь нужны neo4j аналоги для спека slack_tests.spec.ts
+
+посмотри спек tests/api/local_files_tests.spec.ts
+нужен автотест локальных файлов
+сценарий такой.
+1.мы создаем новый текстовый файл с неким контентом
+2. проверяем что файл прочитало и есть записи в обеих базах
+3. изменяем контент файла и смотрим что в базах есть обновления
+придержуйся архитектуры тест-репозиторий-валидатор
+
+тест упал с такими сообщениями
+Error: DB rowCount did not increase for external_id=E:\Launch\playwright_node\TestFilesDirectory\pw-local-file-update-flow-2026-04-28T13-57-36-640Z.txt: before=1, after=1.
+DB latest id did not increase for external_id=E:\Launch\playwright_node\TestFilesDirectory\pw-local-file-update-flow-2026-04-28T13-57-36-640Z.txt: before=1522, after=1522.
+Neo4j rowCount did not increase for externalId=E:\Launch\playwright_node\TestFilesDirectory\pw-local-file-update-flow-2026-04-28T13-57-36-640Z.txt: before=1, after=1.
+Neo4j rawVersionId did not increase for externalId=E:\Launch\playwright_node\TestFilesDirectory\pw-local-file-update-flow-2026-04-28T13-57-36-640Z.txt: before=85829, after=85829.
+нужно проверять updated_time в базе postgres
+также попробуй извлекать контент по сущности из Neo4j и проверять какой есть а ккой должен быть.
+если есть вопросы то задавай
+
+опиши подробно алгоритм действий и проверок, что делаем и какие ожидаемые результаты
+
+я не знаю ответ на этот вопрос - " Какой именно узел/поле в Neo4j считать эталонным контентом для local-file (Chunk.text, RawItem.content, другое)? Сейчас сделал универсальный поиск по связанным узлам, но лучше закрепить конкретный источник, чтобы тест был
+                                      максимально стабильным."
+
+тест упал так
+
+Created file: E:\Launch\playwright_node\TestFilesDirectory\pw-local-file-update-flow-2026-04-28T14-31-11-065Z.txt
+  1) tests\api\local_files_tests.spec.ts:212:7 › Local files tests › Local file create and update should be reflected in DB and Neo4j @local-files @regression @local-files @dynamic @update-flow
+
+    error: column ri.updated_time does not exist
+
+       at ..\src\db\DBTool.ts:39
+
+      37 |     await client.connect();
+      38 |     try {
+    > 39 |       const { rows } = await client.query<T>(sql);
+         |                        ^
+      40 |       return rows;
+      41 |     } finally {
+      42 |       await client.end();
+        at E:\Launch\playwright_node\node_modules\pg\lib\client.js:631:17
+        at RawItemRepository.selectAction (E:\Launch\playwright_node\src\db\DBTool.ts:39:24)
+        at RawItemRepository.getLatestBySourceAndExternalIdByUpdatedTime (E:\Launch\playwright_node\src\db\repositories\RawItemRepository.ts:158:18)
+        at LocalFilesRepository.getDbSnapshotByExternalId (E:\Launch\playwright_node\src\testing\repositories\LocalFilesRepository.ts:59:21)
+        at E:\Launch\playwright_node\tests\api\local_files_tests.spec.ts:237:33
+
+    attachment #1: console (text/plain) ────────────────────────────────────────────────────────────
+    --- Local files create-update flow test start
+    Action: create file, validate ingestion in DB+Neo4j, update file and validate new versions.
+    Created file: E:\Launch\playwright_node\TestFilesDirectory\pw-local-file-update-flow-2026-04-28T14-31-11-065Z.txt
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: console_stdout (text/plain) ─────────────────────────────────────────────────────
+    --- Local files create-update flow test start
+    Action: create file, validate ingestion in DB+Neo4j, update file and validate new versions.
+    Created file: E:\Launch\playwright_node\TestFilesDirectory\pw-local-file-update-flow-2026-04-28T14-31-11-065Z.txt
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+
+error: column ri.updated_time does not exist
+здесь структура записи в базе postgres
+{
+"raw_item": [
+	{
+		"id" : 1523,
+		"tenant_id" : "default",
+		"source" : "file-system",
+		"source_account" : "E:\\Launch\\playwright_node\\TestFilesDirectory\\",
+		"external_id" : "E:\\Launch\\playwright_node\\TestFilesDirectory\\pw-local-file-update-flow-2026-04-28T14-31-11-065Z.txt",
+		"external_thread" : "E:\\Launch\\playwright_node\\TestFilesDirectory",
+		"created_utc" : "2026-04-28T14:31:11.067Z",
+		"updated_utc" : "2026-04-28T14:31:15.831Z",
+		"is_deleted" : false,
+		"instance_id" : 16
+	}
+]}
+
+
+Проверь тесты в папке E:\LaunchAi\tools\Bench
+Составь подробное описание их алгоритмов работы и сохрани его в файл E:\Launch\playwright_node\new_tests.txt
+
+надо изменить тест Mixed context + external knowledge cases, нужно убрать оттуда проверку citations
+эти проверки тоже убери, функционал поменялся и они неактуальны
+Expected retrieval to include data items for mixed context answers.
+- Expected retrieval to include chunks for mixed context answers.
+- Expected stepResults to include data items for mixed context answers.
+
+Привет
+В проект который тестируется добавлен новый функционал - корпорат режим
+Инструкция в rbac_api_role_matrix.md
+Инсрукция по подключению в authorization_instruction.md
+изучи это и(если надо сам проект который находится в папке E:\LaunchAi\Project_AI )
+Потом дай заключение по тому можно ли это ватоматизировать в текущем проекте автотестов
+Не спеши, мне важнее качество чем скорость
+
+перед началом работы ответь на следующий вопрос: по какому "пути" двигатся?
+1. Вручную логинимся необходимым юзером в Keycloak и запускаем тесты для сценария нашего юзера потом перелогиниваемся и переходим другой роли.
+2. Все автоматизируется по максимуму без ручных действий
+как лучше?
+понятно начинаем двигатся по второму пути, какие добавить переменные в енв? логины юзеров? общий пароль, что еще?
+
+добавил в енв такое -
+API_BASE_URL=https://localhost:5199
+AUTH_MODE=corporate
+AUTH_TOKEN_URL=http://localhost:8080/realms/launchai/protocol/openid-connect/token
+AUTH_CLIENT_ID=launchai-client
+AUTH_SCOPE=openid
+AUTH_ADMIN_USERNAME=mykolahaidenok
+AUTH_MANAGER_USERNAME=admin2
+AUTH_USER_USERNAME=admin
+AUTH_VIEWER_USERNAME=viewer
+AUTH_DEFAULT_PASSWORD=admin
+что дальше, просто ответь
+
+1,2,3 сейчас пока есть только юзеры admin и viewer, других создам потом
+4,5 это надо уже делать походу в новых тестах или нет?
+пока просто ответь
+
+В таком случае начинаем создание новых тестов
+Начинаем из предложеного тобой AuthTokenProvider и smoke-тест
+Архитектурный слой - по максимуму используем и расширяем имеющийся функционал репозиториев и валидаторов, если нужно создаем новые
+репозитории и валидаторы под конкретные ендпойнты. Общая структура : репозиторий - тест - валидатор. В тестовых спеках никаких функций
+все в репозиториях и сервисных классах для облегчения повтоного использования и поддержки.
+Сначала создаем функционал работы c основными корпорат ендпойнтами возможно в виде : базовый абстрактный репозиторий от которого будут наследоватся остальные
+для более полного использования кода, избегания повторения и облегчения поддержки.
+Валидаторы по той же схеме.
+если есть вопросы то сперва задавай, а потом уже приступай к писанию кода
+
+очень хорошо, теперь добавь в testDescriptions подробные описания созданных тестов
+в папку context добавь summary сегодняшней работы, что сделано, на чем остановились, что планируется далее чтоб контекст не пропал
+
+
+Можно двигаться такими блоками:
+
+  1. Auth boundary без ролей
+      - protected endpoint без токена возвращает 401;
+      - protected endpoint с мусорным bearer token возвращает 401;
+      - protected endpoint с expired/invalid JWT возвращает 401, если можем стабильно получить такой токен;
+      - /auth/mode всегда Corporate;
+      - /auth/config возвращает authority и clientId.
+  2. Admin positive path
+      - GET /auth/me для admin возвращает admin;
+      - admin может читать connector definitions;
+      - admin может вызвать admin-only endpoint, например connector rescan, если операция безопасна для окружения;
+      - admin может читать users/groups/admin endpoints, если они есть и не требуют destructive setup.
+  3. RBAC negative tests через текущий баг как known issue
+      - зафиксировать отдельный draft test case: viewer_user should resolve to viewer role.
+      - пока не автоматизировать как blocking smoke, либо оставить как failing bug repro.
+      - после фикса окружения расширить: viewer не может mutation/admin endpoints, user не может admin-only, manager имеет ограниченный доступ.
+  4. Config / mapping diagnostics
+      - /auth/me для каждого тестового пользователя должен возвращать непустой roles;
+      - username/email/id в /auth/me соответствует токену;
+      - если роль отсутствует, тест должен явно указывать: “auth succeeded, role mapping failed”.
+  5. Local mode regression
+      - если можно запускать Local mode отдельно: protected endpoint в Local mode работает без JWT;
+      - /auth/mode возвращает Local;
+      - corporate auth changes не ломают старый local anonymous flow.
+  6. API-key path, если включён
+      - запрос без API key rejected;
+      - запрос с валидным API key accepted;
+      - запрос с неверным API key rejected;
+      - API key auth не даёт лишних admin permissions, если это ожидаемое поведение.
+
+  Я бы следующим сделал draft test cases для двух групп: corporate-auth-boundary.md и corporate-admin-smoke.md. Они дадут полезное покрытие, не завися от найденного бага с viewer_user -> roles: []. Потом, когда баг подтвердят/
+  починят, отдельно добавить corporate-rbac-negative.md по viewer/user/manager.
+
+  что из этого уже реализировано?
+  какие именно тесты ты предлагаешь добавить следующими?
+  Опиши что именно должен проверять каждый тест
+  обнови описания в testDescriptions/corporate_auth/corporate_auth_smoke.md
+
+  далее, у меня есть замечание по тестам в tests/api/corporate-auth.spec.ts, у них довольно малоинформативные логи
+  расширь логи чтоб было видно что мы делаем какой запрос на какой ендпойнт шлем что ожидаем получить и что приходит. Но при этом не стоит
+  полностью логировать запросы и ответы потому что они выходят слишком большими и логи станут трудночитаемыми, надо сохранить баланс между подробностью и краткостью,
+  если есть вопросы то задавай.
+
+посмотри файлы documentation/rbac_manual_test_plan.md,context/corporate-auth-work-summary-2026-05-20.md
+что можно сделать далее для расширения покрытия корпоративного режима?
+
+ответ
+• После этих двух файлов следующий разумный шаг: не сразу “вся RBAC-матрица”, а расширять покрытие слоями.
+
+  1. Read-only auth boundary pack
+
+  Самый безопасный следующий блок, потому что не зависит от viewer бага и не мутирует данные.
+
+  Проверки:
+
+  - GET /admin/instances без токена -> 401
+  - GET /admin/users без токена -> 401
+  - GET /admin/groups без токена -> 401
+  - GET /admin/audit без токена -> 401
+  - GET /prompts без токена -> 401
+  - GET /chat/sessions без токена -> 401
+
+  Цель: доказать, что Corporate mode реально закрывает основные protected endpoint groups, а не только /admin/connectors/definitions.
+
+  2. Admin read access pack
+
+  Тоже безопасный слой, требует только рабочий admin.
+
+  Проверки:
+
+  - admin GET /admin/instances -> 200
+  - admin GET /admin/users -> 200
+  - admin GET /admin/groups -> 200
+  - admin GET /admin/audit -> 200
+  - admin GET /prompts -> 200
+  - admin GET /chat/sessions -> 200
+
+  Цель: подтвердить positive path для основных групп из rbac_manual_test_plan.md, не делая destructive/mutation операций.
+
+  3. Role readiness diagnostics
+
+  Перед полноценной RBAC-матрицей надо отдельно проверить, какие роли реально готовы в окружении.
+
+  Проверки:
+
+  - получить token для admin, manager, user, viewer, если env есть;
+  - вызвать /auth/me;
+  - сравнить effective roles с ожидаемой ролью;
+  - логировать результат как environment readiness.
+
+  Цель: не смешивать “RBAC endpoint сломан” и “роль в Keycloak/LocalApi не настроена”. Сейчас это уже выявило bug-кандидат по viewer_user -> roles: [].
+
+  4. Fallback auth endpoints
+
+  Из TC-RBAC-002:
+
+  - GET /category-automations
+  - GET /settings/llm/providers
+  - GET /oauth/status/{state}
+
+  Проверки:
+
+  - без токена -> 401
+  - с валидным токеном -> 200
+
+  Цель: проверить RequireAuthenticatedUser на endpoint’ах без явной granular policy.
+
+  5. Connector RBAC pack
+
+  Это ближайший meaningful RBAC слой после auth smoke.
+
+  Проверки:
+
+  - GET /admin/instances:
+      - admin/manager -> 200
+      - user/viewer -> ожидаемо по matrix, скорее 403
+  - POST /admin/connectors/rescan:
+      - admin -> 2xx, если rescan безопасен для окружения
+      - manager/user/viewer -> 403
+  - GET /admin/instances/{id}/access:
+      - admin -> 200
+      - остальные -> 403
+
+  Цель: покрыть TC-RBAC-006/007, но сначала лучше взять read/access checks, а destructive delete оставить позже.
+
+  6. Users / Groups admin boundaries
+
+  После manager/user readiness.
+
+  Проверки:
+
+  - GET /admin/users:
+      - admin -> 200
+      - manager -> 200
+      - user/viewer -> 403
+  - POST /admin/users/{id}/deactivate:
+      - admin -> 2xx
+      - manager/user/viewer -> 403
+  - GET /admin/groups:
+      - admin/manager -> 200
+      - user/viewer -> 403
+  - POST/PUT/DELETE /admin/groups:
+      - admin -> 2xx
+      - manager/user/viewer -> 403
+
+  Цель: закрыть P0 из TC-RBAC-010/011.
+
+  7. SCIM отдельным контуром
+
+  SCIM не стоит смешивать с JWT RBAC.
+
+  Проверки:
+
+  - regular JWT на /scim/v2/Users -> 401/403
+  - regular JWT на /scim/v2/Groups -> 401/403
+  - SCIM bearer token -> 2xx
+
+  Цель: подтвердить, что SCIM живёт на ScimBearer, а не на обычных ролях.
+
+  Моя рекомендация по порядку: сначала сделать draft artifact qa/test-cases/corporate-rbac-readonly.md, потом реализовать Read-only auth boundary pack и Admin read access pack. Это даст быстрый прирост покрытия Corporate mode
+  без зависимости от текущего viewer бага и без риска повредить данные.
+
+нужно создать функционал который может отправлять следующее и дальнейшие промпты в один и тот же чат
+Стандартные запросы есть например в tests/api/chat-general-knowledge.spec.ts
+как работает отправка в тот же чат -
+
+после переключения на корпорат режим перестали работать тесты связанные с чатом
+здесь есть инструкция по исправлению
+Причина падения: POST /chat теперь не анонимный. В backend он помечен [Authorize(Policy = "ChatWrite")] в src/Api/LocalApi/Controllers/ChatController.cs:124. В Corporate mode DualMode выбирает JWT bearer или API key, а
+  ChatWrite требует permission chat:write в src/Platform/Auth/AuthServiceExtensions.cs:232. По матрице доступ к /chat есть у admin, manager, user, но нет у viewer: rbac_api_role_matrix.md:133.
+
+  Что обновить в tests/api/chat-general-knowledge.spec.ts:
+
+  1. Добавить загрузку env и auth imports:
+
+  import { AuthRole } from '../../src/api/models/auth';
+  import { AuthTokenProvider } from '../../src/testing/auth/AuthTokenProvider';
+  import { loadEnvOnce } from '../../src/testing/utils/envLoader';
+
+  loadEnvOnce();
+
+  const apiBaseUrl = process.env.API_BASE_URL ?? 'https://localhost:5199';
+  const chatAuthRole = (process.env.CHAT_AUTH_ROLE ?? 'user') as AuthRole;
+
+  2. Внутри теста получать токен и создавать ChatRepository с bearer token:
+
+  const tokenProvider = new AuthTokenProvider(request);
+  const roleToken = await tokenProvider.getToken(chatAuthRole);
+
+  const chatRepo = new ChatRepository(request, apiBaseUrl)
+    .withBearerToken(roleToken.accessToken);
+
+  3. Не использовать viewer для POST /chat. Для этих тестов нужен пользователь с chat:write: user, manager или admin. Практичный вариант для старта:
+
+  CHAT_AUTH_ROLE=admin
+
+  или лучше завести отдельного чистого Keycloak-пользователя с ролью user и указать:
+
+  CHAT_AUTH_ROLE=user
+  AUTH_USER_USERNAME=<user-with-user-role>
+  AUTH_USER_PASSWORD=<password>
+
+  4. Убедиться, что .env содержит те же auth-переменные, которые уже использует corporate-auth.spec.ts: AUTH_TOKEN_URL, AUTH_CLIENT_ID, AUTH_SCOPE, AUTH_<ROLE>_USERNAME, пароль роли или AUTH_DEFAULT_PASSWORD.
+  5. Перед массовым запуском проверить auth отдельно:
+
+  npx playwright test tests/api/corporate-auth.spec.ts --reporter=line --output test-results-corporate-auth
+
+  6. Потом запускать chat spec:
+
+  npx playwright test tests/api/chat-general-knowledge.spec.ts --reporter=line
+
+  Дополнительно стоит сделать общий helper для chat-спеков, потому что chat-entity-profile.spec.ts и chat-mixed-retrieval.spec.ts имеют тот же паттерн new ChatRepository(...) без токена. Минимально достаточно вынести “получить
+  token и вернуть authenticated ChatRepository” в src/testing/auth или src/testing/repositories, чтобы не копировать auth-код в каждый spec.
+Для начала сделай отдельный тестовый спек в котором будем пробовать исправленные тесты
+Если есть вопросы то сначала задавай а потом действуй
+
+переходим к следующему этапу.
+Нужен эще один спек по приципу работы похожий на tests/api/chat-general-knowledge-authenticated.spec.ts
+Только здесь мы будем проверять качество обработки файла testTable/CPS-- Los Angeles, USA 1-3 June 2026(1).xlsx
+который уже загружен в приложение.
+Нужны тесты которые задают вопрос в чат и проверяют ответ по ключевым словам по принципу похожему на тот что используется в chat-general-knowledge-authenticated.spec.ts
+тест кейсы для покрытия уже есть в файле testTable/cps-los-angeles-qase-import.csv
+Перед тем как приступать к работе опиши что ты понял и задавай вопросы
+
+ты возможно неправильно понял, в файле с кейсами находятся кейсы для импорта в qase их нужно прочитать,
+1. сначала изучи файл testTable/CPS-- Los Angeles, USA 1-3 June 2026(1).xlsx потом файл с тест кейсами для импорта, потом подготовь кейсы
+2. не строгой по всем словам, а “минимум N из M”
+3. сделай для начла пробный спек из 5 кейсов
+
+нужно расширить параметризированный тест chat-cps-los-angeles-authenticated.spec.ts
+сама идея правильная но надо во первых вынести кейсы что сейчас в CpsLosAngelesCase в отдельный файл в папку E:\Launch\playwright_node\testCases
+далее надо создать кейсы для остальных тестов из testTable/cps-los-angeles-qase-import.csv файл  testTable/CPS-- Los Angeles, USA 1-3 June 2026(1).xlsx
+который будем проверять уже загружен в приложение. необходимо его тебе еще раз изучить для лучшего понимания того что проверяем и какие должны быть ожидаемые результаты
+Перед началом работы задавай вопросы
+
+
+1. все кейсы в один файл формата джейсон.
+2. применяй тот же тип и в будущем наверное все тесты связанные с проверкой ответов из чата надо привести к единому стандарту архитектуры кейсов и флоу
+3. только то что предполагает задавать вопросы и проверять полученные ответы.
+4. все верно.
+5. сначала подготовь таблицу резюме в отдельном файле в папке testTable
+переделай то же самое но на основе файла testTable/tabletestCases-qase-import_big.csv
+теперь переделай спек и добавь новые кейсы по этому документу
+перед началом работы задавай вопросы
+1. джейсон создавай как сейчас в const cases: CpsLosAngelesCase[]
+
+2. все 78
+3. формат как в const cases: CpsLosAngelesCase[]
+4. пока что только rule-based
+5.пока ограничиться npm run typecheck/проверкой компиляции
+
+необходимо
+
+необходимо подготовить summary по всем фактам из файла testTable/CPS-- Los Angeles, USA 1-3 June 2026(1).xlsx
+цель этого - скормить готовый файл локальной модели в LM studio и применить это для проверки правильности полученных ответов.
+Сделай txt файл в таком формате
+id\название тест кейса
+вопрос задаваемый в тесте
+факты извлеченные тобой
+перед началом работы задавай вопросы
+1. да в папку testTable
+2. из testTable/tabletestCases-qase-import_big.csv
+3. все 78 кейсов для начала
+4. думаю что предложенный формат подходит
+5. все на английском
+
+необходимо дополнить стратегию проверок результатов вполученных в ответах при прогоне тестов из tests/api/chat-cps-los-angeles-authenticated.spec.ts
+общая идея такова : применение локальной модели запущеной в LM Studio для проверок ответов в тех тестах где они не проходят проверку фактами из тест-кейса
+Необходимо
+1. Сделать репозиторий который будет взаимодействовать с локально запущеной на этом жэе компьютере LM studio где предварительно загружена та или иная модель.
+2. написать инструкцию как сделать так чтоб запущеная через LM studio модель знала нужные факты по каждому кейсу и на основании чег она будет выносить суждения.
+Какой путь здесь лучше? Загрузить модель руками в чат ей добавить файл testTable/cps-los-angeles-lm-studio-facts-summary.txt и потом она по идее должна будет знать контекст?
+Или модифицировать кейсы и добавить туда новый раздел условно называемый - "известные факты по кейсу". И в случае если не проходят проверки по фактам на суждение в LM studio
+где предварительно загружена модель отправлять вопрос, полученый ответ, набор фактов и просить дать ответ(желательно только correct\incorrect) и использовать это как вторую проверку?
+дай мне план по реализации всего этого и задавай уточняющие вопросы
+
+1. можно и нужно расширить формат CpsLosAngelesCase полем knownFacts?: string[]
+2. в зависимости от настройки в системных конфигах .env LM_STUDIO_ENABLED=true\false
+3.  падать по исходным fact errors но с логированием того что пробовали проверить через LM Studio но она недоступна
+4. по этому вопросу отдельно ответь: как это скажется на скорости проверок? сильно ли замедлит?
+5. Я думаю что не надо но можно просто логировать.
+6. уточение: результат будет выводится в Allure Report и надо чтоб логи были удобными и понятными для него
+если процес не сильно  не замелится то делай так {"verdict":"correct","reason":"..."} и пусть reason логируется, 3-20 минут все равно быстрее чем проверять вручную
+Отвечаю на твой последний вопрос: пусть запрос в LM Studio идет в любом случае
+Если есть вопросы то задавай, если нет то приступай к реализации, не спеши, хороший результат с возможностью простой поддержки и расширения мне важнее скорости
+
+получилось в целом хорошо но теперь надо добавить еще одну мелочь
+Здесь пример взятый из отчета allure
+Error: Expected at least 3 matched facts, got 2. Missing: departure 18:00 (Departure Time: 18:00 | departure 18:00 | depart 18:00 | departs at 18:00 | 18:00 | 6:00 PM); planning timing caveat (planning | accurate at time of planning | published itinerary | itinerary confirmation)
+Answer contains forbidden phrase: 11:59
+LM Studio fallback verdict: incorrect. Reason: The actual answer invents specific dates (June 1, 2026; June 2, 2026) and times (11:59 PM) not supported by the known facts (Arrival time: 09:00; Departure time: 18:00).
+
+expect(received).toHaveLength(expected)
+
+Expected length: 0
+Received length: 3
+Received array:  ["Expected at least 3 matched facts, got 2. Missing: departure 18:00 (Departure Time: 18:00 | departure 18:00 | depart 18:00 | departs at 18:00 | 18:00 | 6:00 PM); planning timing caveat (planning | accurate at time of planning | published itinerary | itinerary confirmation)", "Answer contains forbidden phrase: 11:59", "LM Studio fallback verdict: incorrect. Reason: The actual answer invents specific dates (June 1, 2026; June 2, 2026) and times (11:59 PM) not supported by the known facts (Arrival time: 09:00; Departure time: 18:00)."]
+
+ужно чтоб между LM Studio fallback verdict:.... и expect(received).toHaveLength(expected) был показан набор фактов примененный для инструкций LM Studio

@@ -349,7 +349,7 @@ Post-run manual verdict (required):
 - Do this **every time** without waiting for a reminder.
 
 Git discipline:
-- **All files created by Codex must be added to git** unless the user explicitly says otherwise.
+- **All files created by Codex must be added to git** excluding files from .gitignore or the user explicitly says otherwise.
 
 ---
 

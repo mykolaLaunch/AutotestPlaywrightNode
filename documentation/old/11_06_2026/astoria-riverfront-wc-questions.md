@@ -1,0 +1,33 @@
+﻿# Astoria Riverfront WC Cases 2 - Questions
+
+- Show me details for "Astoria Riverfront and Architectural Heritage Walk".
+- What programs are available in Astoria, Oregon?
+- What programs are scheduled in Astoria in June?
+- Is "Astoria Riverfront and Architectural Heritage Walk" currently active/open/available?
+- Summarize the program "Astoria Riverfront and Architectural Heritage Walk".
+- How many people are confirmed on "Astoria Riverfront and Architectural Heritage Walk"?
+- How many guests are booked on the Astoria Riverfront program in Astoria?
+- How many programs is Robin Morse Edwards booked on in June?
+- Is the "Astoria Riverfront and Architectural Heritage Walk" fully booked?
+- Is Robin Morse Edwards booked on "Astoria Riverfront and Architectural Heritage Walk"?
+- What programs is Robin Morse Edwards booked on in Astoria, Oregon?
+- Is Robin Morse Edwards currently sailing?
+- Show me all bookings for Robin Morse Edwards in June.
+- Give me all participants booked on "Astoria Riverfront and Architectural Heritage Walk".
+- Show me details for the port Astoria.
+- What attractions are available in Astoria?
+- What events or programs are connected to Astoria?
+- Who is the contact for Astoria port operations?
+- Show me logbook entries for Robin Morse Edwards.
+- What recent requests does Robin Morse Edwards have?
+- What preferences do we know for Robin Morse Edwards?
+- Has Robin Morse Edwards previously requested anything related to Astoria?
+- What are the operating hours for venues today?
+- Show me today's dining menus.
+- What are today's Chef's Daily Specials?
+- What time is Marina Restaurant open today?
+- Give me the full participant list for "Astoria Riverfront and Architectural Heritage Walk".
+- Show me bookings for "Fake Test Program 123".
+- Is John Testperson booked on any Astoria program?
+- Show me bookings for the Astoria program.
+- How many people are booked, and who are they, for "Astoria Riverfront and Architectural Heritage Walk"?

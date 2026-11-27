@@ -1,0 +1,68 @@
+{
+  "fixtureSnapshotConfirmed": false,
+  "arms": {
+    "counts-on": {
+      "configurationConfirmed": false,
+      "recordCountsEnabled": true,
+      "structuredCollections": ["apartments", "events", "port-visits", "logbooks"],
+      "valueAliases": { "Type": { "FA": "Fitness Activity", "DE": "Destination Experience" } },
+      "serverBuild": {
+        "commit": "72aa97f2c95aa3d7aeb60afc1ede85a872d21818",
+        "evidence": "REPLACE with evidence from the running server build/deployment"
+      }
+    },
+    "counts-off": {
+      "baseURL": "http://localhost:5298",
+      "configurationConfirmed": false,
+      "recordCountsEnabled": false,
+      "structuredCollections": [],
+      "serverBuild": {
+        "commit": "72aa97f2c95aa3d7aeb60afc1ede85a872d21818",
+        "evidence": "REPLACE with actual counts-off server build evidence"
+      }
+    },
+    "undeclared-events": {
+      "baseURL": "http://localhost:5398",
+      "configurationConfirmed": false,
+      "recordCountsEnabled": true,
+      "structuredCollections": ["apartments", "port-visits", "logbooks"],
+      "serverBuild": {
+        "commit": "72aa97f2c95aa3d7aeb60afc1ede85a872d21818",
+        "evidence": "REPLACE with actual undeclared-events server build evidence"
+      }
+    },
+    "unified": {
+      "baseURL": "http://localhost:5498",
+      "configurationConfirmed": false,
+      "recordCountsEnabled": true,
+      "structuredCollections": ["apartments", "events", "port-visits", "logbooks"],
+      "valueAliases": { "Type": { "FA": "Fitness Activity", "DE": "Destination Experience" } },
+      "unifiedAgentEnabled": true,
+      "unifiedFollowUpEnabled": true,
+      "searchProvider": "openai",
+      "toolApi": "responses",
+      "serverBuild": {
+        "commit": "72aa97f2c95aa3d7aeb60afc1ede85a872d21818",
+        "evidence": "REPLACE with actual unified server build evidence"
+      }
+    }
+  },
+  "users": {
+    "A": {
+      "role": "admin",
+      "userEntityId": "REPLACE_AUTH_ME_ID_FOR_ADMIN",
+      "grantsConfirmed": false,
+      "allowedInstanceIds": ["REPLACE_CONFIRMED_INSTANCE_ID"],
+      "allowedScopeIds": ["REPLACE_CONFIRMED_SCOPE_ID"],
+      "authorEntityIds": []
+    },
+    "B": {
+      "role": "user",
+      "userEntityId": "REPLACE_AUTH_ME_ID_FOR_USER",
+      "grantsConfirmed": false,
+      "allowedInstanceIds": ["REPLACE_CONFIRMED_INSTANCE_ID"],
+      "allowedScopeIds": ["REPLACE_CONFIRMED_SCOPE_ID"],
+      "authorEntityIds": []
+    }
+  }
+}

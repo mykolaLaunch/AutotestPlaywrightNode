@@ -1,0 +1,164 @@
+Current state before reboot
+===========================
+
+Repository:
+E:\Launch\playwright_node
+
+Main project referenced for implementation context:
+E:\LaunchAi\Project_AI
+
+What was analyzed
+-----------------
+
+Reviewed the change documentation:
+- documentation/08.06.2026/new-functionality-overview.md
+- documentation/08.06.2026/playwright-api-db-automation-guide.md
+- documentation/08.06.2026/minimal-smoke-manual-test-plan.md
+
+Reviewed existing Playwright architecture examples:
+- tests/api/chat-cps-los-angeles-authenticated.spec.ts
+- tests/api/external-ai.spec.ts
+- tests/api/admin-health-connectors.spec.ts
+- tests/api/corporate-auth.spec.ts
+- tests/api/slack_tests.spec.ts
+
+Reviewed existing helper structure:
+- src/api/repositories/*
+- src/testing/repositories/*
+- src/testing/validators/*
+- src/db/DBTool.ts
+- src/db/repositories/RawItemRepository.ts
+- src/neo4j/Neo4jTool.ts
+- src/neo4j/Neo4jDataItemRepository.ts
+
+Reviewed relevant main-project source code:
+- E:\LaunchAi\Project_AI\src\Api\LocalApi\Controllers\NameSearchBenchController.cs
+- E:\LaunchAi\Project_AI\src\Api\LocalApi\Controllers\ConnectorsAdminController.cs
+- E:\LaunchAi\Project_AI\src\Services\Launch.Ai.Services.Connectors.WorldCentral\WorldCentralPlugin.cs
+
+Important findings
+------------------
+
+1. /bench/name:
+- Endpoint is POST /bench/name.
+- It requires policy RetrievalAdmin.
+- It returns 404 when Retrieval:RerankerTelemetry is false.
+- Empty or blank name returns 400 with "name is required".
+- Positive tests should run with admin auth.
+- Negative auth tests should run with a non-admin role such as viewer or user.
+
+2. Default known title:
+- CPS Los Angeles can be used as the default known-title lookup target.
+- Automation should keep this value in one easy-to-change place, preferably an env-backed config or one test-data constant.
+- Suggested defaults:
+  - SEARCH_BY_NAME_KNOWN_TITLE = CPS Los Angeles
+  - SEARCH_BY_NAME_EXPECTED_TERMS = CPS,Los Angeles
+
+3. World Central:
+- Connector id is world-central.
+- Display name is World Central.
+- settingsSchema.jsonSchema is returned as a JSON string and must be parsed before checking properties.endpoints.
+- Current endpoint ids use underscores:
+  - ports
+  - ports_visits
+  - events
+  - logbooks
+  - surveys
+  - apartments
+  - persons_residents
+  - persons_passengers
+  - operating_hours
+- Stale hyphenated ids should not be used in new tests.
+
+4. Test execution scope agreed so far:
+- First implementation should be read-only for connector data.
+- Do not create, update, enable, disable, rescan, or sync connector instances in the first wave.
+- World Central data is assumed to already exist in Postgres and Neo4j, though exact volume may vary by environment.
+
+What was created
+----------------
+
+1. Draft QA test cases:
+qa/test-cases/search-by-name-world-central-smoke.md
+
+Contains 8 draft test cases:
+- SBN-API-001: Non-admin user cannot access /bench/name
+- SBN-API-002: Admin receives validation error for empty /bench/name query
+- SBN-API-003: Admin can find the default known title through /bench/name
+- SBN-API-004: /bench/name respects source filters
+- WC-CONTRACT-001: World Central connector definition is available
+- WC-CONTRACT-002: World Central settings schema exposes v1.5 endpoint defaults
+- WC-DB-001: World Central endpoint scopes and raw items exist in Postgres
+- WC-NEO4J-001: World Central DataItems and chunks exist for new endpoints in Neo4j
+
+2. Qase import CSV:
+documentation/08.06.2026/search-by-name-world-central-qase-import.csv
+
+CSV columns:
+- case id
+- title
+- priority
+- type
+- scope
+- preconditions
+- steps
+- expected result
+- automation candidate
+- notes
+
+Validation already done:
+- CSV was parsed with PowerShell Import-Csv.
+- It contains 8 rows.
+
+Git state for created artifacts
+-------------------------------
+
+These files were added to git index:
+- qa/test-cases/search-by-name-world-central-smoke.md
+- documentation/08.06.2026/search-by-name-world-central-qase-import.csv
+
+This file should also be added to git index after it is saved:
+- documentation/08.06.2026/instruction.txt
+
+Next recommended step after reboot
+----------------------------------
+
+1. Check git state:
+   git status --short
+
+2. Review the draft test cases:
+   qa/test-cases/search-by-name-world-central-smoke.md
+
+3. If the user approves the cases, start implementing automation in the existing architecture:
+   - thin specs only
+   - API calls in repository classes
+   - DB calls in DB/Neo4j repository classes
+   - assertions in validator classes
+   - no helper functions inside specs
+
+Recommended first implementation files:
+- src/api/repositories/NameSearchBenchRepository.ts
+- src/testing/repositories/AuthenticatedNameSearchBenchRepository.ts
+- src/testing/validators/SearchByNameValidator.ts
+- src/testing/validators/WorldCentralConnectorDefinitionValidator.ts
+- tests/api/search-by-name.spec.ts
+- tests/api/world-central-contracts.spec.ts
+
+Recommended second implementation files:
+- src/db/repositories/WorldCentralRawItemRepository.ts
+- src/neo4j/WorldCentralDataItemRepository.ts
+- src/testing/validators/WorldCentralIngestionValidator.ts
+- tests/api/world-central-ingestion.spec.ts
+
+Open decisions / questions
+--------------------------
+
+1. Which non-admin role should be the default for /bench/name negative auth?
+   Suggested default: viewer, fallback to user if viewer env is unavailable.
+
+2. Should DB tests fail when one of surveys, apartments, or operating_hours is missing, or should they report missing seeded data separately from product failure?
+
+3. Should chat E2E tests be added later?
+   Suggested answer: yes, but only after API and DB smoke tests are stable, because chat checks may be less deterministic.
+
+Do not proceed to automated test implementation until the user approves the draft test cases or explicitly says to proceed.

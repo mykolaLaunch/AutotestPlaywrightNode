@@ -1,0 +1,236 @@
+﻿Подробное описание алгоритмов тестов в E:\LaunchAi\tools\Bench
+
+1) Что это за тесты
+- Это не Playwright-набор, а консольный C# benchmark-харнесс для проверки качества tool-calling LLM-агента поиска.
+- Основной поток запускается через Program.cs: ParseArgs -> new BenchmarkHarness(config) -> Run().
+- Поддерживаются провайдеры: Gemini, OpenAI, OpenRouter.
+- Источники тестовых запросов: queries.json.
+- Источники мок-ответов инструментов: mock-data.json.
+
+2) Архитектура исполнения
+- BenchmarkHarness (оркестратор): прогоняет запросы по провайдерам и тирами (Tier 1/2/3), собирает результаты, печатает отчет, пишет JSON/JUnit, считает exit code.
+- QueryEvaluator (оценщик): вычисляет критерии PASS/WARN/FAIL.
+- MockResultGenerator: генерирует детерминированные mock tool results (или noisy-режим с шумом/пустыми выдачами).
+- PromptLoader: собирает system prompt из файлов шаблонов (или fallback на встроенный prompt).
+- Providers (Gemini/OpenAI/OpenRouter): приводят единый Conversation к API конкретного провайдера.
+
+3) Алгоритм загрузки конфигурации и датасета
+3.1 ParseArgs (BenchmarkHarness.ParseArgs)
+- Читает API-ключи из ENV или CLI.
+- Определяет:
+  - provider(s) (gemini/openai/openrouter/both/all/список)
+  - tier (0=all, 1,2,3)
+  - suite/category/query/runs
+  - output/output-junit/compare/fail-threshold/fail-on-regression
+  - режимы live/noisy-mocks/context-budget/prompt-source/prompt-dir
+- Формирует список queries:
+  - custom query, либо
+  - path-specific prompt-source (collection/single/sequential), либо
+  - suite (например core), либо
+  - все preset queries.
+- Применяет category-фильтр по label.
+
+3.2 QueryData (Queries.cs)
+- Ленивая загрузка queries.json из кандидатов путей.
+- Формирует:
+  - PresetQueries
+  - CategorizerTestSet
+  - выборки по category/suite/noData.
+
+4) Общий рантайм-алгоритм Run()
+- Валидирует, что для выбранных провайдеров присутствуют ключи.
+- Печатает конфиг запуска.
+- Делает warmup каждого провайдера.
+- Если включен --categorizer: запускает отдельный режим классификатора (см. раздел 8).
+- Иначе:
+  - Итерирует по каждому query.
+  - Для каждого provider и каждого run (1..N):
+    - Tier 1 (если tier=0/1)
+    - Tier 2 (если tier=0/2)
+    - Tier 3 (если tier=0/3)
+    - Любая ошибка в конкретном тира сохраняется как BenchmarkResult.Error, прогон продолжается.
+- После всех запусков:
+  - PrintComparisonReport
+  - WriteJsonOutput (если --output)
+  - Write JUnit (если --output-junit)
+  - RunComparison с baseline (если --compare)
+  - ComputeExitCode
+
+5) Tier 1 (single-turn smoke) — пошаговый алгоритм
+- Собирает prompt: PromptLoader.BuildSystemPrompt(config, providerVariant).
+- Создает Conversation(system+user query).
+- Делает ровно один вызов provider.SendTurnAsync.
+- Печатает turn result (text/tool calls/finish reason/tokens).
+- Оценивает через QueryEvaluator.EvaluateTier1:
+  - Produces tool calls
+  - (для collection) Parallel tool calls
+  - Argument quality (валидный JSON, непустой query)
+  - Limit compliance (пределы limit)
+  - Plan text (минимум 30 символов reasoning)
+  - Well-formed JSON
+  - Date range completeness (bounded temporal query -> fromDate + toDate)
+  - Filter quality (person/source/channel фильтры)
+- Возвращает BenchmarkResult с latency/tokens/scores/tool calls.
+
+6) Tier 2 (multi-turn replay) — ключевой алгоритм
+6.1 Подготовка
+- Определяет тип запроса:
+  - collection (IsCollectionQuery)
+  - sequential (IsSequentialQuery)
+  - single (если не collection и не sequential)
+- Устанавливает maxTurns:
+  - single: 3
+  - sequential: 5
+  - collection: 4
+
+6.2 Цикл turn=1..maxTurns
+- Вызывает provider.SendTurnAsync.
+- Сохраняет latency, usage, tool calls, thought summary, last text.
+- Если model вернула 0 tool calls:
+  - Считается natural stop.
+  - Завершает цикл.
+- Иначе для каждого tool call:
+  - Получает result:
+    - live mode: POST {backend}/debug/tool
+    - mock mode: MockResultGenerator.GenerateMockResult
+  - Добавляет tool result в Conversation.
+  - Наращивает оценку context tokens: toolResult.Length / 4.
+- Budget контроль:
+  - Hard stop при >=85% context budget.
+  - Soft nudge при >=70%: system-mid сообщение с просьбой завершаться.
+- Collection nudge:
+  - Один раз после первого turn для collection query добавляет system-mid сообщение:
+    требование сделать parallel follow-ups по каждой выявленной теме.
+
+6.3 Пост-оценка Tier 2
+- QueryEvaluator.EvaluateMultiTurn проверяет:
+  - Search diversity (поиск rephrased duplicates; Jaccard >= 0.6)
+  - Для collection:
+    - Nudge response (минимум 2 follow-ups)
+    - Topic coverage по темам, извлеченным из turn1 tool results
+      - PASS: >= max(2, ceil(topics*0.4))
+      - WARN: >= max(1, ceil(topics*0.25))
+      - FAIL: ниже
+    - Follow-up limits (ожидается limit=6)
+  - Для single/sequential:
+    - Sequential reasoning
+    - Entity resolution usage
+    - Tool selection
+    - Для sequential:
+      - Dependency chain (новые значимые слова в следующем поиске)
+      - Anti-rephrase (shared significant words >30% = FAIL)
+      - Learned reasoning (по thought summary)
+    - Zero-result retry (после "No results found." должен быть новый, нерефразированный поиск)
+  - Общие:
+    - Stopping behavior (финальный turn без tool calls и с текстом)
+    - Total tool calls range:
+      - single: 1..8
+      - collection: 3..15
+    - Turn efficiency:
+      - single PASS<=2, WARN<=3
+      - sequential PASS<=4, WARN<=5
+      - collection PASS<=3, WARN<=4
+    - Date range
+    - Calendar tool selection
+    - Filter quality
+- Печатает non-PASS diagnostic thoughts.
+
+7) Tier 3 (streaming latency)
+- Собирает Conversation как в Tier 1.
+- Вызывает provider.SendStreamingAsync.
+- Снимает метрики:
+  - TTFT (time to first token)
+  - TTFTC (time to first tool call)
+  - total stream duration
+  - timestamps tool call arrival (если >1)
+- Для качества применяет тот же EvaluateTier1 к streamed turn.
+- Возвращает BenchmarkResult со StreamingMetrics.
+
+8) Режим Categorizer (--categorizer)
+- Для каждого query из test set и для каждого провайдера (и run):
+  - Грузит categorizer prompt.
+  - provider.SendCategorizerAsync.
+  - ParseCategoryFromResponse (JSON parse -> embedded JSON -> regex fallback).
+- Считает метрики:
+  - per-classification accuracy
+  - per-query modal accuracy
+  - all-correct queries
+  - consistency across runs (если runs>1)
+  - latency P50/P99/mean
+  - confusion matrix
+  - per-category accuracy
+- Целевые пороги:
+  - accuracy >=98%
+  - modal accuracy >=99%
+  - consistency >=95% (для multi-run)
+  - P50 <400ms, P99 <800ms
+
+9) Алгоритм mock-результатов
+9.1 Чистая генерация
+- Для resolve_entity:
+  - Сопоставляет names с ключами из mock-data entities.
+- Для search/list_items:
+  - Извлекает query + фильтры (sources, dataItemTypes, authorEmail).
+  - Идет по routes в порядке объявления, первое совпадение побеждает.
+  - Route matching учитывает:
+    - context gates (calendar/slack)
+    - excludeFilters
+    - keywords / excludeKeywords
+    - matchListItems / matchEmpty / matchAuthorEmail
+  - Возвращает либо route.result, либо section/key из mock-data.
+  - Иначе genericFallbackTemplate.
+
+9.2 Noisy mocks
+- Детерминированный seed по hash(query):
+  - ~15% шанс вернуть "No results found." (кроме resolve_entity)
+  - добавляет 1-2 нерелевантных элемента.
+
+9.3 Нормализация формата
+- Приводит mock-вывод к production-подобному виду:
+  - "Found N items" -> "Found N results"
+  - "N. [type] ..." -> "- [Source/date] ..."
+
+10) Алгоритм определения PASS/WARN/FAIL и exit code
+10.1 Подсчет статусов
+- Собирает все score-строки из успешных BenchmarkResult.
+- Считает pass/warn/fail + errorCount.
+
+10.2 Fail threshold (опционально)
+- Если передан --fail-threshold JSON:
+  - Ищет FAIL, попавшие в allowlist (queryLabel + optional criterion).
+  - Исключает allowlisted из effectiveFailCount.
+  - Дополнительно может ограничивать maxWarnings.
+
+10.3 Regression gate
+- Если --compare + --fail-on-regression и найдено regressionCount>0:
+  - exit code = 2.
+
+10.4 Базовое правило
+- Без threshold: exit code 1, если есть любой FAIL или Error, иначе 0.
+- С threshold: exit code 1, если превышены maxFailures/maxWarnings или есть Error.
+
+11) Сравнение с baseline (--compare)
+- Загружает baseline JSON.
+- Нормализует статусы к PASS/WARN/FAIL.
+- Сравнивает по ключу (queryLabel, tier, criterion):
+  - ухудшение severity -> regression
+  - улучшение severity -> improvement
+  - та же severity, но хуже распределение (больше WARN/FAIL) -> flakier regression
+- Печатает детальный diff и итог regressions/improvements.
+
+12) Выходные артефакты
+- Консольный benchmark report (пер-провайдер, multi-provider comparison, latency/tokens/streaming).
+- JSON-отчет (--output).
+- JUnit XML (--output-junit).
+- В сравнении с baseline: блок regression report.
+
+13) Важные пороги (EvaluationThresholds)
+- Rephrase: Jaccard >= 0.6.
+- Anti-rephrase fail: shared words > 30%.
+- Max search limit: 25.
+- Follow-up limit (collection): 6.
+- Nudge min follow-ups: 2.
+- Plan text min length: 30 chars.
+- Budget soft/hard: 70% / 85%.
+
+Итог: тесты в Bench реализуют сценарный, метрико-ориентированный алгоритм проверки качества tool-calling поведения LLM (а не проверку UI), с детерминированной эмуляцией данных, path-aware логикой многошаговых прогонов и формализованными критериями качества/регрессий.

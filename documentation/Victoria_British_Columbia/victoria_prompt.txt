@@ -1,0 +1,14 @@
+Привет.
+Нужно сделать файл с тест-кейсами подобный testCases/eureka-ai-search-cases.json
+на основе вопросов и ответов из файла -
+только пока что без проверки дополнительных данных
+Тест кейсы должны быть пригодны для использования в тесте tests/api/universal-answer-quality.spec.ts
+Если есть вопросы то задава сначала
+
+на основании файла Results/victoria_12_06/external-ai-search-answer-quality-run-2026-06-12T16-18-29-711Z.md
+надо составить отчет на пободобии Results/result_example.md
+готовый результат поставь в Results/victoria_12_06
+
+надо на основе файла documentation/Victoria_British_Columbia/cases_v2.md
+создать .csv файл по структуре аналогичный файлу documentation/external_AI_Search/eureka_test_cases_expected_results.csv
+готовый файл положи в папку documentation/Victoria_British_Columbia

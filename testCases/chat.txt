@@ -1,0 +1,92 @@
+"caseId": "L-01",
+"question": "When does the ship arrive in Eureka?",
+"expectedResult": "11 June, 09:00hrs",
+
+"caseId": "L-01",
+"question": "When does the ship arrive in Vancouver on the 14–15 July call?",
+"expectedResult": "14 July 2026, 9:00 AM",
+
+"caseId": "L-02",
+"question": "What time is all aboard in Eureka?",
+"expectedResult": "20:30hrs, Friday 12 June",
+
+"caseId": "L-04",
+"question": "How far is the dock from town in Eureka?",
+"expectedResult": "Within walking distance",
+
+"caseId": "L-04",
+"question": "Where is the ship berthed in Vancouver?",
+"expectedResult": "Canada Place, 999 Canada Pl, Vancouver",
+
+"caseId": "L-08",
+"question": "What currency is used in Eureka?",
+"expectedResult": "U.S. Dollar (USD)",
+
+"caseId": "T-01",
+"question": "What is the nearest airport to Vancouver port?",
+"expectedResult": "Vancouver International Airport (YVR)",
+
+"caseId": "T-02",
+"question": "Is there an airport near Eureka?",
+"expectedResult": "ACV, 15 mi / 24 km away",
+
+"caseId": "T-04",
+"question": "What is the cost of an airport sedan from YVR to the ship?",
+"expectedResult": "$140, capacity 2 passengers, 2 luggage",
+
+"caseId": "T-08",
+"question": "Where can I rent a car in Eureka?",
+"expectedResult": "Enterprise (530 B St) or Hertz (110 5th St)",
+
+"caseId": "DE-09",
+"question": "What experience has the earliest booking deadline in Eureka?",
+"expectedResult": "EKA-01 & EKA-04 — deadline 27 May",
+
+"caseId": "DE-14",
+"question": "What experience is not for people with mobility issues in Eureka?",
+"expectedResult": "All EKA experiences carry this restriction",
+
+"caseId": "DE-16",
+"question": "Which experience includes lunch in Eureka?",
+"expectedResult": "EKA-01 — sandwich lunch at Burlington Visitors Center",
+
+"caseId": "D-01",
+"question": "What DYOD options are available in Eureka?",
+"expectedResult": "Haunted History Walk, Carriage Tour, Carson Mansion, Harbor Cruise, Redwood Scenic Drive, Street Art Walk",
+
+"caseId": "A-01",
+"question": "What are the main attractions in Eureka?",
+"expectedResult": "Carson Mansion, Sequoia Park Zoo, Dick Taylor Chocolate, Humboldt Botanical Garden",
+
+"caseId": "A-01",
+"question": "What are some signature activities in Vancouver?",
+"expectedResult": "Cycling the Stanley Park seawall, exploring the Granville Island Public Market, or browsing international brands and local design along Robson and Alberni Streets",
+
+"caseId": "A-02",
+"question": "What major sporting event is happening in Vancouver in July 2026?",
+"expectedResult": "FIFA World Cup matches at BC Place",
+
+"caseId": "R-01",
+"question": "Is Vancouver known for fine dining?",
+"expectedResult": "Yes — the city is known for dining on Michelin-recognized cuisine",
+
+"caseId": "R-03",
+"question": "Is there a brewery in Eureka?",
+"expectedResult": "Lost Coast Brewery & Café — 617 4th Street",
+
+"caseId": "R-02",
+"question": "Where can I eat oysters in Eureka?",
+"expectedResult": "Jack's Seafood and/or Humboldt Bay Provisions and/or Oyster Farming and Tasting",
+
+"caseId": "SH-04",
+"question": "Is there a local market in Eureka?",
+"expectedResult": "4th Street Mercantile — 30+ local vendors",
+
+"caseId": "SH-02",
+"question": "Is there an antique shop in Eureka?",
+"expectedResult": "Old Town Antiques — 318 F Street",
+
+"caseId": "E-06",
+"question": "Can I snorkel in Eureka?",
+"expectedResult": "No results expected — not offered; should not hallucinate",
+

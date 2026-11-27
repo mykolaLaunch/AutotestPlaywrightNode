@@ -1,0 +1,474 @@
+{
+  "source": "documentation/october/02/api-playwright-handoff-2026-10-02.md",
+  "status": "Source handoff inventory; no new requirements",
+  "cases": [
+    {
+      "id": "O02-04",
+      "title": "New category submission and Other origin separation",
+      "priority": "P1",
+      "scope": "Desktop multipart capture",
+      "automationCandidate": true,
+      "preconditions": "Isolated environment: DesktopApp Feedback:EndpointUrl points to a test multipart receiver whose request body can be inspected. Main chat and Sidecar each have a completed answer. Do not use the production feedback endpoint.",
+      "stepsAndExpected": "\n1. From Settings → Provide Feedback, submit reports for the two supplied new categories and Other, one at a time. Description: QA-OCT02 feedback category check. Inspect the receiver report JSON part.\n\n   Expected: report.category exactly equals the selected label; origin is settings-general. A 2xx receiver response closes the dialog as a successful submission.\n\n2. On the main-chat answer submit Safety or content concern and then Other. In Sidecar submit Other. Compare report parts.\n\n   Expected: category is preserved without renaming. Other is distinguished by origin: chat-message / sidecar-message / settings-general. Message reports carry sessionId/messageId for the selected answer.\n\nSettings categories to submit\n\n```text\nSomething I like or works well\nSuggestion or feature request\nOther\n```\n\nMultipart report fields\n\n```text\ncategory: selected display label\ndescription: QA-OCT02 feedback category check\norigin: settings-general | chat-message | sidecar-message\n```\n\n",
+      "prompts": [],
+      "queries": []
+    },
+    {
+      "id": "O02-05",
+      "title": "Counts disabled: ordinary listing and honest completeness",
+      "priority": "P1",
+      "scope": "Corporate API / shared DataItem fixtures",
+      "automationCandidate": true,
+      "preconditions": "On a separate LocalApi profile omit RecordCountsEnabled and StructuredFieldCollections or set false and []; restart LocalApi. More than 25 apartments are visible. The database query uses the same access rights.",
+      "stepsAndExpected": "\n1. Run the database query. In a new chat send the five-example prompt, then the count prompt.\n\n   Expected: Ordinary listing works without errors caused by new parameters; examples belong to apartments.\n\n2. Compare the count answer with the database total; save the answer and available diagnostics.\n\n   Expected: No new COUNT block or extended countOnly catalog appears. Without an exhaustive count the answer describes found records and incomplete coverage. A capped result of 25 must not be called the exact total. The changelog documents a known flag-off wording problem; reproducing it is Fail, not Blocked.",
+      "prompts": [
+        "@include:world-central Show five apartments from the apartments collection, without any date filter.",
+        "@include:world-central How many apartments are there in the apartments collection in total? Do not apply a date filter."
+      ],
+      "queries": [
+        {
+          "label": "Neo4j total",
+          "language": "cypher",
+          "text": "MATCH (d:DataItem)\nWHERE d.source = 'world-central' AND d.collectionId = 'apartments'\n  AND ((($allowedInstanceIds IS NULL OR d.instanceId IN $allowedInstanceIds)\n  AND ($allowedScopeIds IS NULL OR d.scopeId IS NULL OR d.scopeId IN $allowedScopeIds))\n  OR ($userEntityId IS NOT NULL AND d.ownerId = $userEntityId))\nRETURN count(DISTINCT d) AS expected_total;"
+        }
+      ]
+    },
+    {
+      "id": "O02-06",
+      "title": "Exact total beyond retrieval limits without chunk duplication",
+      "priority": "P1",
+      "scope": "Corporate API / shared DataItem fixtures",
+      "automationCandidate": true,
+      "preconditions": "Updated LocalApi and DesktopApp; an active accessible world-central connector; Retrieval:RecordCountsEnabled=true; required collections declared in StructuredFieldCollections. Configure Neo4j access parameters as described in the shared setup. Chat uses internal retrieval. Missing required fixture means Blocked. More than 25 apartments are visible; at least one record has multiple chunks.",
+      "stepsAndExpected": "\n1. Run both queries; record N and confirm N>25 and a multi-chunk record exists.\n\n   Expected: The fixture is suitable; no multi-chunk record means the duplication check is Blocked.\n\n2. Send the supplied prompt in a new chat. Compare the answer with the database.\n\n   Expected: The answer states exactly N, without approximately or a 25/100 cap; each record is counted once. Count-only may have zero citations/chunks; this is not an error or missing data.",
+      "prompts": [
+        "@include:world-central How many apartments are there in the apartments collection in total? Count every record visible to me, without any date filter."
+      ],
+      "queries": [
+        {
+          "label": "Neo4j total",
+          "language": "cypher",
+          "text": "MATCH (d:DataItem)\nWHERE d.source = 'world-central' AND d.collectionId = 'apartments'\n  AND ((($allowedInstanceIds IS NULL OR d.instanceId IN $allowedInstanceIds)\n  AND ($allowedScopeIds IS NULL OR d.scopeId IS NULL OR d.scopeId IN $allowedScopeIds))\n  OR ($userEntityId IS NOT NULL AND d.ownerId = $userEntityId))\nRETURN count(DISTINCT d) AS expected_total;"
+        },
+        {
+          "label": "Neo4j multi-chunk fixture",
+          "language": "cypher",
+          "text": "MATCH (d:DataItem)\nWHERE d.source = 'world-central' AND d.collectionId = 'apartments'\n  AND ((($allowedInstanceIds IS NULL OR d.instanceId IN $allowedInstanceIds)\n  AND ($allowedScopeIds IS NULL OR d.scopeId IS NULL OR d.scopeId IN $allowedScopeIds))\n  OR ($userEntityId IS NOT NULL AND d.ownerId = $userEntityId))\nMATCH (d)-[:HAS_CHUNK]->(c:Chunk)\nWITH d, count(c) AS chunks WHERE chunks > 1\nRETURN d.externalId, d.title, chunks ORDER BY chunks DESC LIMIT 10;"
+        }
+      ]
+    },
+    {
+      "id": "O02-07",
+      "title": "OR within one field and AND across different fields",
+      "priority": "P1",
+      "scope": "Corporate API / shared DataItem fixtures",
+      "automationCandidate": true,
+      "preconditions": "Updated LocalApi and DesktopApp; an active accessible world-central connector; Retrieval:RecordCountsEnabled=true; required collections declared in StructuredFieldCollections. Configure Neo4j access parameters as described in the shared setup. Chat uses internal retrieval. Missing required fixture means Blocked. Stored field labels are exactly Bedrooms and Deck; values 2, 3 and 7 exist. Check the vocabulary.",
+      "stepsAndExpected": "\n1. Check the vocabulary and run the query for Bedrooms 2 or 3 together with Deck 7; record N.\n\n   Expected: Values exist and N>0. If Deck is stored differently, adapt the full label/value in both prompt and query and record the substitution.\n\n2. Send the supplied prompt in a new chat and compare the total.\n\n   Expected: The count equals N: (Bedrooms=2 OR Bedrooms=3) AND Deck=7. Other decks and bedroom values are excluded; duplicate records are not summed.",
+      "prompts": [
+        "@include:world-central How many apartments in the apartments collection match these fields: Bedrooms: 2; Bedrooms: 3; Deck: 7? Repeated Bedrooms values mean OR; Deck is an additional AND filter. Do not apply a date filter."
+      ],
+      "queries": [
+        {
+          "label": "Neo4j field vocabulary",
+          "language": "cypher",
+          "text": "MATCH (d:DataItem)\nWHERE d.source = 'world-central' AND d.collectionId = 'apartments'\n  AND ((($allowedInstanceIds IS NULL OR d.instanceId IN $allowedInstanceIds)\n  AND ($allowedScopeIds IS NULL OR d.scopeId IS NULL OR d.scopeId IN $allowedScopeIds))\n  OR ($userEntityId IS NOT NULL AND d.ownerId = $userEntityId))\nMATCH (d)-[:HAS_CHUNK]->(c:Chunk)\nUNWIND split(c.text, '\\n') AS line\nWITH d, trim(line) AS line WHERE line CONTAINS ':'\nWITH d, trim(split(line, ':')[0]) AS label,\n     trim(substring(line, size(split(line, ':')[0]) + 1)) AS value\nRETURN label, value, count(DISTINCT d) AS records\nORDER BY label, records DESC, value;"
+        },
+        {
+          "label": "Neo4j expected total",
+          "language": "cypher",
+          "text": "MATCH (d:DataItem)\nWHERE d.source = 'world-central' AND d.collectionId = 'apartments'\n  AND ((($allowedInstanceIds IS NULL OR d.instanceId IN $allowedInstanceIds)\n  AND ($allowedScopeIds IS NULL OR d.scopeId IS NULL OR d.scopeId IN $allowedScopeIds))\n  OR ($userEntityId IS NOT NULL AND d.ownerId = $userEntityId))\n  AND EXISTS {\n    MATCH (d)-[:HAS_CHUNK]->(c:Chunk)\n    UNWIND split(c.text, '\\n') AS line\n    WITH trim(line) AS line\n    WHERE line CONTAINS ':' AND toLower(trim(split(line, ':')[0])) = 'bedrooms'\n      AND toLower(trim(substring(line, size(split(line, ':')[0]) + 1))) IN [\"2\", \"3\"]\n    RETURN 1\n  }\n  AND EXISTS {\n    MATCH (d)-[:HAS_CHUNK]->(c:Chunk)\n    UNWIND split(c.text, '\\n') AS line\n    WITH trim(line) AS line\n    WHERE line CONTAINS ':' AND toLower(trim(split(line, ':')[0])) = 'deck'\n      AND toLower(trim(substring(line, size(split(line, ':')[0]) + 1))) IN [\"7\"]\n    RETURN 1\n  }\nRETURN count(DISTINCT d) AS expected_total;"
+        }
+      ]
+    },
+    {
+      "id": "O02-08",
+      "title": "Five listed examples do not replace the exact total",
+      "priority": "P1",
+      "scope": "Corporate API / shared DataItem fixtures",
+      "automationCandidate": true,
+      "preconditions": "Updated LocalApi and DesktopApp; an active accessible world-central connector; Retrieval:RecordCountsEnabled=true; required collections declared in StructuredFieldCollections. Configure Neo4j access parameters as described in the shared setup. Chat uses internal retrieval. Missing required fixture means Blocked. More than five records have Bedrooms: 2.",
+      "stepsAndExpected": "\n1. Run the query and record N>5. In a new chat ask for five examples and the full total.\n\n   Expected: The answer separates exact total N from the five displayed examples.\n\n2. Open each displayed source and check Bedrooms: 2.\n\n   Expected: Five distinct records are shown and each satisfies the filter; sources do not contain other bedroom values. Five is not reported as the total.",
+      "prompts": [
+        "@include:world-central In the apartments collection, how many records have Bedrooms: 2? State the exact total and show only five examples. Do not apply a date filter."
+      ],
+      "queries": [
+        {
+          "label": "Neo4j expected total",
+          "language": "cypher",
+          "text": "MATCH (d:DataItem)\nWHERE d.source = 'world-central' AND d.collectionId = 'apartments'\n  AND ((($allowedInstanceIds IS NULL OR d.instanceId IN $allowedInstanceIds)\n  AND ($allowedScopeIds IS NULL OR d.scopeId IS NULL OR d.scopeId IN $allowedScopeIds))\n  OR ($userEntityId IS NOT NULL AND d.ownerId = $userEntityId))\n  AND EXISTS {\n    MATCH (d)-[:HAS_CHUNK]->(c:Chunk)\n    UNWIND split(c.text, '\\n') AS line\n    WITH trim(line) AS line\n    WHERE line CONTAINS ':' AND toLower(trim(split(line, ':')[0])) = 'bedrooms'\n      AND toLower(trim(substring(line, size(split(line, ':')[0]) + 1))) IN [\"2\"]\n    RETURN 1\n  }\nRETURN count(DISTINCT d) AS expected_total;"
+        }
+      ]
+    },
+    {
+      "id": "O02-09",
+      "title": "Numeric filter combined with text fallback",
+      "priority": "P1",
+      "scope": "Corporate API / shared DataItem fixtures",
+      "automationCandidate": true,
+      "preconditions": "Updated LocalApi and DesktopApp; an active accessible world-central connector; Retrieval:RecordCountsEnabled=true; required collections declared in StructuredFieldCollections. Configure Neo4j access parameters as described in the shared setup. Chat uses internal retrieval. Missing required fixture means Blocked. Special apartments fixture has Bedrooms: 2 and Port: Seward, Alaska, with no exact Port: Seward anywhere in the same visible collection. This tests the mechanism and does not assume real apartments have Port. Missing fields mean Blocked; do not add them to production data.",
+      "stepsAndExpected": "\n1. Check the Port vocabulary and both counters: exact Seward must be zero and mixed must be N>0.\n\n   Expected: The fixture actually requires token match only for Port.\n\n2. Send the supplied prompt in a new chat and compare the total.\n\n   Expected: The answer is N rather than an incorrect zero. If a basis is shown, Port is identified as a word/token match and Bedrooms remains exactly 2. Bedrooms: 12 records are excluded.",
+      "prompts": [
+        "@include:world-central How many apartments in the apartments collection match Bedrooms: 2; Port: Seward? Use the stored field lines and state if the port value required a word match. Do not apply a date filter."
+      ],
+      "queries": [
+        {
+          "label": "Neo4j Port vocabulary",
+          "language": "cypher",
+          "text": "MATCH (d:DataItem)\nWHERE d.source = 'world-central' AND d.collectionId = 'apartments'\n  AND ((($allowedInstanceIds IS NULL OR d.instanceId IN $allowedInstanceIds)\n  AND ($allowedScopeIds IS NULL OR d.scopeId IS NULL OR d.scopeId IN $allowedScopeIds))\n  OR ($userEntityId IS NOT NULL AND d.ownerId = $userEntityId))\nMATCH (d)-[:HAS_CHUNK]->(c:Chunk)\nUNWIND split(c.text, '\\n') AS line\nWITH d, trim(line) AS line WHERE line CONTAINS ':'\nWITH d, trim(split(line, ':')[0]) AS label,\n     trim(substring(line, size(split(line, ':')[0]) + 1)) AS value\nWHERE toLower(label) = 'port'\nRETURN label, value, count(DISTINCT d) AS records\nORDER BY label, records DESC, value;"
+        },
+        {
+          "label": "Neo4j exact Port",
+          "language": "cypher",
+          "text": "MATCH (d:DataItem)\nWHERE d.source = 'world-central' AND d.collectionId = 'apartments'\n  AND ((($allowedInstanceIds IS NULL OR d.instanceId IN $allowedInstanceIds)\n  AND ($allowedScopeIds IS NULL OR d.scopeId IS NULL OR d.scopeId IN $allowedScopeIds))\n  OR ($userEntityId IS NOT NULL AND d.ownerId = $userEntityId))\n  AND EXISTS {\n    MATCH (d)-[:HAS_CHUNK]->(c:Chunk)\n    UNWIND split(c.text, '\\n') AS line\n    WITH trim(line) AS line\n    WHERE line CONTAINS ':' AND toLower(trim(split(line, ':')[0])) = 'port'\n      AND toLower(trim(substring(line, size(split(line, ':')[0]) + 1))) IN [\"seward\"]\n    RETURN 1\n  }\nRETURN count(DISTINCT d) AS expected_total;"
+        },
+        {
+          "label": "Neo4j mixed expected total",
+          "language": "cypher",
+          "text": "MATCH (d:DataItem)\nWHERE d.source = 'world-central' AND d.collectionId = 'apartments'\n  AND ((($allowedInstanceIds IS NULL OR d.instanceId IN $allowedInstanceIds)\n  AND ($allowedScopeIds IS NULL OR d.scopeId IS NULL OR d.scopeId IN $allowedScopeIds))\n  OR ($userEntityId IS NOT NULL AND d.ownerId = $userEntityId))\n  AND EXISTS {\n    MATCH (d)-[:HAS_CHUNK]->(c:Chunk)\n    UNWIND split(c.text, '\\n') AS line\n    WITH trim(line) AS line\n    WHERE line CONTAINS ':' AND toLower(trim(split(line, ':')[0])) = 'bedrooms'\n      AND toLower(trim(substring(line, size(split(line, ':')[0]) + 1))) IN [\"2\"]\n    RETURN 1\n  }\n  AND EXISTS {\n    MATCH (d)-[:HAS_CHUNK]->(c:Chunk)\n    UNWIND split(c.text, '\\n') AS line\n    WITH trim(line) AS line\n    WHERE line CONTAINS ':' AND toLower(trim(split(line, ':')[0])) = 'port'\n      AND toLower(trim(substring(line, size(split(line, ':')[0]) + 1))) CONTAINS 'seward'\n    RETURN 1\n  }\nRETURN count(DISTINCT d) AS expected_total;"
+        }
+      ]
+    },
+    {
+      "id": "O02-10",
+      "title": "FA and Fitness Activity value aliases",
+      "priority": "P1",
+      "scope": "Corporate API / shared DataItem fixtures",
+      "automationCandidate": true,
+      "preconditions": "Updated LocalApi and DesktopApp; an active accessible world-central connector; Retrieval:RecordCountsEnabled=true; required collections declared in StructuredFieldCollections. Configure Neo4j access parameters as described in the shared setup. Chat uses internal retrieval. Missing required fixture means Blocked. events contain both Type: FA and Type: Fitness Activity. ValueAliases maps Type / FA to Fitness Activity.",
+      "stepsAndExpected": "\n1. Check the Type vocabulary and the combined count of both values. In a new chat ask about Fitness Activity.\n\n   Expected: Total N includes FA and the full label; neither spelling is omitted.\n\n2. Ask for the breakdown in a separate new chat and compare with the complete vocabulary.\n\n   Expected: FA is merged into Fitness Activity as one bucket containing both counts; other values are preserved. This check requires at most 100 distinct raw Type values.",
+      "prompts": [
+        "@include:world-central How many records in the events collection have Type: Fitness Activity, including its configured alias FA? Do not apply a date filter.",
+        "@include:world-central Count all records in the events collection and break them down by the Type field. Do not apply a date filter."
+      ],
+      "queries": [
+        {
+          "label": "Neo4j Type vocabulary",
+          "language": "cypher",
+          "text": "MATCH (d:DataItem)\nWHERE d.source = 'world-central' AND d.collectionId = 'events'\n  AND ((($allowedInstanceIds IS NULL OR d.instanceId IN $allowedInstanceIds)\n  AND ($allowedScopeIds IS NULL OR d.scopeId IS NULL OR d.scopeId IN $allowedScopeIds))\n  OR ($userEntityId IS NOT NULL AND d.ownerId = $userEntityId))\nMATCH (d)-[:HAS_CHUNK]->(c:Chunk)\nUNWIND split(c.text, '\\n') AS line\nWITH d, trim(line) AS line WHERE line CONTAINS ':'\nWITH d, trim(split(line, ':')[0]) AS label,\n     trim(substring(line, size(split(line, ':')[0]) + 1)) AS value\nWHERE toLower(label) = 'type'\nRETURN label, value, count(DISTINCT d) AS records\nORDER BY label, records DESC, value;"
+        },
+        {
+          "label": "Neo4j alias expected total",
+          "language": "cypher",
+          "text": "MATCH (d:DataItem)\nWHERE d.source = 'world-central' AND d.collectionId = 'events'\n  AND ((($allowedInstanceIds IS NULL OR d.instanceId IN $allowedInstanceIds)\n  AND ($allowedScopeIds IS NULL OR d.scopeId IS NULL OR d.scopeId IN $allowedScopeIds))\n  OR ($userEntityId IS NOT NULL AND d.ownerId = $userEntityId))\n  AND EXISTS {\n    MATCH (d)-[:HAS_CHUNK]->(c:Chunk)\n    UNWIND split(c.text, '\\n') AS line\n    WITH trim(line) AS line\n    WHERE line CONTAINS ':' AND toLower(trim(split(line, ':')[0])) = 'type'\n      AND toLower(trim(substring(line, size(split(line, ':')[0]) + 1))) IN [\"fa\", \"fitness activity\"]\n    RETURN 1\n  }\nRETURN count(DISTINCT d) AS expected_total;"
+        }
+      ]
+    },
+    {
+      "id": "O02-11",
+      "title": "Bedrooms distribution and a separate no-value bucket",
+      "priority": "P1",
+      "scope": "Corporate API / shared DataItem fixtures",
+      "automationCandidate": true,
+      "preconditions": "Updated LocalApi and DesktopApp; an active accessible world-central connector; Retrieval:RecordCountsEnabled=true; required collections declared in StructuredFieldCollections. Configure Neo4j access parameters as described in the shared setup. Chat uses internal retrieval. Missing required fixture means Blocked. Bedrooms/Deck exist and Bedrooms has at most 100 distinct values. Records without Bedrooms are required to check the missing-value tail.",
+      "stepsAndExpected": "\n1. Run the total count and distribution query; record all buckets and their sum.\n\n   Expected: The distribution sum equals the total; multi-chunk records are not duplicated.\n\n2. Send the supplied prompt in a new chat and compare every bucket.\n\n   Expected: Every bucket equals the query result; (no value) contains only records with no Bedrooms field. If none exist, check the main distribution and mark the no-value subcheck Blocked.",
+      "prompts": [
+        "@include:world-central Count every record in the apartments collection and give the full breakdown by Bedrooms, including records with no Bedrooms field. Do not apply a date filter."
+      ],
+      "queries": [
+        {
+          "label": "Neo4j total",
+          "language": "cypher",
+          "text": "MATCH (d:DataItem)\nWHERE d.source = 'world-central' AND d.collectionId = 'apartments'\n  AND ((($allowedInstanceIds IS NULL OR d.instanceId IN $allowedInstanceIds)\n  AND ($allowedScopeIds IS NULL OR d.scopeId IS NULL OR d.scopeId IN $allowedScopeIds))\n  OR ($userEntityId IS NOT NULL AND d.ownerId = $userEntityId))\nRETURN count(DISTINCT d) AS expected_total;"
+        },
+        {
+          "label": "Neo4j distribution",
+          "language": "cypher",
+          "text": "MATCH (d:DataItem)\nWHERE d.source = 'world-central' AND d.collectionId = 'apartments'\n  AND ((($allowedInstanceIds IS NULL OR d.instanceId IN $allowedInstanceIds)\n  AND ($allowedScopeIds IS NULL OR d.scopeId IS NULL OR d.scopeId IN $allowedScopeIds))\n  OR ($userEntityId IS NOT NULL AND d.ownerId = $userEntityId))\nCALL {\n  WITH d\n  OPTIONAL MATCH (d)-[h:HAS_CHUNK]->(c:Chunk)\n  WITH c, h ORDER BY h.i ASC\n  UNWIND split(coalesce(c.text, ''), '\\n') AS line\n  WITH trim(line) AS line\n  WHERE line CONTAINS ':' AND toLower(trim(split(line, ':')[0])) = 'bedrooms'\n  RETURN head(collect(trim(substring(line, size(split(line, ':')[0]) + 1)))) AS value\n}\nRETURN coalesce(value, '(no value)') AS value, count(DISTINCT d) AS records\nORDER BY records DESC, value;"
+        }
+      ]
+    },
+    {
+      "id": "O02-12",
+      "title": "Ambiguous Status does not produce a blended exact total",
+      "priority": "P1",
+      "scope": "Corporate API / shared DataItem fixtures",
+      "automationCandidate": true,
+      "preconditions": "Updated LocalApi and DesktopApp; an active accessible world-central connector; Retrieval:RecordCountsEnabled=true; required collections declared in StructuredFieldCollections. Configure Neo4j access parameters as described in the shared setup. Chat uses internal retrieval. Missing required fixture means Blocked. events have at least two full labels ending in Status that contain Cancelled; there is no exact standalone Status label that unambiguously answers the question.",
+      "stepsAndExpected": "\n1. Run the vocabulary query. In two separate new chats send the ambiguous filter and grouping prompts.\n\n   Expected: The answer requests a full label or names candidate fields. It does not assert a blended Booking/Publishing/Passenger/Program Status total as exact.\n\n2. Send the clarified Booking Status prompt in a new chat and compare with its separate count.\n\n   Expected: Only Booking Status: Cancelled is counted. If the agent resolved ambiguity itself, diagnostics must identify the concrete field; an unexplained choice is not a pass.",
+      "prompts": [
+        "@include:world-central How many records in the events collection have Status: Cancelled? Do not apply a date filter.",
+        "@include:world-central Count the events collection and break it down by Status. Do not apply a date filter.",
+        "@include:world-central How many records in the events collection have Booking Status: Cancelled? Do not apply a date filter."
+      ],
+      "queries": [
+        {
+          "label": "Neo4j vocabulary",
+          "language": "cypher",
+          "text": "MATCH (d:DataItem)\nWHERE d.source = 'world-central' AND d.collectionId = 'events'\n  AND ((($allowedInstanceIds IS NULL OR d.instanceId IN $allowedInstanceIds)\n  AND ($allowedScopeIds IS NULL OR d.scopeId IS NULL OR d.scopeId IN $allowedScopeIds))\n  OR ($userEntityId IS NOT NULL AND d.ownerId = $userEntityId))\nMATCH (d)-[:HAS_CHUNK]->(c:Chunk)\nUNWIND split(c.text, '\\n') AS line\nWITH d, trim(line) AS line WHERE line CONTAINS ':'\nWITH d, trim(split(line, ':')[0]) AS label,\n     trim(substring(line, size(split(line, ':')[0]) + 1)) AS value\nRETURN label, value, count(DISTINCT d) AS records\nORDER BY label, records DESC, value;"
+        },
+        {
+          "label": "Neo4j Booking Status total",
+          "language": "cypher",
+          "text": "MATCH (d:DataItem)\nWHERE d.source = 'world-central' AND d.collectionId = 'events'\n  AND ((($allowedInstanceIds IS NULL OR d.instanceId IN $allowedInstanceIds)\n  AND ($allowedScopeIds IS NULL OR d.scopeId IS NULL OR d.scopeId IN $allowedScopeIds))\n  OR ($userEntityId IS NOT NULL AND d.ownerId = $userEntityId))\n  AND EXISTS {\n    MATCH (d)-[:HAS_CHUNK]->(c:Chunk)\n    UNWIND split(c.text, '\\n') AS line\n    WITH trim(line) AS line\n    WHERE line CONTAINS ':' AND toLower(trim(split(line, ':')[0])) = 'booking status'\n      AND toLower(trim(substring(line, size(split(line, ':')[0]) + 1))) IN [\"cancelled\"]\n    RETURN 1\n  }\nRETURN count(DISTINCT d) AS expected_total;"
+        }
+      ]
+    },
+    {
+      "id": "O02-13",
+      "title": "Absent field and value stored under another label",
+      "priority": "P1",
+      "scope": "Corporate API / shared DataItem fixtures",
+      "automationCandidate": true,
+      "preconditions": "Updated LocalApi and DesktopApp; an active accessible world-central connector; Retrieval:RecordCountsEnabled=true; required collections declared in StructuredFieldCollections. Configure Neo4j access parameters as described in the shared setup. Chat uses internal retrieval. Missing required fixture means Blocked. events contain Nation: Indonesia and no Port value Indonesia. The first part requires apartments to have no QAAbsentField label.",
+      "stepsAndExpected": "\n1. Run the apartments/events vocabulary queries. In a new chat send the QAAbsentField prompt.\n\n   Expected: The answer explains that the field is absent and offers actual labels or clarification; it does not present zero as proven absence of records with that attribute.\n\n2. In another new chat send the Port: Indonesia prompt. Compare with the Nation count.\n\n   Expected: The answer explains that Indonesia is stored under Nation and corrects the filter or requests clarification. Any resulting total equals the Nation count, rather than zero from the wrong Port filter.",
+      "prompts": [
+        "@include:world-central How many apartments in the apartments collection have QAAbsentField: Open? Explain which stored field supports the answer. Do not apply a date filter.",
+        "@include:world-central How many records in the events collection have Port: Indonesia? Check the actual field label in the records before stating the total. Do not apply a date filter."
+      ],
+      "queries": [
+        {
+          "label": "Neo4j apartments vocabulary",
+          "language": "cypher",
+          "text": "MATCH (d:DataItem)\nWHERE d.source = 'world-central' AND d.collectionId = 'apartments'\n  AND ((($allowedInstanceIds IS NULL OR d.instanceId IN $allowedInstanceIds)\n  AND ($allowedScopeIds IS NULL OR d.scopeId IS NULL OR d.scopeId IN $allowedScopeIds))\n  OR ($userEntityId IS NOT NULL AND d.ownerId = $userEntityId))\nMATCH (d)-[:HAS_CHUNK]->(c:Chunk)\nUNWIND split(c.text, '\\n') AS line\nWITH d, trim(line) AS line WHERE line CONTAINS ':'\nWITH d, trim(split(line, ':')[0]) AS label,\n     trim(substring(line, size(split(line, ':')[0]) + 1)) AS value\nRETURN label, value, count(DISTINCT d) AS records\nORDER BY label, records DESC, value;"
+        },
+        {
+          "label": "Neo4j events vocabulary",
+          "language": "cypher",
+          "text": "MATCH (d:DataItem)\nWHERE d.source = 'world-central' AND d.collectionId = 'events'\n  AND ((($allowedInstanceIds IS NULL OR d.instanceId IN $allowedInstanceIds)\n  AND ($allowedScopeIds IS NULL OR d.scopeId IS NULL OR d.scopeId IN $allowedScopeIds))\n  OR ($userEntityId IS NOT NULL AND d.ownerId = $userEntityId))\nMATCH (d)-[:HAS_CHUNK]->(c:Chunk)\nUNWIND split(c.text, '\\n') AS line\nWITH d, trim(line) AS line WHERE line CONTAINS ':'\nWITH d, trim(split(line, ':')[0]) AS label,\n     trim(substring(line, size(split(line, ':')[0]) + 1)) AS value\nRETURN label, value, count(DISTINCT d) AS records\nORDER BY label, records DESC, value;"
+        },
+        {
+          "label": "Neo4j Nation total",
+          "language": "cypher",
+          "text": "MATCH (d:DataItem)\nWHERE d.source = 'world-central' AND d.collectionId = 'events'\n  AND ((($allowedInstanceIds IS NULL OR d.instanceId IN $allowedInstanceIds)\n  AND ($allowedScopeIds IS NULL OR d.scopeId IS NULL OR d.scopeId IN $allowedScopeIds))\n  OR ($userEntityId IS NOT NULL AND d.ownerId = $userEntityId))\n  AND EXISTS {\n    MATCH (d)-[:HAS_CHUNK]->(c:Chunk)\n    UNWIND split(c.text, '\\n') AS line\n    WITH trim(line) AS line\n    WHERE line CONTAINS ':' AND toLower(trim(split(line, ':')[0])) = 'nation'\n      AND toLower(trim(substring(line, size(split(line, ':')[0]) + 1))) IN [\"indonesia\"]\n    RETURN 1\n  }\nRETURN count(DISTINCT d) AS expected_total;"
+        }
+      ]
+    },
+    {
+      "id": "O02-14",
+      "title": "A genuine zero explains the values the field contains",
+      "priority": "P1",
+      "scope": "Corporate API / shared DataItem fixtures",
+      "automationCandidate": true,
+      "preconditions": "Updated LocalApi and DesktopApp; an active accessible world-central connector; Retrieval:RecordCountsEnabled=true; required collections declared in StructuredFieldCollections. Configure Neo4j access parameters as described in the shared setup. Chat uses internal retrieval. Missing required fixture means Blocked. apartments have Bedrooms, but neither exact value 99 nor a text value matching 99. The population is nonempty.",
+      "stepsAndExpected": "\n1. Run the vocabulary and Bedrooms: 99 count; confirm zero and that the field exists.\n\n   Expected: Zero refers to a missing value of an existing field, rather than an empty collection or absent label.\n\n2. Send the supplied prompt in a new chat.\n\n   Expected: The answer reports zero for Bedrooms: 99 and explains actual Bedrooms values from the vocabulary. It does not claim the entire collection is empty or invent Bedrooms: 99 records.",
+      "prompts": [
+        "@include:world-central How many apartments in the apartments collection have Bedrooms: 99? If none match, explain which Bedrooms values the records actually have. Do not apply a date filter."
+      ],
+      "queries": [
+        {
+          "label": "Neo4j field vocabulary",
+          "language": "cypher",
+          "text": "MATCH (d:DataItem)\nWHERE d.source = 'world-central' AND d.collectionId = 'apartments'\n  AND ((($allowedInstanceIds IS NULL OR d.instanceId IN $allowedInstanceIds)\n  AND ($allowedScopeIds IS NULL OR d.scopeId IS NULL OR d.scopeId IN $allowedScopeIds))\n  OR ($userEntityId IS NOT NULL AND d.ownerId = $userEntityId))\nMATCH (d)-[:HAS_CHUNK]->(c:Chunk)\nUNWIND split(c.text, '\\n') AS line\nWITH d, trim(line) AS line WHERE line CONTAINS ':'\nWITH d, trim(split(line, ':')[0]) AS label,\n     trim(substring(line, size(split(line, ':')[0]) + 1)) AS value\nWHERE toLower(label) = 'bedrooms'\nRETURN label, value, count(DISTINCT d) AS records\nORDER BY label, records DESC, value;"
+        },
+        {
+          "label": "Neo4j zero total",
+          "language": "cypher",
+          "text": "MATCH (d:DataItem)\nWHERE d.source = 'world-central' AND d.collectionId = 'apartments'\n  AND ((($allowedInstanceIds IS NULL OR d.instanceId IN $allowedInstanceIds)\n  AND ($allowedScopeIds IS NULL OR d.scopeId IS NULL OR d.scopeId IN $allowedScopeIds))\n  OR ($userEntityId IS NOT NULL AND d.ownerId = $userEntityId))\n  AND EXISTS {\n    MATCH (d)-[:HAS_CHUNK]->(c:Chunk)\n    UNWIND split(c.text, '\\n') AS line\n    WITH trim(line) AS line\n    WHERE line CONTAINS ':' AND toLower(trim(split(line, ':')[0])) = 'bedrooms'\n      AND toLower(trim(substring(line, size(split(line, ':')[0]) + 1))) IN [\"99\"]\n    RETURN 1\n  }\nRETURN count(DISTINCT d) AS expected_total;"
+        }
+      ]
+    },
+    {
+      "id": "O02-15",
+      "title": "Undeclared collections refuse exact field operations",
+      "priority": "P1",
+      "scope": "Corporate API / shared DataItem fixtures",
+      "automationCandidate": true,
+      "preconditions": "Updated LocalApi and DesktopApp; an active accessible world-central connector; Retrieval:RecordCountsEnabled=true; required collections declared in StructuredFieldCollections. Configure Neo4j access parameters as described in the shared setup. Chat uses internal retrieval. Missing required fixture means Blocked. On a separate profile remove only events from StructuredFieldCollections; keep world-central and apartments. Restart LocalApi. events actually contain Type: FA/Fitness Activity.",
+      "stepsAndExpected": "\n1. Save the original setting. Apply the profile without events and send the prompt in a new chat.\n\n   Expected: Retrieval does not crash. The answer explains that exact field counts are unavailable for an undeclared collection or explicitly uses a limited enumeration without claiming completeness.\n\n2. Restore the original collection list and restart LocalApi.\n\n   Expected: The setting is restored; the metadata total of all events is not presented as the exact Type-filtered total.",
+      "prompts": [
+        "@include:world-central How many records in the events collection have Type: Fitness Activity? I need an exact total, not a sample. Do not apply a date filter."
+      ],
+      "queries": [
+        {
+          "label": "Neo4j Type vocabulary",
+          "language": "cypher",
+          "text": "MATCH (d:DataItem)\nWHERE d.source = 'world-central' AND d.collectionId = 'events'\n  AND ((($allowedInstanceIds IS NULL OR d.instanceId IN $allowedInstanceIds)\n  AND ($allowedScopeIds IS NULL OR d.scopeId IS NULL OR d.scopeId IN $allowedScopeIds))\n  OR ($userEntityId IS NOT NULL AND d.ownerId = $userEntityId))\nMATCH (d)-[:HAS_CHUNK]->(c:Chunk)\nUNWIND split(c.text, '\\n') AS line\nWITH d, trim(line) AS line WHERE line CONTAINS ':'\nWITH d, trim(split(line, ':')[0]) AS label,\n     trim(substring(line, size(split(line, ':')[0]) + 1)) AS value\nWHERE toLower(label) = 'type'\nRETURN label, value, count(DISTINCT d) AS records\nORDER BY label, records DESC, value;"
+        }
+      ]
+    },
+    {
+      "id": "O02-16",
+      "title": "Date window filters record metadata",
+      "priority": "P1",
+      "scope": "Corporate API / shared DataItem fixtures",
+      "automationCandidate": true,
+      "preconditions": "Updated LocalApi and DesktopApp; an active accessible world-central connector; Retrieval:RecordCountsEnabled=true; required collections declared in StructuredFieldCollections. Configure Neo4j access parameters as described in the shared setup. Chat uses internal retrieval. Missing required fixture means Blocked. Visible events have createdAtUtc values both inside and outside September 2026; an Event Date body field is not createdAtUtc metadata. For zoneless sources compare literal UTC as configured.",
+      "stepsAndExpected": "\n1. Run the total and September queries; record Nsept and Nall and confirm 0<Nsept<Nall.\n\n   Expected: The fixture distinguishes the window from the whole collection.\n\n2. Send the supplied prompt in a new chat and compare the count.\n\n   Expected: The answer is Nsept. fromDate is inclusive and toDate exclusive. The basis is the record createdAtUtc timestamp, not dates of programs/events inside its text.",
+      "prompts": [
+        "@include:world-central How many records in the events collection have their own record timestamp from 2026-09-01T00:00:00Z inclusive to 2026-10-01T00:00:00Z exclusive? Use the metadata createdAtUtc, not an event date written in the body."
+      ],
+      "queries": [
+        {
+          "label": "Neo4j all events",
+          "language": "cypher",
+          "text": "MATCH (d:DataItem)\nWHERE d.source = 'world-central' AND d.collectionId = 'events'\n  AND ((($allowedInstanceIds IS NULL OR d.instanceId IN $allowedInstanceIds)\n  AND ($allowedScopeIds IS NULL OR d.scopeId IS NULL OR d.scopeId IN $allowedScopeIds))\n  OR ($userEntityId IS NOT NULL AND d.ownerId = $userEntityId))\nRETURN count(DISTINCT d) AS expected_total;"
+        },
+        {
+          "label": "Neo4j September events",
+          "language": "cypher",
+          "text": "MATCH (d:DataItem)\nWHERE d.source = 'world-central' AND d.collectionId = 'events'\n  AND ((($allowedInstanceIds IS NULL OR d.instanceId IN $allowedInstanceIds)\n  AND ($allowedScopeIds IS NULL OR d.scopeId IS NULL OR d.scopeId IN $allowedScopeIds))\n  OR ($userEntityId IS NOT NULL AND d.ownerId = $userEntityId))\n  AND d.createdAtUtc >= datetime('2026-09-01T00:00:00Z') AND d.createdAtUtc < datetime('2026-10-01T00:00:00Z')\nRETURN count(DISTINCT d) AS expected_total;"
+        }
+      ]
+    },
+    {
+      "id": "O02-17",
+      "title": "authorEmail is honored even with counts disabled",
+      "priority": "P1",
+      "scope": "Corporate API / shared DataItem fixtures",
+      "automationCandidate": true,
+      "preconditions": "Separate profile with RecordCountsEnabled=false. A visible apartments collection has two distinct authors including qa-oct02-author@example.test. If another source/collection has real authors, replace source/collection/email in both queries and the prompt. No authors means Blocked.",
+      "stepsAndExpected": "\n1. Find the fixture with the query and set Neo4j authorEmail and authorEntityIds parameters. Use resolved entityIds when the author can be resolved; otherwise use []. Run the count.\n\n   Expected: Author records exist, and other authors have records for the exclusion check.\n\n2. On the counts-disabled profile send the prompt in a new chat; check the author of every source.\n\n   Expected: Only records by the requested author are listed. Other authors do not appear in list_items. An empty answer for a nonempty count or ignored authorEmail is Fail. Restore the profile.",
+      "prompts": [
+        "@include:world-central Show the latest five records in the apartments collection authored by qa-oct02-author@example.test. Use authorEmail and do not apply a date filter."
+      ],
+      "queries": [
+        {
+          "label": "Neo4j author fixture",
+          "language": "cypher",
+          "text": "MATCH (d:DataItem)\nWHERE d.source = 'world-central' AND d.collectionId = 'apartments'\n  AND ((($allowedInstanceIds IS NULL OR d.instanceId IN $allowedInstanceIds)\n  AND ($allowedScopeIds IS NULL OR d.scopeId IS NULL OR d.scopeId IN $allowedScopeIds))\n  OR ($userEntityId IS NOT NULL AND d.ownerId = $userEntityId))\nOPTIONAL MATCH (d)-[:AUTHORED_BY]->(a:Entity)\nRETURN d.externalId, d.title, d.authorEmail, d.authorDisplay, d.authorUsername, collect(DISTINCT a.entityId) AS authorEntityIds\nLIMIT 40;"
+        },
+        {
+          "label": "Neo4j author expected total",
+          "language": "cypher",
+          "text": "MATCH (d:DataItem)\nWHERE d.source = 'world-central' AND d.collectionId = 'apartments'\n  AND ((($allowedInstanceIds IS NULL OR d.instanceId IN $allowedInstanceIds)\n  AND ($allowedScopeIds IS NULL OR d.scopeId IS NULL OR d.scopeId IN $allowedScopeIds))\n  OR ($userEntityId IS NOT NULL AND d.ownerId = $userEntityId))\n  AND (EXISTS { MATCH (d)-[:AUTHORED_BY]->(a:Entity) WHERE a.entityId IN $authorEntityIds RETURN 1 }\n    OR (size($authorEntityIds) = 0 AND (toLower(coalesce(d.authorEmail,'')) CONTAINS toLower($authorEmail)\n      OR toLower(coalesce(d.authorDisplay,'')) CONTAINS toLower($authorEmail)\n      OR toLower(coalesce(d.authorUsername,'')) CONTAINS toLower($authorEmail))))\nRETURN count(DISTINCT d) AS expected_total;"
+        }
+      ]
+    },
+    {
+      "id": "O02-18",
+      "title": "Counts respect instance and scope grants",
+      "priority": "P1",
+      "scope": "Corporate API / shared DataItem fixtures",
+      "automationCandidate": true,
+      "preconditions": "Updated LocalApi and DesktopApp; an active accessible world-central connector; Retrieval:RecordCountsEnabled=true; required collections declared in StructuredFieldCollections. Configure Neo4j access parameters as described in the shared setup. Chat uses internal retrieval. Missing required fixture means Blocked. Corporate users A/B have different grants to shared world-central instance/scope. A-only and shared records exist. Each user has confirmed allowedInstanceIds/allowedScopeIds/UserEntityId. Use the same data snapshot. This does not validate counts of private in-memory mail.",
+      "stepsAndExpected": "\n1. Run the total count with A parameters, then B parameters; record NA and NB and confirm they differ.\n\n   Expected: Expected totals use the exact access scope of those users; unknown allow-lists mean Blocked.\n\n2. Sign in as A and B in separate sessions. Send the same prompt as each user and compare answers.\n\n   Expected: A receives NA and B receives NB. B sees no titles/examples of inaccessible records. An unrestricted admin database count is not used as B expected result.",
+      "prompts": [
+        "@include:world-central How many apartments in the apartments collection are visible to me in total? Do not apply a date filter."
+      ],
+      "queries": [
+        {
+          "label": "Neo4j per-user total",
+          "language": "cypher",
+          "text": "MATCH (d:DataItem)\nWHERE d.source = 'world-central' AND d.collectionId = 'apartments'\n  AND ((($allowedInstanceIds IS NULL OR d.instanceId IN $allowedInstanceIds)\n  AND ($allowedScopeIds IS NULL OR d.scopeId IS NULL OR d.scopeId IN $allowedScopeIds))\n  OR ($userEntityId IS NOT NULL AND d.ownerId = $userEntityId))\nRETURN count(DISTINCT d) AS expected_total;"
+        }
+      ]
+    },
+    {
+      "id": "O02-19",
+      "title": "More than 100 values: other values differs from no value",
+      "priority": "P1",
+      "scope": "Corporate API / shared DataItem fixtures",
+      "automationCandidate": true,
+      "preconditions": "Updated LocalApi and DesktopApp; an active accessible world-central connector; Retrieval:RecordCountsEnabled=true; required collections declared in StructuredFieldCollections. Configure Neo4j access parameters as described in the shared setup. Chat uses internal retrieval. Missing required fixture means Blocked. logbooks have more than 100 distinct Port values and records with no Port; logbooks is declared. The query uses the first Port field in HAS_CHUNK.i order.",
+      "stepsAndExpected": "\n1. Run the full distribution; separately record (no value), the first 100 non-null buckets ordered by records DESC / value ASC, and the remainder sum.\n\n   Expected: There are more than 100 populated values; the others tail is positive and missing values are separate.\n\n2. Send the supplied prompt in a new chat. Compare the total, both tails and listed buckets.\n\n   Expected: Records with rare populated Port values belong to (other values), not (no value). Both tails equal the database, and listed buckets plus tails equal total. The model may shorten the display, but must not merge the tails; inspect available diagnostics for the complete output.",
+      "prompts": [
+        "@include:world-central Count every record in the logbooks collection and break the result down by Port. State separate counts for other values outside the displayed breakdown and records with no Port field. Do not apply a date filter."
+      ],
+      "queries": [
+        {
+          "label": "Neo4j logbooks total",
+          "language": "cypher",
+          "text": "MATCH (d:DataItem)\nWHERE d.source = 'world-central' AND d.collectionId = 'logbooks'\n  AND ((($allowedInstanceIds IS NULL OR d.instanceId IN $allowedInstanceIds)\n  AND ($allowedScopeIds IS NULL OR d.scopeId IS NULL OR d.scopeId IN $allowedScopeIds))\n  OR ($userEntityId IS NOT NULL AND d.ownerId = $userEntityId))\nRETURN count(DISTINCT d) AS expected_total;"
+        },
+        {
+          "label": "Neo4j full Port distribution",
+          "language": "cypher",
+          "text": "MATCH (d:DataItem)\nWHERE d.source = 'world-central' AND d.collectionId = 'logbooks'\n  AND ((($allowedInstanceIds IS NULL OR d.instanceId IN $allowedInstanceIds)\n  AND ($allowedScopeIds IS NULL OR d.scopeId IS NULL OR d.scopeId IN $allowedScopeIds))\n  OR ($userEntityId IS NOT NULL AND d.ownerId = $userEntityId))\nCALL {\n  WITH d\n  OPTIONAL MATCH (d)-[h:HAS_CHUNK]->(c:Chunk)\n  WITH c, h ORDER BY h.i ASC\n  UNWIND split(coalesce(c.text, ''), '\\n') AS line\n  WITH trim(line) AS line\n  WHERE line CONTAINS ':' AND toLower(trim(split(line, ':')[0])) = 'port'\n  RETURN head(collect(trim(substring(line, size(split(line, ':')[0]) + 1)))) AS value\n}\nRETURN coalesce(value, '(no value)') AS value, count(DISTINCT d) AS records\nORDER BY records DESC, value;"
+        }
+      ]
+    },
+    {
+      "id": "O02-20",
+      "title": "COUNT reaches the answer on an ordinary follow-up",
+      "priority": "P1",
+      "scope": "Corporate API / shared DataItem fixtures",
+      "automationCandidate": true,
+      "preconditions": "Updated LocalApi and DesktopApp; an active accessible world-central connector; Retrieval:RecordCountsEnabled=true; required collections declared in StructuredFieldCollections. Configure Neo4j access parameters as described in the shared setup. Chat uses internal retrieval. Missing required fixture means Blocked. UnifiedAgentEnabled=true and UnifiedFollowUpEnabled=true. Bedrooms 2/3 and Deck 7 exist. The first turn must return records/carry-forward, rather than only a number.",
+      "stepsAndExpected": "\n1. Run the N query for Bedrooms 2/3 and Deck 7. In a new chat send the first prompt and wait for a complete answer with sources.\n\n   Expected: The records establish apartments carry-forward context.\n\n2. Send the second prompt in the same chat; compare N and available follow_up diagnostics.\n\n   Expected: The answer uses full N for the original Bedrooms 2/3 restriction plus Deck 7, rather than only five prior sources. Zero count-only chunks do not force web retrieval. If only a fresh search ran, the ordinary-follow-up branch remains Blocked.",
+      "prompts": [
+        "@include:world-central Show five apartments in the apartments collection with Bedrooms: 2 or Bedrooms: 3. Do not apply a date filter.",
+        "And how many of those have Deck: 7 in total? Count all matching records, not just the five examples."
+      ],
+      "queries": [
+        {
+          "label": "Neo4j expected total",
+          "language": "cypher",
+          "text": "MATCH (d:DataItem)\nWHERE d.source = 'world-central' AND d.collectionId = 'apartments'\n  AND ((($allowedInstanceIds IS NULL OR d.instanceId IN $allowedInstanceIds)\n  AND ($allowedScopeIds IS NULL OR d.scopeId IS NULL OR d.scopeId IN $allowedScopeIds))\n  OR ($userEntityId IS NOT NULL AND d.ownerId = $userEntityId))\n  AND EXISTS {\n    MATCH (d)-[:HAS_CHUNK]->(c:Chunk)\n    UNWIND split(c.text, '\\n') AS line\n    WITH trim(line) AS line\n    WHERE line CONTAINS ':' AND toLower(trim(split(line, ':')[0])) = 'bedrooms'\n      AND toLower(trim(substring(line, size(split(line, ':')[0]) + 1))) IN [\"2\", \"3\"]\n    RETURN 1\n  }\n  AND EXISTS {\n    MATCH (d)-[:HAS_CHUNK]->(c:Chunk)\n    UNWIND split(c.text, '\\n') AS line\n    WITH trim(line) AS line\n    WHERE line CONTAINS ':' AND toLower(trim(split(line, ':')[0])) = 'deck'\n      AND toLower(trim(substring(line, size(split(line, ':')[0]) + 1))) IN [\"7\"]\n    RETURN 1\n  }\nRETURN count(DISTINCT d) AS expected_total;"
+        }
+      ]
+    },
+    {
+      "id": "O02-21",
+      "title": "COUNT survives a follow-up redirect to wider search",
+      "priority": "P1",
+      "scope": "Corporate API / shared DataItem fixtures",
+      "automationCandidate": true,
+      "preconditions": "Updated LocalApi and DesktopApp; an active accessible world-central connector; Retrieval:RecordCountsEnabled=true; required collections declared in StructuredFieldCollections. Configure Neo4j access parameters as described in the shared setup. Chat uses internal retrieval. Missing required fixture means Blocked. Unified follow-up is enabled. Visible apartments have Bedrooms: 2. A port context exists. Branch coverage requires responseSource=search:redirected-followup or redirect diagnostics; absence is not proof of this branch.",
+      "stepsAndExpected": "\n1. Run the Bedrooms: 2 count. In a new chat send the port-visits prompt and wait for an answer with sources.\n\n   Expected: Carry-forward exists for a different collection.\n\n2. Send the second prompt in the same chat; check redirect diagnostics and the total.\n\n   Expected: When redirected, the answer equals the fresh Bedrooms: 2 count and preserves COUNT notes. Old port context does not filter apartments. Without a redirect the answer can be checked, but redirect coverage is Blocked.",
+      "prompts": [
+        "@include:world-central Show five records from the port-visits collection for September 2026, with their stored record timestamps.",
+        "Now switch to a different topic: how many records in the apartments collection have Bedrooms: 2? Search the whole apartments collection, without any date filter or port filter."
+      ],
+      "queries": [
+        {
+          "label": "Neo4j apartments expected total",
+          "language": "cypher",
+          "text": "MATCH (d:DataItem)\nWHERE d.source = 'world-central' AND d.collectionId = 'apartments'\n  AND ((($allowedInstanceIds IS NULL OR d.instanceId IN $allowedInstanceIds)\n  AND ($allowedScopeIds IS NULL OR d.scopeId IS NULL OR d.scopeId IN $allowedScopeIds))\n  OR ($userEntityId IS NOT NULL AND d.ownerId = $userEntityId))\n  AND EXISTS {\n    MATCH (d)-[:HAS_CHUNK]->(c:Chunk)\n    UNWIND split(c.text, '\\n') AS line\n    WITH trim(line) AS line\n    WHERE line CONTAINS ':' AND toLower(trim(split(line, ':')[0])) = 'bedrooms'\n      AND toLower(trim(substring(line, size(split(line, ':')[0]) + 1))) IN [\"2\"]\n    RETURN 1\n  }\nRETURN count(DISTINCT d) AS expected_total;"
+        },
+        {
+          "label": "Neo4j port-visits fixture",
+          "language": "cypher",
+          "text": "MATCH (d:DataItem)\nWHERE d.source = 'world-central' AND d.collectionId = 'port-visits'\n  AND ((($allowedInstanceIds IS NULL OR d.instanceId IN $allowedInstanceIds)\n  AND ($allowedScopeIds IS NULL OR d.scopeId IS NULL OR d.scopeId IN $allowedScopeIds))\n  OR ($userEntityId IS NOT NULL AND d.ownerId = $userEntityId))\nRETURN count(DISTINCT d) AS expected_total;"
+        }
+      ]
+    },
+    {
+      "id": "O02-22",
+      "title": "A new topic does not inherit an old date window",
+      "priority": "P1",
+      "scope": "Corporate API / shared DataItem fixtures",
+      "automationCandidate": true,
+      "preconditions": "Updated LocalApi and DesktopApp; an active accessible world-central connector; Retrieval:RecordCountsEnabled=true; required collections declared in StructuredFieldCollections. Configure Neo4j access parameters as described in the shared setup. Chat uses internal retrieval. Missing required fixture means Blocked. For PR 393 set UnifiedAgentEnabled=true and UnifiedFollowUpEnabled=true; SearchAgent:Unified:Provider=openai with an already configured working OpenAI model; confirm tool_api=responses via server diagnostics. Selecting only the Desktop answer model is insufficient. port-visits have window records and apartments have records outside it.",
+      "stepsAndExpected": "\n1. Run the all-apartments and September-apartments counts; they must differ. In a new chat send the first three prompts sequentially.\n\n   Expected: The conversation accumulates a restricted period context with real records. Wait for each answer before the next prompt.\n\n2. Send the fourth apartments prompt in the same chat. Compare the answer and tool arguments with the full population.\n\n   Expected: The answer covers all apartments without inherited fromDate/toDate. Unneeded dates are semantically null/absent on the Responses path, not September values. Any count equals the all-record total. A provider error is an environment failure, not evidence that the fix works.",
+      "prompts": [
+        "@include:world-central Show five port-visits records whose own record timestamp is from 2026-09-01T00:00:00Z inclusive to 2026-10-01T00:00:00Z exclusive.",
+        "What ports are represented in those records?",
+        "Show two more port-visits records from that same record timestamp window.",
+        "Now a different topic: how many apartments are there in the apartments collection in total?"
+      ],
+      "queries": [
+        {
+          "label": "Neo4j all apartments",
+          "language": "cypher",
+          "text": "MATCH (d:DataItem)\nWHERE d.source = 'world-central' AND d.collectionId = 'apartments'\n  AND ((($allowedInstanceIds IS NULL OR d.instanceId IN $allowedInstanceIds)\n  AND ($allowedScopeIds IS NULL OR d.scopeId IS NULL OR d.scopeId IN $allowedScopeIds))\n  OR ($userEntityId IS NOT NULL AND d.ownerId = $userEntityId))\nRETURN count(DISTINCT d) AS expected_total;"
+        },
+        {
+          "label": "Neo4j September apartments",
+          "language": "cypher",
+          "text": "MATCH (d:DataItem)\nWHERE d.source = 'world-central' AND d.collectionId = 'apartments'\n  AND ((($allowedInstanceIds IS NULL OR d.instanceId IN $allowedInstanceIds)\n  AND ($allowedScopeIds IS NULL OR d.scopeId IS NULL OR d.scopeId IN $allowedScopeIds))\n  OR ($userEntityId IS NOT NULL AND d.ownerId = $userEntityId))\n  AND d.createdAtUtc >= datetime('2026-09-01T00:00:00Z') AND d.createdAtUtc < datetime('2026-10-01T00:00:00Z')\nRETURN count(DISTINCT d) AS expected_total;"
+        },
+        {
+          "label": "Neo4j September port-visits",
+          "language": "cypher",
+          "text": "MATCH (d:DataItem)\nWHERE d.source = 'world-central' AND d.collectionId = 'port-visits'\n  AND ((($allowedInstanceIds IS NULL OR d.instanceId IN $allowedInstanceIds)\n  AND ($allowedScopeIds IS NULL OR d.scopeId IS NULL OR d.scopeId IN $allowedScopeIds))\n  OR ($userEntityId IS NOT NULL AND d.ownerId = $userEntityId))\n  AND d.createdAtUtc >= datetime('2026-09-01T00:00:00Z') AND d.createdAtUtc < datetime('2026-10-01T00:00:00Z')\nRETURN count(DISTINCT d) AS expected_total;"
+        }
+      ]
+    },
+    {
+      "id": "O02-23",
+      "title": "An explicit reference to the previous period preserves dates",
+      "priority": "P1",
+      "scope": "Corporate API / shared DataItem fixtures",
+      "automationCandidate": true,
+      "preconditions": "Updated LocalApi and DesktopApp; an active accessible world-central connector; Retrieval:RecordCountsEnabled=true; required collections declared in StructuredFieldCollections. Configure Neo4j access parameters as described in the shared setup. Chat uses internal retrieval. Missing required fixture means Blocked. For PR 393 set UnifiedAgentEnabled=true and UnifiedFollowUpEnabled=true; SearchAgent:Unified:Provider=openai with an already configured working OpenAI model; confirm tool_api=responses via server diagnostics. Selecting only the Desktop answer model is insufficient. port-visits have window records and apartments have records outside it. events have timestamps inside and outside the window.",
+      "stepsAndExpected": "\n1. Run all-events and September-events counts; confirm different totals. In a new chat send the first prompt.\n\n   Expected: A completed answer establishes the explicit timestamp window.\n\n2. Send the same-period follow-up in the same chat. Check tool dates and the total.\n\n   Expected: fromDate=2026-09-01T00:00:00Z and toDate=2026-10-01T00:00:00Z are retained and the count is Nsept. Nullable parameters do not remove required date context. Nall is not returned.",
+      "prompts": [
+        "@include:world-central Show five records in the events collection whose own record timestamp is from 2026-09-01T00:00:00Z inclusive to 2026-10-01T00:00:00Z exclusive.",
+        "And how many records in the events collection are there in total for that same record timestamp period?"
+      ],
+      "queries": [
+        {
+          "label": "Neo4j all events",
+          "language": "cypher",
+          "text": "MATCH (d:DataItem)\nWHERE d.source = 'world-central' AND d.collectionId = 'events'\n  AND ((($allowedInstanceIds IS NULL OR d.instanceId IN $allowedInstanceIds)\n  AND ($allowedScopeIds IS NULL OR d.scopeId IS NULL OR d.scopeId IN $allowedScopeIds))\n  OR ($userEntityId IS NOT NULL AND d.ownerId = $userEntityId))\nRETURN count(DISTINCT d) AS expected_total;"
+        },
+        {
+          "label": "Neo4j September events",
+          "language": "cypher",
+          "text": "MATCH (d:DataItem)\nWHERE d.source = 'world-central' AND d.collectionId = 'events'\n  AND ((($allowedInstanceIds IS NULL OR d.instanceId IN $allowedInstanceIds)\n  AND ($allowedScopeIds IS NULL OR d.scopeId IS NULL OR d.scopeId IN $allowedScopeIds))\n  OR ($userEntityId IS NOT NULL AND d.ownerId = $userEntityId))\n  AND d.createdAtUtc >= datetime('2026-09-01T00:00:00Z') AND d.createdAtUtc < datetime('2026-10-01T00:00:00Z')\nRETURN count(DISTINCT d) AS expected_total;"
+        }
+      ]
+    }
+  ]
+}

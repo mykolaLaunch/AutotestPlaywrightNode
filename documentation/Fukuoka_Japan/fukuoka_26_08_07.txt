@@ -1,0 +1,7 @@
+Привет.
+Нужно сделать файл с тест-кейсами подобный testCases/eureka-ai-search-cases.json
+на основе вопросов и ответов из файла - documentation\Fukuoka_Japan\fukuoka.md
+только пока что без проверки дополнительных данных
+Тест кейсы должны быть пригодны для использования в тесте tests/api/universal-answer-quality.spec.ts
+готовый результвт положи в папку documentation\Fukuoka_Japan
+Если есть вопросы то задавай сначала

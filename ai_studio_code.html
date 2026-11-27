@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Красивый мир Minecraft на HTML и CSS</title>
+    <style>
+        /* Общие стили и небо */
+        body {
+            margin: 0;
+            height: 100vh;
+            background: linear-gradient(#7ab2f4, #c5e1ff); /* Градиент неба */
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            /* Устанавливаем 3D сцену */
+            perspective: 1200px;
+        }
+
+        /* Солнце */
+        .sun {
+            position: absolute;
+            top: 50px;
+            left: 50px;
+            width: 100px;
+            height: 100px;
+            background: #fff2a8;
+            border-radius: 50%;
+            box-shadow: 0 0 50px #fff2a8;
+        }
+
+        /* Контейнер для мира, задаем изометрический вид */
+        .world {
+            position: relative;
+            transform-style: preserve-3d;
+            transform: rotateX(60deg) rotateZ(-45deg);
+            animation: slow-spin 120s linear infinite; /* Медленное вращение мира */
+        }
+
+        @keyframes slow-spin {
+            from { transform: rotateX(60deg) rotateZ(-45deg); }
+            to   { transform: rotateX(60deg) rotateZ(315deg); }
+        }
+
+        /* Базовый стиль для блока */
+        .block {
+            position: absolute;
+            width: 50px;
+            height: 50px;
+            transform-style: preserve-3d;
+            /* Позиционирование по сетке с помощью CSS переменных */
+            transform: translateX(calc(var(--x) * 50px)) translateY(calc(var(--y) * 50px)) translateZ(calc(var(--z) * -50px));
+        }
+
+        .face {
+            position: absolute;
+            width: 50px;
+            height: 50px;
+            background-size: cover;
+            image-rendering: pixelated; /* Сохраняет пиксельный вид текстур */
+        }
+        
+        /* Текстуры встроены прямо в CSS (Base64) */
+        :root {
+            --grass-top: url('data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAACBUlEQVRYR+2WvU7DMBCFyYmmhQsI4NChQoGCgYGBgYGJK1eSFWBIFhAQCQoKFQkJBQUb/Bf6A1hYWEhYUNu3b3d2nh+kSIAiNkldc6ZzPue5T9I0wX+EAGzPkyRJ4jiO53neL8gARHAcxwkAkiShKUrU9/2P2gAE0HUdpmniOA5d1xGAZVmYpinXddI0pSiKkGXZGkQAERQFTdMQx3FyHIdpmq7rUqkUxhjLssiybI0iAAfDMPR9H5ZlkaYpTNOUsixlWYaI7/uIeJ7HNE12XaeiKKqu43keYwxRFBFVVRXvAwBomoZZloA1TfM8DxFVVVmWkaYpSZIwxhhjURQkSbIsy7quS5KEbdsgZVm2RhEABEE4AoiqqkSaphhjURTkeR4RURRFPB4HSZIwDBNFEQBEUZRkWYIgCIIgURThOA6GYSIqiqIkSTjP8zzvWq0W3/dFURQ5jgMAsCwLjuOmafr9fnzfh2VZURSBIAhwHMe27X6/H5ZlwTAMwzAYhoVhiKIIAJqu4zzPaZpijCEIApVKhWVZURT9fn/GGPJ5nkdVVTzPQ5KEruv2+/3BYMD3ffb7vWEYhmEYhmGaptM0pVwu8zwnSRJFUWzbRlLVAARA13Wc5xVFkef52TYRYhiGIAj+LwQAgCiKiqIoy7LzPM+27V6vlxjjSqVCSZIQx3EsyxLHsWmaJEniOA4RkWVZgiDo+36apgEApmkYY4/tDwB+ADzFqf3/5sXrAAAAAElFTkSuQmCC');
+            --grass-side: url('data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAABVklEQVRYR+2WzQnCQBCF3x/2Ygdt7cYOvIBePQr24gj24AhCB5I2loAgiJADgoHcXfgwL5N/8N2UJBkhYJgE0/TwBoA0TeI4jiRJzPN8Ka4oikwphZTSzEopLcsyxhgAREr5nFJKRVGUTCmF9/s9TdOklEIIURRFKaUwxjBNU0opTNNEXdeUUnEcxzAMi8ViCCGUUkop/b17D4Cqav4EwDAMhBACYowxxsMwDKWUZVkRRVEURUopVVWxLEsURVmW1XWdKIrCGAeA67ooy0KUZVmWZVmWIQRVVbEsS1EVVVVxtu0+nw+GYSilOI6jKAplWaIoyjAMzPM8QRB4PB6iKCJJEkEQiqKgKIpSiiAIAACAIAgxhmEYURRhGEZERVGklOI4jnEch2EYvu9TSjEGQBBEKaXzPEopVVUBAFVVKYVpmgiCgOu6LMsiCDIty7IsURRljDEIgygKIoqiKMoYgzAMvu//p/kHfAGpBvQnDIpAAAAAAElFTkSuQmCC');
+            --dirt: url('data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAA+klEQVRYR2NkoDFgpIJhBxlA+I9R/ifA0YwGDDQAJgANgAlAA2AC0ACYADQAJgANgAlAA2AC0ACYADQAJgANgAlAA2AC0ACYADQAJgANgAlAA2AC0ACYADQAJgANgAlAA2AC0ACYADQAJgANgAlAA2AC0ACYADQAJgANgAlAA2AC0ACYADQAJgANgAlAA2AC0ACYADQAJgANgAlAA2AC0ACYADQAJgANgAlAA2AC0ACYADQAJgANgAlAA2AC0ACYADQAJgANgAlAA2AC0ACYADQAJgANgAlAA2AC0ACYADQAJgANgAlAA2AC0ACYADQAJgANgAlAA2AC0ACYADQAJgC0yM44ykoT3wAAAABJRU5ErkJggg==');
+            --stone: url('data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAAxklEQVRYR2NkoDFgpIJhBxlA+I9R/icgCUkAIkAEIAJEACJABCAChDkAiAARCACIgBEAIkAEIAJEAIIcAEQAIkAEIAJEAIIcAEQAIgARgAjA5kMMgAgQAQgAkQ8xACJABCAChDkAiAARCACIgBEAIkAEIAJEAIIcAEQAIkAEIAJEAIIcAEQAIgARgAjA5kMMgAgQAQgAkQ8xACJABCAChDkAiAARCACIgBEAIkAEIAJEAIIcAEQAIkAEIAJEAIIcAEQAIgARgAhgBBAChP+JAQBNd+qN2g2wGgAAAABJRU5ErkJggg==');
+        }
+
+        /* Позиционирование и затенение граней */
+        .face.top    { transform: rotateX(90deg) translateZ(25px); }
+        .face.bottom { transform: rotateX(-90deg) translateZ(25px); filter: brightness(0.6); }
+        .face.front  { transform: translateZ(25px); filter: brightness(0.8); }
+        .face.back   { transform: rotateY(180deg) translateZ(25px); filter: brightness(0.8); }
+        .face.left   { transform: rotateY(-90deg) translateZ(25px); filter: brightness(0.7); }
+        .face.right  { transform: rotateY(90deg) translateZ(25px); filter: brightness(0.7); }
+        
+        /* Применение текстур к разным типам блоков */
+        .grass .top { background-image: var(--grass-top); }
+        .grass .side { background-image: var(--grass-side); }
+        .grass .bottom { background-image: var(--dirt); }
+
+        .dirt .face { background-image: var(--dirt); }
+        .stone .face { background-image: var(--stone); }
+
+        /* Тень под блоком */
+        .block::after {
+            content: '';
+            position: absolute;
+            width: 50px;
+            height: 50px;
+            background: rgba(0,0,0,0.2);
+            transform: rotateX(90deg) translateZ(-26px) translateY(50px);
+            filter: blur(5px);
+        }
+        
+    </style>
+</head>
+<body>
+
+    <div class="sun"></div>
+
+    <div class="world">
+        <!-- Генерация ландшафта 8x8 блоков -->
+        <!-- Вы можете копировать и изменять эти строки, чтобы построить свой мир -->
+        
+        <!-- Слой 0 (Самый нижний, камень) -->
+        <div class="block stone" style="--x: 2; --y: 2; --z: 0;"><div class="face top"></div><div class="face bottom"></div><div class="face left side"></div><div class="face right side"></div><div class="face front side"></div><div class="face back side"></div></div>
+        <div class="block stone" style="--x: 3; --y: 2; --z: 0;"><div class="face top"></div><div class="face bottom"></div><div class="face left side"></div><div class="face right side"></div><div class="face front side"></div><div class="face back side"></div></div>
+        <div class="block stone" style="--x: 2; --y: 3; --z: 0;"><div class="face top"></div><div class="face bottom"></div><div class="face left side"></div><div class="face right side"></div><div class="face front side"></div><div class="face back side"></div></div>
+        
+        <!-- Слой 1 (Земля) -->
+        <div class="block dirt" style="--x: 1; --y: 1; --z: 1;"><div class="face top"></div><div class="face bottom"></div><div class="face left side"></div><div class="face right side"></div><div class="face front side"></div><div class="face back side"></div></div>
+        <div class="block dirt" style="--x: 1; --y: 2; --z: 1;"><div class="face top"></div><div class="face bottom"></div><div class="face left side"></div><div class="face right side"></div><div class="face front side"></div><div class="face back side"></div></div>
+        <div class="block dirt" style="--x: 2; --y: 1; --z: 1;"><div class="face top"></div><div class="face bottom"></div><div class="face left side"></div><div class="face right side"></div><div class="face front side"></div><div class="face back side"></div></div>
+        <div class="block dirt" style="--x: 2; --y: 2; --z: 1;"><div class="face top"></div><div class="face bottom"></div><div class="face left side"></div><div class="face right side"></div><div class="face front side"></div><div class="face back side"></div></div>
+        <div class="block dirt" style="--x: 3; --y: 2; --z: 1;"><div class="face top"></div><div class="face bottom"></div><div class="face left side"></div><div class="face right side"></div><div class="face front side"></div><div class="face back side"></div></div>
+        <div class="block dirt" style="--x: 2; --y: 3; --z: 1;"><div class="face top"></div><div class="face bottom"></div><div class="face left side"></div><div class="face right side"></div><div class="face front side"></div><div class="face back side"></div></div>
+        <div class="block dirt" style="--x: 4; --y: 3; --z: 1;"><div class="face top"></div><div class="face bottom"></div><div class="face left side"></div><div class="face right side"></div><div class="face front side"></div><div class="face back side"></div></div>
+
+        <!-- Слой 2 (Трава) -->
+        <div class="block grass" style="--x: 1; --y: 1; --z: 2;"><div class="face top"></div><div class="face bottom"></div><div class="face left side"></div><div class="face right side"></div><div class="face front side"></div><div class="face back side"></div></div>
+        <div class="block grass" style="--x: 1; --y: 2; --z: 2;"><div class="face top"></div><div class="face bottom"></div><div class="face left side"></div><div class="face right side"></div><div class="face front side"></div><div class="face back side"></div></div>
+        <div class="block grass" style="--x: 2; --y: 1; --z: 2;"><div class="face top"></div><div class="face bottom"></div><div class="face left side"></div><div class="face right side"></div><div class="face front side"></div><div class="face back side"></div></div>
+        <div class="block grass" style="--x: 3; --y: 2; --z: 2;"><div class="face top"></div><div class="face bottom"></div><div class="face left side"></div><div class="face right side"></div><div class="face front side"></div><div class="face back side"></div></div>
+        <div class="block grass" style="--x: 2; --y: 3; --z: 2;"><div class="face top"></div><div class="face bottom"></div><div class="face left side"></div><div class="face right side"></div><div class="face front side"></div><div class="face back side"></div></div>
+        <div class="block grass" style="--x: 4; --y: 3; --z: 2;"><div class="face top"></div><div class="face bottom"></div><div class="face left side"></div><div class="face right side"></div><div class="face front side"></div><div class="face back side"></div></div>
+        <div class="block grass" style="--x: 3; --y: 3; --z: 2;"><div class="face top"></div><div class="face bottom"></div><div class="face left side"></div><div class="face right side"></div><div class="face front side"></div><div class="face back side"></div></div>
+
+        <!-- Слой 3 (Холмик) -->
+        <div class="block grass" style="--x: 2; --y: 2; --z: 2;"><div class="face top"></div><div class="face bottom"></div><div class="face left side"></div><div class="face right side"></div><div class="face front side"></div><div class="face back side"></div></div>
+    </div>
+
+</body>
+</html>

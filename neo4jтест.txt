@@ -1,0 +1,143 @@
+﻿Алгоритм работы теста:
+"Gmail config-based external_id coverage v2 for mykola@launchnyc.io (neo4j)"
+
+1) Инициализация окружения и зависимостей
+- Загружается .env через loadEnvOnce().
+- Создаются объекты:
+  - GmailRepository (чтение писем/метаданных из Gmail API),
+  - Neo4jDataItemRepository (чтение DataItem из Neo4j),
+  - GmailExternalIdValidator (валидация идентификаторов),
+  - AdminInstancesRepository (чтение конфигурации инстанса коннектора через API).
+
+2) Чтение конфигурации Gmail-инстанса для целевого аккаунта
+- Целевой аккаунт: mykola@launchnyc.io.
+- Через Admin API запрашиваются настройки инстанса Gmail.
+- Из account-настроек извлекаются:
+  - labelIds (фильтр папок/лейблов),
+  - backfillDays (ограничение по дате).
+- Эти параметры определяют, какие сообщения считаются ожидаемыми в покрытии.
+
+3) Получение эталонного набора IDs из Gmail API
+- Вызывается getMessageIdsByLabelsAndBackfill('me', labelIds, backfillDays).
+- Результат: список message IDs, которые должны быть в хранилище после ingestion
+  с учетом текущей конфигурации коннектора.
+
+4) Получение фактического набора IDs из Neo4j
+- В Neo4j читаются узлы DataItem по фильтру:
+  - source = 'gmail'
+  - sourceAccount = 'mykola@launchnyc.io'
+- Из них берется поле externalId.
+- externalId в Neo4j интерпретируется как message id из Gmail.
+
+5) Базовая валидация данных Neo4j
+- Проверяется, что каждый externalId из Neo4j — непустая строка.
+- Невалидные значения фиксируются как ошибки валидации.
+
+6) Проверка покрытия (missing)
+- Сравниваются множества:
+  - Gmail IDs (ожидаемые),
+  - Neo4j externalId (фактические).
+- Любой ID, который есть в Gmail и отсутствует в Neo4j, считается missing.
+- Для missing (до 10 шт.) запрашиваются Gmail details
+  и формируется диагностический блок:
+  - folder labels,
+  - category labels,
+  - date,
+  - subject.
+
+7) Проверка лишних записей (extra)
+- Ищутся IDs, которые есть в Neo4j, но отсутствуют в отфильтрованном Gmail-результате.
+- Для выборки (до 50 шт.) подтягиваются:
+  - детали письма (labels/subject/date),
+  - дата письма в epoch/ms.
+- Для каждого extra определяется причина несовпадения:
+  - folder (лейблы не соответствуют labelIds),
+  - date (дата старше backfill cutoff),
+  - unknown (причина не определена по имеющимся признакам).
+- Формируется человекочитаемый диагностический список.
+
+8) Финальная агрегация ошибок
+- В общий список собираются:
+  - ошибки чтения Gmail,
+  - ошибки чтения настроек,
+  - ошибки валидации externalId,
+  - ошибки missing/extra и диагностические ошибки.
+- Ассерт: ошибок должно быть 0.
+  Если ошибок > 0, тест падает и печатает подробную сводку.
+
+Что гарантирует тест
+- Что Neo4j DataItem.externalId по Gmail соответствует ожидаемому набору сообщений
+  из Gmail API при текущей конфигурации инстанса (labelIds + backfillDays).
+- Что расхождения не просто фиксируются, а сопровождаются диагностикой,
+  удобной для расследования (какие письма, какие лейблы, какая дата, какая причина).
+
+Запросы к базе (Neo4j), используемые для проверки
+
+1) Основной запрос теста (фактический, из Neo4jDataItemRepository)
+```cypher
+MATCH (d:DataItem)
+WHERE d.source = $source
+  AND d.sourceAccount = $sourceAccount
+RETURN
+  d.externalId AS externalId,
+  d.source AS source,
+  d.sourceAccount AS sourceAccount,
+  d.dataItemType AS dataItemType,
+  d.createdAtUtc AS createdAtUtc
+ORDER BY d.createdAtUtc DESC
+```
+Параметры в тесте:
+- $source = 'gmail'
+- $sourceAccount = 'mykola@launchnyc.io'
+
+2) Полезные ручные запросы для диагностики
+
+2.1) Сколько всего Gmail DataItem для аккаунта
+```cypher
+MATCH (d:DataItem)
+WHERE d.source = 'gmail'
+  AND d.sourceAccount = 'mykola@launchnyc.io'
+RETURN count(d) AS totalDataItems
+```
+
+2.2) Проверка дубликатов externalId в Neo4j
+```cypher
+MATCH (d:DataItem)
+WHERE d.source = 'gmail'
+  AND d.sourceAccount = 'mykola@launchnyc.io'
+  AND d.externalId IS NOT NULL
+WITH d.externalId AS externalId, count(*) AS cnt
+WHERE cnt > 1
+RETURN externalId, cnt
+ORDER BY cnt DESC, externalId
+```
+
+2.3) Быстрый просмотр последних записей
+```cypher
+MATCH (d:DataItem)
+WHERE d.source = 'gmail'
+  AND d.sourceAccount = 'mykola@launchnyc.io'
+RETURN d.externalId AS externalId,
+       d.createdAtUtc AS createdAtUtc,
+       d.title AS title,
+       d.dataItemType AS dataItemType
+ORDER BY d.createdAtUtc DESC
+LIMIT 50
+```
+
+2.4) Поиск конкретного message id в Neo4j
+```cypher
+MATCH (d:DataItem)
+WHERE d.source = 'gmail'
+  AND d.sourceAccount = 'mykola@launchnyc.io'
+  AND d.externalId = $messageId
+RETURN d.externalId AS externalId,
+       d.createdAtUtc AS createdAtUtc,
+       d.title AS title,
+       d.collectionName AS collectionName
+```
+
+Важно
+- Missing/extra в самом тесте считаются в памяти (сравнение двух множеств IDs),
+  а не отдельными Cypher-запросами.
+- Источник истины для ожидаемого набора IDs — Gmail API с фильтрами labelIds/backfillDays.

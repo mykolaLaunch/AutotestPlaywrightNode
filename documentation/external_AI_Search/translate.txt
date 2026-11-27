@@ -1,0 +1,7 @@
+Переведи: У меня следующие вопросы по проверке ендпойнтов: /navigator/wp-content/mu-plugins/navigator/api/navigator_search_api_v30_2.php и  /navigator/wp-content/mu-plugins/navigator/api/navigator_ai_answers_api.php
+
+Предположим что мы послали на оба ендпойнта следующий вопрос - When does the ship arrive in Eureka?
+
+1. Ендпойнт  /navigator/wp-content/mu-plugins/navigator/api/navigator_ai_answers_api.php возвращает собственно ответ вида - The World is scheduled to arrive in Eureka, California on 11 June 2026 at 9:00 AM. и кроме него массив sources в котором содержится информация из разных коллекций, таких как important_announcements,pages, portsshoreside-events и тд. Это нужно как нибудь использовать для проверок? Если да то что можно проверить?
+
+2. Ендппойнт /navigator/wp-content/mu-plugins/navigator/api/navigator_search_api_v30_2.php возвращает многомерный массив с ё

@@ -1,0 +1,118 @@
+Привет. нужно разработать новый функционал - апи тестирование внешнего ендпойнта который представляет собой АИ поиск
+Инструкции по работе с едпойнтом находятся в файле external_AI_Search/instructions.txt
+План работы состоит из 2х частей
+надо создать репозиторий со всеми необходимыми методами работы с ендпойнтами из инструкции (для начала только роль - resident но роль будет возможно передавать параметром)
+в первой необходимо создать тестовый спек - external-ai.spec.ts в папке tests/api
+в спеке стоит тест где на первые 2  ендпойнта отправляем вопрос - "When does the ship arrive in Eureka?"
+ответ пишем в отдельную переменную.
+Я исследую это вручную после чего перейдем ко второй части
+Заранее говорю, будем придерживатся следующей архитектуры: тест-Репозиторий-Валидатор. То есть никаких функций в самих спеках. Все в репозиториях и сервисных классах
+пример - tests/api/gmail_tests.spec.ts
+Приоритет качество, понятность и возможность дальнейшего обслужувания, модификации масштабирования и реюзабельности, а не скорость написания!
+После исследования задачи и проекта задавай вопросы и только потом приступай к написанию кода.
+
+1. я поставил конфиг EXTERNAL_AI_SEARCH_BASE_URL= https://myworldnavigator.com в .env
+2. не знаю я еще изучаю тот функционал, пусть это будет дефолтным парамтром функции
+3. в первом спеке одна заготовка теста где только вызов репозитория, по одному запросу певрый и второй ендпойнт и фактически все. Это мне надо для личного изучения и
+принятия решения что делать дальше
+4. пока никаких результатов за пределами заготовки теста.
+5. в src/api/external/repositories наследуемся от BaseApiRepository
+
+очень хорошо, теперь переходим к следующему этапу.
+посмотри тест CPS Los Angeles workbook chat quality with ChatWrite auth в спеке tests/api/chat-cps-los-angeles-authenticated.spec.ts
+Нужно сделать нечто подобное:
+1. на основании файла eureka_test_cases_expected_results.csv надо подготовить джейсон с параметризированными кейсми который будет содержать элементы идентичные названиям колонок.
+2. Создать параметризированный тест который будет делать следующее: принимать вопрос, делать на его основании запрос const aiOverviewAnswer = await repository.getAiAnswer({ question });
+Получив ответ отправлять полученый ответ вместе с вопросом на валидатор LmStudioAnswerJudge (возможно в валидаторе нужно новую функцию под этот флоу когда у нас есть только ожидаемый результат но нет фактов?)
+3. На основании ответа определять прошел тест или упал.
+4. Выводить логи в которых будет содержатся, запрос, ответ из ендпойнта, вердикт и суждение
+(Типа такого
+LM Studio verdict: incorrect
+LM Studio reason: The actual answer includes unsupported details such as 'with a 30% markup, maximum $300 per person' and incorrectly combines pricing information from multiple tiers/sources not explicitly requested or supported by the known facts.
+)
+Приоритет качество, понятность и возможность дальнейшего обслужувания, модификации масштабирования и реюзабельности, а не скорость написания!
+После исследования задачи и проекта задавай вопросы и только потом приступай к написанию кода.
+
+0. тот тест пока не трогаем, он действительно нуждается в рефакторе, просто не сейчас.
+1.  лучше нормализовать в коде как caseId, question, expectedResult
+2. да
+3. оставляй, он мне пока нужен
+4. пока нет, там будут не только ллм проверки но до них дойдем позже
+5. оттуда приходит обьект такого вида {
+                                        "answer": "The ship arrives in Eureka on **11 June 2026 at 9:00 AM**.",
+                                        "query": "When does the ship arrive in Eureka?",
+                                        "sources": [
+                                          {
+                                            "collection": "important_announcements",
+                                            "title": "Garbage Incinerator Room Fire – All is Well  ",
+                                            "url": "https://myworldnavigator.com/navigator/?force_download=true&output=print&announcement_id=6209"
+                                          },
+                                              ............
+                                          {
+                                            "collection": "topics",
+                                            "title": "Elliptical Machines",
+                                            "url": "https://myworldnavigator.com/navigator/community/topic/elliptical-machines/"
+                                          }
+                                        ]
+                                      }
+где нас пока что интересует только answer обрабатывай это как считаешь нужным
+
+добавь во все кейсы в джейсоне  седующий елемент- "port":  "Eureka, California"
+
+пока все хорошо, переходим к слеующему этапу
+в тест External AI Search Eureka answer quality надо внести следующие изменения:
+1. делаем такой запрос const searchResultsAnswer = await repository.getSearchResults({ question }); с тем же вопросом
+2. Нам приходит ответ в виде обьекта  который я сохранил в response.json
+3. нужно создать новый валидатор ExternalAiSearchResultValidator который будет обрабатывать полученный обьект
+перебирать все составляющие и делать следующие проверки что для внутренних обьектов типа important_announcements.results[...]
+если элемент содержит ключ port то допустимые значения для этого элемента или null или значение ключа port из тест кейса
+для всех внутренних массивов кроме ports здесь мы проверяем что у нас один элемент и этот элемент содержит title в который содержит совпадения с значением ключа port из тест кейса
+пример такого значения для "port":  "Eureka, California" - <mark>Eureka</mark>, California / 11 to 12 Jun 2026 возможно есть смысл использовать регулярные выражения.
+4.При нахождении несовпадений тест не падает а просто накапливаются ошибки и в конце проверяем что ошибок 0.
+5. Надо сделать функционал генерации результатов.
+5.1 При запуске набора параметризированных тестов надо писать результаты также в лог файл в папке test-results/presentation/externalAi
+5.2 нужно делать нечто вроде одного файла на каждый запуск набора тестов
+5.3 в тот файл будут дописуватся результаы всего рана в примерно таком виде:
+--- Test start: L-01
+Question: When does the ship arrive in Eureka?
+Expected result: 11 June, 09:00hrs
+AI overview endpoint answer:
+The ship arrives in Eureka on **11 June 2026 at 9:00 AM**.
+Ports in search results: correct({{port from case}}\null):X , incorrect ({incorrect value1,...incorrect valueX): Y
+LM Studio verdict: correct
+LM Studio reason: The actual answer provides the correct date and time for arrival in Eureka.
+Final verdict: Pass(all search results with correct port)/ Partially Pass (correct result from llm+present incorrect ports or incorrect result from llm+akk ports correct) / Fail (Incorrect answer and incorect ports present)
+--- Test end: L-01
+5.4 Возможно для такого логирования надо создать отдельный сервисный класс.
+5.5 На основании этого я буду генерировать отчет руководству поскольу кейсов мног, логов тоже но нужен общий результат
+Приоритет качество, понятность и возможность дальнейшего обслужувания, модификации масштабирования и реюзабельности, а не скорость написания!
+После исследования задачи и проекта напиши как ты понял что надо делать, а потом задавай вопросы и только тогда приступай к написанию кода.
+
+1. верно
+2. верно, игнорируем такой элемент и в проверках он не участвует
+3. падает по варианту А
+4. пиши .md
+5. делай вроде external-ai-run-2026-06-04T18-30-00-000Z.md
+
+1. результаты надо писать в Results/externalAi
+2. Надо все результаты дописывать в один файл который я потом отдам ллм для генерации общей презентации
+3. некоторые тесты упали по следующей причине - LM Studio verdict: not-run
+                                                LM Studio reason: _payload$verdict.trim is not a function
+ надо поправить такие падения
+скопируй последовательно содержимое всех результатов в папке  Results/externalAi в файл Results/externalAi/summary.md
+
+в файле external_AI_Search/explain.md обьясни на английском языке стандартный тест из 'External AI Search Eureka answer quality'
+Какие запросы делаем что приходит и каким образом мы все это проверяем
+
+в тест CPS Los Angeles workbook chat quality with ChatWrite auth из chat-cps-los-angeles-authenticated.spec.ts нужно добавить такое же общее логирование результатов в файл как в 'External AI Search Eureka answer quality'
+один файл только в папку Results/TableTestingResult
+
+скопируй содержимое всех файлов с результатами в папке Results/TableTestingResult и сложи в Results/TableTestingResult/summary.md
+
+нужно сгенерировать тест кейсы для импорта в qase на основании файла documentation/external_AI_Search/eureka_test_cases_expected_results.csv
+каждый кейс должен состоять из одного степа где мы задаем вопрос и получаем ответ
+за образец структуры бери documentation/tableTesting _v2/qase_matanga_los_angeles_30_cases_en_FIXED.csv
+если есть вопросы то задавай их перед началом работы
+
+при запуске универсального теста после первого упавшего написало что все тесты успешно прошли хотя тестов не было и на каждом нет логов и стоит 0 секунд
+Если для проверки нужно запускать тест то можешь запускать
