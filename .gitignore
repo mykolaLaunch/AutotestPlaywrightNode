@@ -9,3 +9,21 @@ node_modules/
 /TestFilesDirectory/
 /secrets/
 /Results/
+
+# Secrets / local credentials
+.env
+client_secret*.json
+password.log
+tests/api/token.json
+
+# Generated test output
+/allure-results/
+.last-run.json
+*.log
+*-answer-log.json
+/response.json
+/records.json
+
+# Local IDE / downloaded assets
+/.idea/
+/Swagger UI_files/
